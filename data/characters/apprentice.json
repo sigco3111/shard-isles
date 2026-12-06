@@ -1,0 +1,1 @@
+{ "id": "apprentice", "since": 0, "name": "수선공 견습생", "accent": "#e0a040", "stats": { "hp": 42, "atk": 6, "def": 4, "spd": 7 } }

@@ -1,0 +1,1 @@
+{ "id": "wanderer", "since": 0, "name": "떠돌이 마법사", "accent": "#6a7ae0", "stats": { "hp": 30, "atk": 10, "def": 2, "spd": 6 } }
