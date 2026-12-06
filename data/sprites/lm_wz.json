@@ -1,0 +1,46 @@
+{
+ "id": "lm_wz",
+ "cw": 169,
+ "ch": 138,
+ "ax": 67.5,
+ "ay": 137,
+ "bodyH": 86,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 7,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "source": {
+  "pack": "LuizMelo Wizard Pack",
+  "license": "CC0",
+  "url": "https://luizmelo.itch.io/wizard-pack",
+  "via": "sigco3111/od-defense assets (sheet assembled there)"
+ }
+}
