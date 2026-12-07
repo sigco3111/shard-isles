@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
 import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
-import { GEAR, SLOT_NAME, SLOTS, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
+import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
@@ -143,7 +143,7 @@ async function field() {
     setTimeout(spawnFoe, 20000);
   }
   window.__encounter = encounter;
-  const partyUnits = () => ['apprentice', 'gunner', 'wanderer'].map((id) => ({ id, ...fdata.characters[id].stats, name: fdata.characters[id].name }));
+  const partyUnits = () => ['apprentice', 'gunner', 'wanderer'].map((id) => ({ id, ...fdata.characters[id].stats, skills: fdata.characters[id].skills, name: fdata.characters[id].name }));
   const refreshParty = () => { for (const [id, u] of Object.entries(game.party)) { const c = fdata.characters[id]; if (!c) continue; const b = { hp: 0, mp: 0 }; for (const gid of Object.values(game.gear.equipped[id] ?? {})) { const g = GEAR[gid]; if (g) { b.hp += g.bonus.hp ?? 0; b.mp += g.bonus.mp ?? 0; } } const k = 1 + 0.12 * ((u.lv ?? game.lv) - 1); u.maxHp = Math.round((c.stats.hp + b.hp) * k); u.maxMp = Math.round(((c.stats.mp ?? 0) + b.mp) * k); u.hp = Math.min(u.hp, u.maxHp); u.mp = Math.min(u.mp, u.maxMp); } showHud(); };
   let eqEl = null, eqGoal = 'balanced';
   function openEquip() {
@@ -158,7 +158,7 @@ async function field() {
       for (const u of partyUnits()) { const box = document.createElement('div'); box.style.cssText = 'border:1px solid #c8a24a55;padding:6px;margin:6px 0'; const nm = document.createElement('div'); nm.textContent = u.name; box.appendChild(nm);
         for (const slot of SLOTS) { const r = document.createElement('div'); r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:13px'; const lb = document.createElement('span'); lb.textContent = SLOT_NAME[slot]; const s = document.createElement('select'); s.style.cssText = 'background:#1c1810;color:#fff;border:1px solid #fff4;font:inherit;font-size:13px;padding:5px;max-width:65%';
           const cur = game.gear.equipped[u.id]?.[slot] ?? ''; const u2 = used(game.gear, u.id); const none = document.createElement('option'); none.value = ''; none.textContent = '없음'; s.appendChild(none);
-          for (const [gid, g] of Object.entries(GEAR)) { if (g.slot !== slot) continue; if ((game.gear.owned[gid] ?? 0) - (u2[gid] ?? 0) <= 0 && gid !== cur) continue; const o = document.createElement('option'); o.value = gid; o.textContent = `${g.name} ${describe(g)}`; o.selected = gid === cur; s.appendChild(o); }
+          for (const [gid, g] of Object.entries(GEAR)) { if (g.slot !== slotType(slot)) continue; if ((game.gear.owned[gid] ?? 0) - (u2[gid] ?? 0) <= 0 && gid !== cur) continue; const o = document.createElement('option'); o.value = gid; o.textContent = `${g.name} ${describe(g)}`; o.selected = gid === cur; s.appendChild(o); }
           s.onchange = () => { setSlot(game.gear, u.id, slot, s.value); refreshParty(); draw(); }; r.append(lb, s); box.appendChild(r); }
         eqEl.appendChild(box); }
       const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { eqEl.remove(); eqEl = null; }; eqEl.appendChild(c); };
