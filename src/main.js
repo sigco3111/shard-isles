@@ -258,7 +258,8 @@ async function field() {
       if (!builtMaps?.includes(ex.toMap)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud('이 길은 아직 열리지 않았다'); setTimeout(() => showHud(), 2500); } return; }
       if (ex.requiresHint?.flag && !flagOn(ex.requiresHint.flag)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud(ex.lockedHint?.[LANG] ?? '아직 길이 이어지지 않았다.'); setTimeout(() => showHud(), 2500); } return; }
       save(); const u = new URL(location.href); u.searchParams.delete('fresh'); u.searchParams.set('map', ex.toMap); u.searchParams.set('spawn', ex.toSpawn); inBattle = true; location.href = u.toString(); return; } }
-  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz); propTick(cx, cz); zoneTick(cx, cz);
+  let mapReady = false;
+  function eventTick() { if (!mapReady || csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz); propTick(cx, cz); zoneTick(cx, cz);
     for (const ev of MAP.events ?? []) if (ev.trigger.type === 'enter' && !evDone(ev) && reqOk(ev) && Math.hypot(cx - ev.anchor[0], cz - ev.anchor[1]) <= 2.5) { runCutscene(ev.script); return; } }
   function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || (ev.trigger.target === 'huntress' && game.quest.state !== 'none')) return false; qNote('talk', n.mapId); runCutscene(ev.script); return true; }
   window.__flags = () => game.flags; window.__runCutscene = runCutscene; window.__setFlag = setFlag;
@@ -312,7 +313,7 @@ async function field() {
   function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
     const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
     if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
-  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
+  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); mapReady = true; window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
   // party
   const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
   function openParty() {
