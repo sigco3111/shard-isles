@@ -1,0 +1,25 @@
+{
+ "id": "choir_eel",
+ "since": 15,
+ "name": "합창 뱀장어",
+ "sprite": "s_choir_eel",
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 326,
+  "atk": 51,
+  "def": 24,
+  "spd": 8,
+  "mag": 51,
+  "mdef": 26
+ },
+ "skills": [
+  "bell_toll",
+  "tide_crash"
+ ],
+ "exp": 80,
+ "gil": 52
+}

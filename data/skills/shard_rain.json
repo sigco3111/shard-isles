@@ -1,0 +1,8 @@
+{
+ "id": "shard_rain",
+ "name": "파편비",
+ "kind": "phys",
+ "power": 1.9,
+ "mp": 0,
+ "target": "all"
+}

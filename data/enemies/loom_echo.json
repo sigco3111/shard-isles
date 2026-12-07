@@ -1,0 +1,23 @@
+{
+ "id": "loom_echo",
+ "since": 18,
+ "name": "직조틀의 잔영",
+ "sprite": "s_loom_echo",
+ "stats": {
+  "hp": 1650,
+  "atk": 54,
+  "def": 31,
+  "mag": 36,
+  "mdef": 28,
+  "spd": 9
+ },
+ "skills": [
+  "loom_lash",
+  "dawn_weave",
+  "seam_tear",
+  "unravel_cut"
+ ],
+ "exp": 880,
+ "gil": 560,
+ "boss": true
+}

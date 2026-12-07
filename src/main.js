@@ -282,7 +282,7 @@ async function field() {
 
   // ---- generic quests, map props, zone encounters, party, ending ----
   const BOSS = { mine: ['lode_warden', 'skeleton'], gap: ['unraveler'], glassbloom: ['crystal_warden'], loomdeep: ['the_unraveling'] };
-  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep' };
+  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep', ch13: 'star_reef' };
   const QDEFS = {};
   if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
   const DAILY_NODE = {};
@@ -302,11 +302,13 @@ async function field() {
   function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && (DAILY_NODE[x.id] ?? QMAPQ[x.id] ?? QMAP[x.chapter]) === MAP?.id && (!['epilogue', 'daily'].includes(x.chapter) || game.flags.world_mended)); }
   function talkGiver(gid) {
     const pr = (x) => ({ ready: 0, active: 1, none: 2, claimed: 3 })[qOf(x.id).state]; const d = questsFor(gid).sort((a, b) => pr(a) - pr(b))[0]; if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
-    if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); if (['ch7_chart_routes', 'ch10_three_trials', 'ch11_mend_unraveler'].includes(d.id)) setFlag(`${d.chapter}_quest_claimed`); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
-    const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did, as: d.chapter === 'daily' ? d.giver : null }, null); healAll(); return true; }
+    if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); if (['ch7_chart_routes', 'ch10_three_trials', 'ch11_mend_unraveler', 'ch13_star_knots'].includes(d.id)) setFlag(`${d.chapter}_quest_claimed`); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
+    const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did, as: d.chapter === 'daily' ? d.giver : null }, null); healAll();
+    if (st === 'none') fetch(`${import.meta.env.BASE_URL}data/dialogue/${did}.json`).then((r) => r.json()).then((dj) => { if (!(dj.nodes ?? []).some((x) => x.id === 'accept') && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } }).catch(() => {});
+    return true; }
   // props: chests and threads are picked up by walking near them
   const propMeshes = [];
-  if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread', 'pickup', 'fragment'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
+  if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread', 'pickup', 'fragment', 'loot'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
     const m = new THREE.Mesh(p.type === 'chest' ? new THREE.BoxGeometry(0.3, 0.22, 0.22) : new THREE.OctahedronGeometry(0.14), new THREE.MeshLambertMaterial({ color: p.type === 'chest' ? 0xb98a3c : p.type === 'fragment' ? 0xffe9a8 : 0x7fe3ff, emissive: p.type === 'chest' ? 0x2a1c05 : p.type === 'fragment' ? 0x6a5a20 : 0x2a8aa8 }));
     m.position.set(x, groundAt(x, z) + 0.2, z); scene.add(m); m.userData.p = p; propMeshes.push(m); }
   function propTick(cx, cz) { for (const m of propMeshes) { const p = m.userData.p; if (!m.visible) continue; m.rotation.y += 0.03; if (Math.hypot(cx - p.pos[0], cz - p.pos[1]) > 1.3) continue; m.visible = false; scene.remove(m);

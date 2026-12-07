@@ -1,0 +1,19 @@
+{
+ "id": "ch13_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "암초는 밤에 빛나. 유리가 박힌 데가 반짝여.",
+    "en": "The reef glows at night. The glass-lodged spots glitter."
+   }
+  }
+ ]
+}

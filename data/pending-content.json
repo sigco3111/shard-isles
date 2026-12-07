@@ -6,7 +6,21 @@
   "drowned_void",
   "loom_warden",
   "unravel_spawn",
-  "the_unraveling"
+  "the_unraveling",
+  "knot_sprite",
+  "knot_guardian",
+  "reef_warden",
+  "choir_eel",
+  "abyss_prism",
+  "pillar_guard",
+  "loom_echo",
+  "knot_sprite",
+  "knot_guardian",
+  "reef_warden",
+  "choir_eel",
+  "abyss_prism",
+  "pillar_guard",
+  "loom_echo"
  ],
  "items": [
   "sky_buoy",
@@ -17,6 +31,22 @@
   "true_needle",
   "old_bobbin",
   "shard_debris",
-  "first_thread_scrap"
+  "first_thread_scrap",
+  "knot_glass",
+  "knot_thread",
+  "star_chart",
+  "tide_lantern",
+  "bell_coral",
+  "abyss_shard",
+  "abyss_core",
+  "pillar_thread",
+  "knot_glass",
+  "knot_thread",
+  "star_chart",
+  "tide_lantern",
+  "bell_coral",
+  "abyss_shard",
+  "abyss_core",
+  "pillar_thread"
  ]
 }

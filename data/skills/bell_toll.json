@@ -1,0 +1,12 @@
+{
+ "id": "bell_toll",
+ "name": "조종",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 3
+ }
+}

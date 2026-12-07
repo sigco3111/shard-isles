@@ -1,0 +1,12 @@
+{
+ "id": "dawn_weave",
+ "name": "새벽 짜기",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "poison",
+  "turns": 4
+ }
+}

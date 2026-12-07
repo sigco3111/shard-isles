@@ -1,0 +1,15 @@
+{
+ "id": "star_reef_after",
+ "skippable": true,
+ "note": "제안: star_reef 맵 이벤트 {\"id\":\"star_reef_after\",\"anchor\":[수호자 자리],\"trigger\":{\"type\":\"flag\",\"flag\":\"knot_guardian_down\",\"once\":true},\"script\":\"star_reef_after\"}. 여기서만 atlas_course_charts 설정 → atlas_gate 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch13_charts"
+  },
+  {
+   "type": "set",
+   "flag": "atlas_course_charts"
+  }
+ ]
+}

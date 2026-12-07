@@ -4,7 +4,7 @@
   "ko": "오늘의 풀림",
   "en": "Today's Loosening"
  },
- "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등.",
+ "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등. 3부 확장: 아틀라스 노드 4종 템플릿 추가(노드 잠금 플래그로 후보 제한).",
  "unlock_flag": "world_mended",
  "selection": {
   "per_day": 3,
@@ -225,6 +225,90 @@
    "title": {
     "ko": "탑의 풀림",
     "en": "Spire Loosening"
+   }
+  },
+  {
+   "id": "atlas_gulls",
+   "node": "atlas_gate",
+   "tier": 3,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "void_gull",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 140,
+    "exp": 110
+   },
+   "title": {
+    "ko": "등대의 풀림",
+    "en": "Lighthouse Loosening"
+   }
+  },
+  {
+   "id": "drowned_bones",
+   "node": "drowned_spire",
+   "tier": 3,
+   "giver": "wanderer",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "drowned_void",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 150,
+    "exp": 120
+   },
+   "title": {
+    "ko": "봉우리의 풀림",
+    "en": "Spire Loosening"
+   }
+  },
+  {
+   "id": "abyss_threads",
+   "node": "glass_abyss",
+   "tier": 3,
+   "giver": "keeper",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 3
+    }
+   ],
+   "reward": {
+    "gil": 150,
+    "exp": 120
+   },
+   "title": {
+    "ko": "심연의 풀림",
+    "en": "Abyss Loosening"
+   }
+  },
+  {
+   "id": "pillar_spawn",
+   "node": "thread_pillar",
+   "tier": 4,
+   "giver": "knight",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "unravel_spawn",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 180,
+    "exp": 140
+   },
+   "title": {
+    "ko": "기둥의 풀림",
+    "en": "Pillar Loosening"
    }
   }
  ]

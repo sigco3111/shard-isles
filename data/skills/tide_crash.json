@@ -1,0 +1,8 @@
+{
+ "id": "tide_crash",
+ "name": "밀물 강타",
+ "kind": "phys",
+ "power": 2.0,
+ "mp": 0,
+ "target": "all"
+}

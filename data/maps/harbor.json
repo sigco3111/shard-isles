@@ -118,6 +118,27 @@
         21
       ],
       "note": "pier to the far-sea ship"
+    },
+    {
+      "id": "star_pier",
+      "type": "path",
+      "rect": [
+        19,
+        3,
+        25,
+        6
+      ],
+      "note": "north pier to the star reef"
+    },
+    {
+      "id": "star_stair",
+      "type": "path",
+      "rect": [
+        21,
+        7,
+        23,
+        11
+      ]
     }
   ],
   "spawns": [
@@ -163,6 +184,17 @@
       "facing": [
         1,
         0
+      ]
+    },
+    {
+      "id": "from_star_reef",
+      "pos": [
+        22,
+        8
+      ],
+      "facing": [
+        0,
+        1
       ]
     }
   ],
@@ -253,6 +285,20 @@
       "radius": 1.5,
       "toNode": "routes",
       "toMap": "routes",
+      "toSpawn": "from_harbor",
+      "requiresHint": {
+        "flag": "world_mended"
+      }
+    },
+    {
+      "id": "to_star_reef",
+      "pos": [
+        22,
+        3
+      ],
+      "radius": 1.5,
+      "toNode": "star_reef",
+      "toMap": "star_reef",
       "toSpawn": "from_harbor",
       "requiresHint": {
         "flag": "world_mended"
@@ -378,5 +424,6 @@
       "script": "harbor_edge_mend"
     }
   ],
-  "encounters": null
+  "encounters": null,
+  "connectors": []
 }
