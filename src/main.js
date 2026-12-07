@@ -42,7 +42,10 @@ let onTap = null;
 }
 window.__orbit = orbit; window.__setTap = (f) => { onTap = f; }; window.__placeCam = placeCam;
 
-const MAP = q.get('map') ? await (await fetch(`${import.meta.env.BASE_URL}data/maps/${q.get('map')}.json`)).json() : null;
+const LASTMAP_KEY = 'shard-isles-lastmap';
+const MAP_ID = q.get('map') ?? (q.has('legacy') ? null : (q.has('fresh') ? 'harbor' : (() => { try { return localStorage.getItem(LASTMAP_KEY) || 'harbor'; } catch { return 'harbor'; } })()));
+const MAP = MAP_ID ? await (await fetch(`${import.meta.env.BASE_URL}data/maps/${MAP_ID}.json`)).json() : null;
+if (MAP && !q.has('legacy')) { try { localStorage.setItem(LASTMAP_KEY, MAP.id); } catch {} }
 const VS = 0.25, grid = MAP ? buildMapGrid(MAP) : makeIsland();
 const mapPos = (cell, dflt) => { if (!MAP || !cell) return dflt; const [x, z] = cellToWorld(MAP, cell); return [x, z]; };
 const mapNpc = (id) => MAP?.npcs?.find((n) => n.id === id)?.pos;
