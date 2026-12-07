@@ -1,0 +1,26 @@
+{
+ "id": "seal_sentinel",
+ "since": 4,
+ "name": "봉인 파수병",
+ "sprite": "e_skeleton",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 420,
+  "atk": 34,
+  "def": 9,
+  "spd": 5
+ },
+ "skills": [
+  "seal_ward",
+  "shield_slam"
+ ],
+ "exp": 40,
+ "gil": 30
+}

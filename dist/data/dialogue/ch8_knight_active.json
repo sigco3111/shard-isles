@@ -1,0 +1,19 @@
+{
+ "id": "ch8_knight_active",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "허물 여섯 마리. 결정 사이에 숨어 있어.",
+    "en": "Six husks. They hide among the crystals."
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch8_glassbloom_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "유리 꽃밭 섬. 이음이 결정으로 굳은 곳이야.",
+    "en": "Glassbloom Isle. Where seams hardened into crystal."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "surprised",
+   "text": {
+    "ko": "아름답지만... 이건 기운 게 아니야. 멈춘 거야. 누가 이 이음을 '고정'했어.",
+    "en": "Beautiful, but... this is not mending. It is freezing. Someone 'fixed' these seams in place."
+   }
+  }
+ ]
+}

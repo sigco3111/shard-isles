@@ -1,0 +1,24 @@
+{
+ "id": "knotter_heart",
+ "since": 24,
+ "name": "매듭꾼의 심장",
+ "sprite": "s_knotter_heart",
+ "stats": {
+  "hp": 3640,
+  "atk": 43,
+  "def": 38,
+  "mag": 28,
+  "mdef": 35,
+  "spd": 8
+ },
+ "skills": [
+  "heart_tighten",
+  "needle_stitch",
+  "cloth_wave",
+  "knot_bind",
+  "dawn_end"
+ ],
+ "exp": 1122,
+ "gil": 714,
+ "boss": true
+}

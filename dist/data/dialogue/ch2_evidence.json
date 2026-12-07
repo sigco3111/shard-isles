@@ -1,0 +1,10 @@
+{
+  "id": "ch2_evidence", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "이 자국을 봐. 올이 닳아 풀린 게 아니야. 날로 자른 흔적이야.", "en": "Look at this mark. The thread did not wear loose. It was cut with a blade." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "이음을 끊을 수 있는 건 수선공의 손뿐이야. ...아니면, 수선을 배운 손이든.", "en": "Only a repairer's hand can cut a seam. ...Or a hand that learned mending." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "요새 섬으로 가 보자. 군사가 모이는 곳엔 소문도 모이니까.", "en": "Let us head to Bastion Isle. Where soldiers gather, rumors gather too." } }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "drowned_spire_after",
+ "skippable": true,
+ "note": "제안: drowned_spire 맵 이벤트 {\"id\":\"drowned_spire_after\",\"anchor\":[합창단 자리],\"trigger\":{\"type\":\"flag\",\"flag\":\"choir_silenced\",\"once\":true},\"script\":\"drowned_spire_after\"}. 여기서만 spire_rung 설정 → glass_abyss 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch15_rung"
+  },
+  {
+   "type": "set",
+   "flag": "spire_rung"
+  }
+ ]
+}

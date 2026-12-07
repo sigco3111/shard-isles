@@ -1,0 +1,19 @@
+{
+ "id": "ch28_cull_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "쌍둥이 공방에 마모 벌레 6마리. 부탁해.",
+    "en": "Fray mites in the twin atelier, 6 of them. Please."
+   }
+  }
+ ]
+}

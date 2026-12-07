@@ -1,0 +1,32 @@
+{
+ "id": "ch14_lighthouse",
+ "chapter": "ch14",
+ "title": {
+  "ko": "등대를 밝혀라",
+  "en": "Light the Lighthouse"
+ },
+ "giver": "keeper_atlas",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "tide_lantern",
+   "need": 1
+  },
+  {
+   "type": "talk",
+   "target": "keeper_atlas",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 240,
+  "exp": 180
+ },
+ "dialogue": {
+  "none": "ch14_keeper_offer",
+  "active": "ch14_keeper_active",
+  "ready": "ch14_keeper_ready",
+  "claimed": "ch14_keeper_claimed"
+ },
+ "note": "tide_lantern은 atlas_gate 동굴 전리품(맵 담당 배치, 밀물 연출은 선택). keeper_atlas는 신규 NPC, 초상화 임시 apprentice(통합 임시 대체 규칙). 수령 시 호스트가 ch14_quest_claimed 설정 → atlas_gate_beacon."
+}

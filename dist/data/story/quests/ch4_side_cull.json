@@ -1,0 +1,27 @@
+{
+ "id": "ch4_side_cull",
+ "chapter": "ch4",
+ "title": {
+  "ko": "봉인서고 정리",
+  "en": "The Seal Archive Cull"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_sprite",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch4_cull_offer",
+  "active": "ch4_cull_active",
+  "ready": "ch4_cull_ready",
+  "claimed": "ch4_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 void_sprite 정확 id만."
+}

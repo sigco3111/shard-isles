@@ -1,0 +1,16 @@
+{
+  "id": "ch2_miner_offer", "portrait": "miner",
+  "speaker": { "ko": "광부 방패수", "en": "Miner Shieldbearer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "광맥에 들어온 이상 심장까지 가 봐야 해. 이음석의 빛이 꺼져 가고 있어.", "en": "Since you are in the lode, you must reach its heart. The seamstone's light is dying." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "갱도의 뼈들은 장난이 아니야. 해골 5마리만 정리해 주면 길이 한결 안전해져.", "en": "The bones in the shafts are no joke. Clear five skeletons and the road gets safer." }, "next": "ask" },
+    { "id": "ask", "expr": "neutral", "text": { "ko": "심장은 북쪽 깊은 곳이야. 같이 가 줄 거지?", "en": "The heart lies deep north. You will come, won't you?" },
+      "choices": [
+        { "text": { "ko": "같이 가요.", "en": "Let's go." }, "next": "accept" },
+        { "text": { "ko": "준비를 하고요.", "en": "Let me prepare." }, "next": "later" }
+      ] },
+    { "id": "accept", "expr": "smile", "text": { "ko": "고마워. 내 방패가 앞을 막을게.", "en": "Thank you. My shield will hold the front." } },
+    { "id": "later", "expr": "neutral", "text": { "ko": "천천히 준비해. 광맥이... 기다려 주면 좋겠는데.", "en": "Take your time. If only the lode would wait." } }
+  ]
+}

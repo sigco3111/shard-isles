@@ -1,0 +1,15 @@
+{
+ "id": "cloth_canyon_after",
+ "skippable": true,
+ "note": "제안: cloth_canyon 맵 이벤트 {\"id\":\"cloth_canyon_after\",\"anchor\":[협곡 바닥],\"trigger\":{\"type\":\"flag\",\"flag\":\"horror_unsewn\",\"once\":true},\"script\":\"cloth_canyon_after\"}. 여기서만 canyon_mended 설정 → tangle_heart 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch23_mended"
+  },
+  {
+   "type": "set",
+   "flag": "canyon_mended"
+  }
+ ]
+}

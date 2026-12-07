@@ -1,0 +1,27 @@
+{
+ "id": "ch13_side_cull",
+ "chapter": "ch13",
+ "title": {
+  "ko": "암초 정리",
+  "en": "The Reef Cull"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "knot_sprite",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch13_cull_offer",
+  "active": "ch13_cull_active",
+  "ready": "ch13_cull_ready",
+  "claimed": "ch13_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 knot_sprite 정확 id만."
+}

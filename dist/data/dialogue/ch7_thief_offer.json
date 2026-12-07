@@ -1,0 +1,69 @@
+{
+ "id": "ch7_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "항로 측량을 도와줘. 기점 세 곳에 서 주면 돼.",
+    "en": "Help me chart the route. Just stand at three waypoints."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "배에서 보이는 큰 바위들, 그게 기점이야.",
+    "en": "The big rocks you can see from the ship, those are the waypoints."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "같이 갈래?",
+    "en": "Coming?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "출발해요.",
+      "en": "Let's go."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "좋아, 바람이 우리 편이야.",
+    "en": "Good, the wind favors us."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "바람은 안 기다려. 빨리 와.",
+    "en": "The wind waits for no one. Hurry."
+   }
+  }
+ ]
+}

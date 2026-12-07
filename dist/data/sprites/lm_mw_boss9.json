@@ -1,0 +1,46 @@
+{
+ "cw": 157,
+ "ch": 126,
+ "ax": 65.5,
+ "ay": 125,
+ "bodyH": 81,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 9,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "id": "lm_mw_boss9",
+ "source": {
+  "pack": "LuizMelo Medieval Warrior Pack (hue-shifted derivative)",
+  "license": "CC0 1.0 (author's itch.io page states commercial use allowed)",
+  "url": "https://luizmelo.itch.io/medieval-warrior-pack",
+  "note": "base sheet from repo (assembled from original pack); not byte-compared with original zip"
+ }
+}

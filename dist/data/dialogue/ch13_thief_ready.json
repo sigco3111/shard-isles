@@ -1,0 +1,28 @@
+{
+ "id": "ch13_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 그리고 매듭 실도 손에 넣었지?",
+    "en": "You've got them all. And the knot thread too?"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이걸 해도에 대면... 보여. 바다 너머, 아틀라스.",
+    "en": "Against the chart, like so... see? Beyond the sea. Atlas."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch7_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "부표가 돌아왔군. 항로가 밝아졌어.",
+    "en": "The buoys are back. The route is lit."
+   }
+  }
+ ]
+}

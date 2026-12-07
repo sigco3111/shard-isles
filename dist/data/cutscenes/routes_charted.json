@@ -1,0 +1,15 @@
+{
+ "id": "routes_charted",
+ "skippable": true,
+ "note": "제안: routes 맵 이벤트 {\"id\":\"routes_charted\",\"anchor\":[배],\"trigger\":{\"type\":\"flag\",\"flag\":\"ch7_quest_claimed\"},\"script\":\"routes_charted\"}. ch7_quest_claimed는 메인 퀘스트 수령 시 호스트가 설정. routes_charted는 glassbloom 해금 플래그.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch7_charted"
+  },
+  {
+   "type": "set",
+   "flag": "routes_charted"
+  }
+ ]
+}

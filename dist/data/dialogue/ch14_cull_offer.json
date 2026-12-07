@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cull_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "등대 곶에 공허 갈매기 5마리. 부탁해.",
+    "en": "Void gulls in the cape, 5 of them. Please."
+   }
+  }
+ ]
+}

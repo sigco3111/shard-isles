@@ -1,0 +1,15 @@
+{
+ "id": "ep_fort_change",
+ "skippable": true,
+ "note": "제안: fort 맵 이벤트 {\"id\":\"ep_fort_change\",\"anchor\":[지휘관 위치],\"trigger\":{\"type\":\"talk\",\"target\":\"commander\",\"once\":true,\"requires_flags\":[\"fort_incursion_done\",\"world_mended\"]},\"script\":\"ep_fort_change\"}.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ep_fort_change"
+  },
+  {
+   "type": "set",
+   "flag": "ep_fort_seen"
+  }
+ ]
+}

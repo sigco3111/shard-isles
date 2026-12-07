@@ -1,0 +1,60 @@
+{
+ "id": "ch10_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "옛 실타래 다섯 개. 골동품 값이... 아니, 실이 아까워.",
+    "en": "Five old bobbins. Antique value... I mean, the thread matters."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "찾아줄래?",
+    "en": "Will you find them?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "찾아올게요.",
+      "en": "I will find them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "먼지 쌓인 서랍을 봐.",
+    "en": "Check dusty drawers."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "실타래는 도망 안 가. ...가끔 가.",
+    "en": "Bobbins don't run. ...Sometimes they do."
+   }
+  }
+ ]
+}

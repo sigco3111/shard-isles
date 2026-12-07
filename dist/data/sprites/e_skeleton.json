@@ -1,0 +1,46 @@
+{
+ "id": "e_skeleton",
+ "cw": 63,
+ "ch": 64,
+ "ax": 31.0,
+ "ay": 60,
+ "bodyH": 50,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 8,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "source": {
+  "pack": "LuizMelo Monsters Creatures Fantasy (skeleton; origin assumed, sheet assembled in od-defense)",
+  "license": "CC0",
+  "url": "https://luizmelo.itch.io/monsters-creatures-fantasy",
+  "via": "sigco3111/od-defense assets (sheet assembled there)"
+ }
+}

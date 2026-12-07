@@ -1,0 +1,23 @@
+{
+ "id": "c7_a",
+ "since": 7,
+ "name": "해적 고블린",
+ "sprite": "e_goblin_c7",
+ "stats": {
+  "hp": 118,
+  "atk": 22,
+  "def": 10,
+  "spd": 6
+ },
+ "exp": 38,
+ "gil": 25,
+ "skills": [
+  "gale_slash",
+  "anchor_drop"
+ ],
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ }
+}

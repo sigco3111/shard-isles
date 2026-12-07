@@ -1,0 +1,8 @@
+{
+ "id": "rubble_wall",
+ "name": "돌더미 방벽",
+ "kind": "heal",
+ "power": 3.0,
+ "mp": 5,
+ "target": "self"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch10_forge",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "바늘을 이리. 결정 실을 바늘귀에.",
+    "en": "The needle, here. Crystal thread to its eye."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "...되었네. 참바늘. 이 바늘은 땅뿐 아니라 사람도 기울 수 있어.",
+    "en": "...Done. The True Needle. It mends not only land, but people too."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "먼저 기울 사람이 누군지는, 자네들이 알고 있겠지.",
+    "en": "Whom to mend first, you already know."
+   }
+  }
+ ]
+}

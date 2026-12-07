@@ -1,0 +1,19 @@
+{
+ "id": "ch16_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심연 파편 3개를 모아 줘. 유리 심연에 있어.",
+    "en": "Gather 3 abyss shards. They're in the glass abyss."
+   }
+  }
+ ]
+}

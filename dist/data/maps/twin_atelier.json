@@ -1,0 +1,338 @@
+{
+ "id": "twin_atelier",
+ "node": "twin_atelier",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "쌍둥이 공방",
+  "en": "Twin Atelier"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 293,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "twin",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "loom_floor",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "fray_mites"
+  },
+  {
+   "id": "bobbin_nook",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "bobbin_hall",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "fray_mites_2"
+  },
+  {
+   "id": "atelier_loom",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "loom_floor",
+   "to": "bobbin_nook",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "bobbin_hall",
+   "to": "atelier_loom",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_fray_marsh",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_seam_arcade",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_fray_marsh",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "fray_marsh",
+   "toMap": "fray_marsh",
+   "toSpawn": "from_twin_atelier"
+  },
+  {
+   "id": "to_seam_arcade",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "seam_arcade",
+   "toMap": "seam_arcade",
+   "toSpawn": "from_twin_atelier",
+   "requiresHint": {
+    "flag": "twin_atelier_open"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "twin_bobbin_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "twin_bobbin",
+   "count": 1,
+   "flag": "twin_bobbin_1"
+  },
+  {
+   "id": "twin_bobbin_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "twin_bobbin",
+   "count": 1,
+   "flag": "twin_bobbin_2"
+  },
+  {
+   "id": "twin_bobbin_3",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "twin_bobbin",
+   "count": 1,
+   "flag": "twin_bobbin_3"
+  },
+  {
+   "id": "beacon_twin_atelier",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "twin_atelier_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "marsh_soothed"
+    ]
+   },
+   "script": "twin_atelier_enter"
+  },
+  {
+   "id": "twin_atelier_forge",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch28_quest_claimed"
+    ]
+   },
+   "script": "twin_atelier_forge"
+  },
+  {
+   "id": "twin_atelier_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "golem_unwound",
+    "once": true
+   },
+   "script": "twin_atelier_after"
+  }
+ ],
+ "encounters": {
+  "fray_mites": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "fray_mite",
+     "fray_mite"
+    ],
+    [
+     "fray_mite",
+     "fray_mite",
+     "fray_mite"
+    ]
+   ]
+  },
+  "fray_mites_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "fray_mite",
+     "fray_mite",
+     "fray_mite"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "spool_golem"
+    ]
+   ],
+   "winFlag": "golem_unwound",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

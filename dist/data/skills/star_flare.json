@@ -1,0 +1,8 @@
+{
+ "id": "star_flare",
+ "name": "별빛 폭발",
+ "kind": "magic",
+ "power": 2.0,
+ "mp": 0,
+ "target": "all"
+}

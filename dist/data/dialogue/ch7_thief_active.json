@@ -1,0 +1,19 @@
+{
+ "id": "ch7_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기점 세 곳. 배에서 보이는 큰 바위들이야.",
+    "en": "Three waypoints. The big rocks visible from the ship."
+   }
+  }
+ ]
+}

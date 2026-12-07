@@ -1,0 +1,31 @@
+{
+ "id": "sunken_enter",
+ "skippable": true,
+ "note": "제안: sunken 맵 이벤트 {\"id\":\"sunken_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"sunken_enter\"}. 노드 잠금 unlock.flags ['glass_thread_taken'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.15
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch9_sunken_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.5,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "sunken_enter_seen"
+  }
+ ]
+}

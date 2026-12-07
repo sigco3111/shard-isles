@@ -1,0 +1,8 @@
+{
+ "id": "mist_c7",
+ "name": "해풍 마력약",
+ "mp": 43,
+ "target": "ally",
+ "count": 0,
+ "price": 75
+}

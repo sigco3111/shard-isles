@@ -1,0 +1,10 @@
+{
+  "id": "fort_enter", "skippable": true,
+  "note": "제안: fort 맵 이벤트 {\"id\":\"fort_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"fort_enter\"}. 맵 미작성이라 카메라는 zoom만 사용, 좌표는 맵 확정 후 추가.",
+  "steps": [
+    { "type": "camera", "to": { "zoom": 1.1 }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch3_fort_enter" },
+    { "type": "camera", "to": { "zoom": 1.0 }, "duration": 0.5, "ease": "inout" },
+    { "type": "set", "flag": "fort_enter_seen" }
+  ]
+}

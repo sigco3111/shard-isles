@@ -1,0 +1,28 @@
+{
+ "id": "ch20_loosened",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "갈대가... 일어서요! 한꺼번에!",
+    "en": "The reeds are standing! All at once!"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "바람이 지나가요. 이 습지에 처음으로요.",
+    "en": "Wind passes through. For the first time in this marsh."
+   }
+  }
+ ]
+}

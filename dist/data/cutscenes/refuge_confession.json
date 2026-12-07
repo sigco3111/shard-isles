@@ -1,0 +1,15 @@
+{
+ "id": "refuge_confession",
+ "skippable": true,
+ "note": "제안: refuge 맵 이벤트 {\"id\":\"refuge_confession\",\"anchor\":[해체자 위치],\"trigger\":{\"type\":\"talk\",\"target\":\"unraveler\"},\"script\":\"refuge_confession\"}. unraveler npc 신규(portrait 임시 wanderer).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch11_confession"
+  },
+  {
+   "type": "set",
+   "flag": "confession_seen"
+  }
+ ]
+}

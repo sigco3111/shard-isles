@@ -1,0 +1,27 @@
+{
+ "id": "ep_mine_leftovers",
+ "chapter": "epilogue",
+ "title": {
+  "ko": "남은 뼈 정리",
+  "en": "Leftover Bones"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "skeleton",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 60
+ },
+ "dialogue": {
+  "none": "ep_miner_offer",
+  "active": "ep_miner_active",
+  "ready": "ep_miner_ready",
+  "claimed": "ep_miner_claimed"
+ },
+ "note": "선행 플래그 world_mended. kill은 skeleton 정확 id만."
+}

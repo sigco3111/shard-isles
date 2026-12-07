@@ -1,0 +1,27 @@
+{
+ "id": "ch26_side_cull",
+ "chapter": "ch26",
+ "title": {
+  "ko": "거울 부두 정리",
+  "en": "The Mirror Quay Cull"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch26_cull_offer",
+  "active": "ch26_cull_active",
+  "ready": "ch26_cull_ready",
+  "claimed": "ch26_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 fray_mite 정확 id만."
+}

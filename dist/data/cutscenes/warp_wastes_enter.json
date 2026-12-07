@@ -1,0 +1,23 @@
+{
+ "id": "warp_wastes_enter",
+ "skippable": true,
+ "note": "제안: warp_wastes 맵 이벤트 {\"id\":\"warp_wastes_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"bazaar_open\"]},\"script\":\"warp_wastes_enter\"}. 여기서만 warp_wastes_seen 설정. warp_wastes 노드 잠금 unlock.flags ['bazaar_open'], links ['hush_bazaar'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch22_wastes_enter"
+  },
+  {
+   "type": "set",
+   "flag": "warp_wastes_seen"
+  }
+ ]
+}

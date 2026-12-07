@@ -1,0 +1,23 @@
+{
+ "id": "c9_a",
+ "since": 9,
+ "name": "균열 고블린",
+ "sprite": "e_goblin_c9",
+ "stats": {
+  "hp": 160,
+  "atk": 30,
+  "def": 15,
+  "spd": 6
+ },
+ "exp": 52,
+ "gil": 34,
+ "skills": [
+  "rift_bite",
+  "rift_surge"
+ ],
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "star_reef_enter",
+ "skippable": true,
+ "note": "제안: star_reef 맵 이벤트 {\"id\":\"star_reef_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"first_seam_mended\"]},\"script\":\"star_reef_enter\"}. 여기서만 star_knot_seen 설정. star_reef 노드 잠금 unlock.flags ['world_mended'], links ['harbor'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch13_reef_enter"
+  },
+  {
+   "type": "set",
+   "flag": "star_knot_seen"
+  }
+ ]
+}

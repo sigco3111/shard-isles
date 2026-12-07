@@ -1,0 +1,19 @@
+{
+ "id": "ch9_wanderer_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "다음은 그의 조각 섬이야. 싸우러가 아니라, 기우러 가는 거야.",
+    "en": "Next, his shard isle. We go not to fight, but to mend."
+   }
+  }
+ ]
+}

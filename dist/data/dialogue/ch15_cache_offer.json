@@ -1,0 +1,19 @@
+{
+ "id": "ch15_cache_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "종 산호 2개를 모아 줘. 잠긴 탑에 있어.",
+    "en": "Gather 2 bell coral. They're in the drowned tower."
+   }
+  }
+ ]
+}

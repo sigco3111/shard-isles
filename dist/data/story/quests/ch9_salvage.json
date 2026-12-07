@@ -1,0 +1,27 @@
+{
+ "id": "ch9_salvage",
+ "chapter": "ch9",
+ "title": {
+  "ko": "침몰 유품",
+  "en": "Sunken Relics"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "sunken_relic",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch9_thief_offer",
+  "active": "ch9_thief_active",
+  "ready": "ch9_thief_ready",
+  "claimed": "ch9_thief_claimed"
+ },
+ "note": "sunken_relic은 신규 아이템 제안."
+}

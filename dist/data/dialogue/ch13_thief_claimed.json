@@ -1,0 +1,28 @@
+{
+ "id": "ch13_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "암초 끝에 수호자가 있어. 매듭을 지키는 놈.",
+    "en": "A guardian waits at the reef's end. It keeps the knot."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그걸 쓰러뜨려야 항로가 열려.",
+    "en": "Only when it falls does the lane open."
+   }
+  }
+ ]
+}

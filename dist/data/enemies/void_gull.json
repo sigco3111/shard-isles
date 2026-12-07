@@ -1,0 +1,23 @@
+{
+ "id": "void_gull",
+ "since": 7,
+ "name": "공백새",
+ "sprite": "e_goblin_c7",
+ "stats": {
+  "hp": 76,
+  "atk": 24,
+  "def": 10,
+  "spd": 10
+ },
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "skills": [
+  "gale_slash",
+  "squall"
+ ],
+ "exp": 38,
+ "gil": 25
+}

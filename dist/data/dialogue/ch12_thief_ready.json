@@ -1,0 +1,19 @@
+{
+ "id": "ch12_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "대단해. 이건... 정말 대단해.",
+    "en": "Amazing. This is... truly amazing."
+   }
+  }
+ ]
+}

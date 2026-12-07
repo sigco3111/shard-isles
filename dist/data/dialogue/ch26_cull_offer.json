@@ -1,0 +1,19 @@
+{
+ "id": "ch26_cull_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "거울 부두에 마모 벌레 4마리. 부탁해.",
+    "en": "Fray mites in the mirror quay, 4 of them. Please."
+   }
+  }
+ ]
+}

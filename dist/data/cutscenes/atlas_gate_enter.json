@@ -1,0 +1,23 @@
+{
+ "id": "atlas_gate_enter",
+ "skippable": true,
+ "note": "제안: atlas_gate 맵 이벤트 {\"id\":\"atlas_gate_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"atlas_course_charts\"]},\"script\":\"atlas_gate_enter\"}. 여기서만 atlas_gate_lit 설정. atlas_gate 노드 잠금 unlock.flags ['atlas_course_charts'], links ['star_reef'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch14_gate_enter"
+  },
+  {
+   "type": "set",
+   "flag": "atlas_gate_lit"
+  }
+ ]
+}

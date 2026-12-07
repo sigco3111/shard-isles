@@ -1,0 +1,19 @@
+{
+ "id": "ch24_noa_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심장은 울고 있어. 얽힘의 울음은 조용해.",
+    "en": "The Heart weeps. The tangle's weeping is silent."
+   }
+  }
+ ]
+}

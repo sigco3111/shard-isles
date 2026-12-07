@@ -1,0 +1,19 @@
+{
+ "id": "ep_miner_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "이제 광부들이 안심하고 들어가겠어.",
+    "en": "Now the miners can walk in without fear."
+   }
+  }
+ ]
+}

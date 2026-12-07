@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cull_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 습지에 마모 벌레 6마리. 부탁해.",
+    "en": "Fray mites in the fray marsh, 6 of them. Please."
+   }
+  }
+ ]
+}

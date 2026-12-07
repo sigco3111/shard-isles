@@ -1,0 +1,27 @@
+{
+ "id": "ch8_husk_cull",
+ "chapter": "ch8",
+ "title": {
+  "ko": "결정 허물",
+  "en": "Crystal Husks"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "crystal_husk",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 90,
+  "exp": 70
+ },
+ "dialogue": {
+  "none": "ch8_knight_offer",
+  "active": "ch8_knight_active",
+  "ready": "ch8_knight_ready",
+  "claimed": "ch8_knight_claimed"
+ },
+ "note": "kill은 crystal_husk 정확 id만."
+}

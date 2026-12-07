@@ -1,0 +1,10 @@
+{
+  "id": "fort_incursion_after", "skippable": true,
+  "note": "제안: fort 맵 이벤트 {\"id\":\"fort_incursion_after\",\"anchor\":[성벽 안쪽],\"trigger\":{\"type\":\"flag\",\"flag\":\"fort_incursion_won\"},\"script\":\"fort_incursion_after\"}. 여기서만 seal_route_open 설정(플래그 단일 설정 원칙).",
+  "steps": [
+    { "type": "dialogue", "ref": "ch3_incursion_post" },
+    { "type": "emit", "name": "recruit", "data": { "character": "knight" } },
+    { "type": "set", "flag": "fort_incursion_done" },
+    { "type": "set", "flag": "seal_route_open" }
+  ]
+}

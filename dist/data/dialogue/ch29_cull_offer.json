@@ -1,0 +1,19 @@
+{
+ "id": "ch29_cull_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "솔기 회랑에 날줄 임프 5마리. 부탁해.",
+    "en": "Warp imps in the seam arcade, 5 of them. Please."
+   }
+  }
+ ]
+}

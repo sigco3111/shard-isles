@@ -1,0 +1,27 @@
+{
+ "id": "miner",
+ "since": 2,
+ "name": "광부 방패수",
+ "accent": "#c08a50",
+ "sprite": "lm_mw",
+ "stats": {
+  "hp": 78,
+  "mp": 12,
+  "atk": 8,
+  "mag": 6,
+  "mdef": 3,
+  "spd": 4,
+  "def": 8
+ },
+ "skills": [
+  "pick_strike",
+  "tremor",
+  "rubble_wall"
+ ],
+ "limit": {
+  "name": "낙반",
+  "power": 3.8,
+  "kind": "phys",
+  "target": "all"
+ }
+}

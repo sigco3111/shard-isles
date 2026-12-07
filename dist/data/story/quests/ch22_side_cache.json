@@ -1,0 +1,27 @@
+{
+ "id": "ch22_side_cache",
+ "chapter": "ch22",
+ "title": {
+  "ko": "날줄 황야 수집",
+  "en": "The Warp Wastes Cache"
+ },
+ "giver": "knotwright_noa",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "warp_strand",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch22_cache_offer",
+  "active": "ch22_cache_active",
+  "ready": "ch22_cache_ready",
+  "claimed": "ch22_cache_claimed"
+ },
+ "note": "사이드: warp_strand는 맵 전리품(맵 담당 배치)."
+}

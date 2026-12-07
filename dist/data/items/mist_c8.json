@@ -1,0 +1,8 @@
+{
+ "id": "mist_c8",
+ "name": "서고 마력약",
+ "mp": 48,
+ "target": "ally",
+ "count": 0,
+ "price": 85
+}

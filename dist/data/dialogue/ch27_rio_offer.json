@@ -1,0 +1,28 @@
+{
+ "id": "ch27_rio_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 벌레 여덟. 덩어리 주변에 깔렸어.",
+    "en": "Eight fray mites, strewn around the lump."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고 접점까지 가자. 두 세계가 닿는 곳.",
+    "en": "Then to the touchpoint. Where the worlds meet."
+   }
+  }
+ ]
+}

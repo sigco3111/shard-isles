@@ -1,0 +1,32 @@
+{
+ "id": "ch26_mirror_quay",
+ "chapter": "ch26",
+ "title": {
+  "ko": "거울 부두",
+  "en": "Mirror Quay"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "mirror_spool",
+   "need": 2
+  },
+  {
+   "type": "talk",
+   "target": "rio",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 440,
+  "exp": 380
+ },
+ "dialogue": {
+  "none": "ch26_thief_offer",
+  "active": "ch26_thief_active",
+  "ready": "ch26_thief_ready",
+  "claimed": "ch26_thief_claimed"
+ },
+ "note": "mirror_spool은 mirror_quay 맵 전리품/상인 교환(맵 담당 배치). rio는 신규 NPC, 초상화 임시 apprentice. 수령 시 호스트가 ch26_quest_claimed 설정 → mirror_quay_rio."
+}

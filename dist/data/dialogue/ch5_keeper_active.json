@@ -1,0 +1,19 @@
+{
+ "id": "ch5_keeper_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "공방 지킴이",
+  "en": "Atelier Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "항구, 광맥, 요새. 세 마을의 실 한 올씩이야.",
+    "en": "Harbor, lode, bastion. One strand from each."
+   }
+  }
+ ]
+}

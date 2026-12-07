@@ -1,0 +1,19 @@
+{
+ "id": "ch18_cull_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이걸로 충분해.",
+    "en": "Thank you. This is enough."
+   }
+  }
+ ]
+}

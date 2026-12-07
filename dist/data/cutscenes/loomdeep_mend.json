@@ -1,0 +1,30 @@
+{
+ "id": "loomdeep_mend",
+ "skippable": false,
+ "note": "제안: loomdeep 맵 이벤트 {\"id\":\"loomdeep_mend\",\"anchor\":[최심층],\"trigger\":{\"type\":\"flag\",\"flag\":\"loomdeep_boss_defeated\"},\"script\":\"loomdeep_mend\"}. 2부 엔딩, skippable false 제안.",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.3
+   },
+   "duration": 1.2,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch12_mend"
+  },
+  {
+   "type": "set",
+   "flag": "first_seam_mended"
+  },
+  {
+   "type": "emit",
+   "name": "ending",
+   "data": {
+    "chapter": "ch12"
+   }
+  }
+ ]
+}

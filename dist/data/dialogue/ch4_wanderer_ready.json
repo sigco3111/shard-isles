@@ -1,0 +1,9 @@
+{
+  "id": "ch4_wanderer_ready", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "smile", "text": { "ko": "봉인 실을 찾았군. ...그리고 새 동료도 데려왔어?", "en": "You found the seal-thread. ...And brought a new companion too?" }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "이제 대바늘만 남았어. 옛 수선공들의 공방으로 가자.", "en": "Only the Great Needle remains. To the old repairers' atelier." } }
+  ]
+}

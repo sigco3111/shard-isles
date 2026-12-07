@@ -1,0 +1,27 @@
+{
+ "id": "ch29_side_cull",
+ "chapter": "ch29",
+ "title": {
+  "ko": "솔기 회랑 정리",
+  "en": "The Seam Arcade Cull"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "warp_imp",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch29_cull_offer",
+  "active": "ch29_cull_active",
+  "ready": "ch29_cull_ready",
+  "claimed": "ch29_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 warp_imp 정확 id만."
+}

@@ -1,0 +1,8 @@
+{
+ "id": "mist_c10",
+ "name": "하늘길 마력약",
+ "mp": 59,
+ "target": "ally",
+ "count": 0,
+ "price": 105
+}

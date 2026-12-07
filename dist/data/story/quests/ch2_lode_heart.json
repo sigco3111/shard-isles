@@ -1,0 +1,19 @@
+{
+  "id": "ch2_lode_heart",
+  "chapter": "ch2",
+  "title": { "ko": "광맥의 심장", "en": "Heart of the Lode" },
+  "giver": "miner",
+  "steps": [
+    { "type": "kill", "target": "skeleton", "need": 5 },
+    { "type": "reach", "target": "lode_heart", "need": 1 }
+  ],
+  "ready_when_flag": "mine_boss_defeated",
+  "reward": { "gil": 60, "exp": 40, "items": ["ether"] },
+  "dialogue": {
+    "none": "ch2_miner_offer",
+    "active": "ch2_miner_active",
+    "ready": "ch2_miner_ready",
+    "claimed": "ch2_miner_claimed"
+  },
+  "note": "kill은 'skeleton' 정확 id만 집계(ch1 고블린과 같은 확정 규칙). 보스 전리품 이음석과 동료 합류 연출은 mine_clear 컷신이 담당."
+}

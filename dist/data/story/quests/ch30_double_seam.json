@@ -1,0 +1,28 @@
+{
+ "id": "ch30_double_seam",
+ "chapter": "ch30",
+ "title": {
+  "ko": "이중 솔기",
+  "en": "The Double Seam"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "seam_heart",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 600,
+  "exp": 550
+ },
+ "dialogue": {
+  "none": "ch30_keeper_offer",
+  "active": "ch30_keeper_active",
+  "ready": "ch30_keeper_ready",
+  "claimed": "ch30_keeper_claimed"
+ },
+ "note": "seam_heart는 double_seam 맵 zone id 제안. ready_when_flag seam_gate_open은 double_seam_enter 컷신에서 설정. 수령 시 호스트가 ch30_quest_claimed 설정 → double_seam_fray.",
+ "ready_when_flag": "seam_gate_open"
+}

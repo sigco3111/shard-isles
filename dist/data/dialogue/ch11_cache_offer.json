@@ -1,0 +1,19 @@
+{
+ "id": "ch11_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀린 실 2개를 모아 줘. 피난처에 있어.",
+    "en": "Gather 2 loose thread. They're in the refuge."
+   }
+  }
+ ]
+}

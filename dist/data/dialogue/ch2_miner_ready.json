@@ -1,0 +1,9 @@
+{
+  "id": "ch2_miner_ready", "portrait": "miner",
+  "speaker": { "ko": "광부 방패수", "en": "Miner Shieldbearer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "파수꾼을 쓰러뜨렸어... 광맥이 다시 울리는 게 들려.", "en": "The warden has fallen... I can hear the lode hum again." }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "자, 네 몫이야. 그리고... 고마워, 진심으로.", "en": "Here, your share. And... thank you, truly." } }
+  ]
+}

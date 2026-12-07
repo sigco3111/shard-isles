@@ -1,0 +1,28 @@
+{
+ "id": "c9_e",
+ "since": 9,
+ "name": "틈새 감시자",
+ "sprite": "e_skeleton_c9",
+ "stats": {
+  "hp": 112,
+  "atk": 32,
+  "def": 16,
+  "spd": 8,
+  "mag": 23,
+  "mdef": 16
+ },
+ "exp": 52,
+ "gil": 34,
+ "skills": [
+  "rift_surge",
+  "hollow_touch"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

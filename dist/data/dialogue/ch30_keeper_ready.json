@@ -1,0 +1,28 @@
+{
+ "id": "ch30_keeper_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "문이 열렸어. 심장의 방이야.",
+    "en": "The door is open. The heart's chamber."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "준비해. 마지막 솔기 — 아니, 첫 이중 솔기야.",
+    "en": "Ready. The last seam — no, the first double seam."
+   }
+  }
+ ]
+}

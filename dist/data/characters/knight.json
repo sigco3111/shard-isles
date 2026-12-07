@@ -1,0 +1,27 @@
+{
+ "id": "knight",
+ "since": 3,
+ "name": "요새 기사",
+ "accent": "#6a8ad0",
+ "sprite": "lm_hk2",
+ "stats": {
+  "hp": 70,
+  "mp": 14,
+  "atk": 10,
+  "mag": 5,
+  "mdef": 5,
+  "spd": 5,
+  "def": 7
+ },
+ "skills": [
+  "shield_bash",
+  "rally_heal",
+  "bastion_cry"
+ ],
+ "limit": {
+  "name": "철벽 돌격",
+  "power": 4.4,
+  "kind": "phys",
+  "target": "all"
+ }
+}

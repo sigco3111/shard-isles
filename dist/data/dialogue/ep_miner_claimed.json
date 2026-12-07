@@ -1,0 +1,19 @@
+{
+ "id": "ep_miner_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "고향이 다시 살았어. 네 덕이야.",
+    "en": "My home lives again. Your doing."
+   }
+  }
+ ]
+}

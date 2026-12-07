@@ -1,0 +1,10 @@
+{
+  "id": "gap_mend", "skippable": false,
+  "note": "제안: gap 맵 이벤트 {\"id\":\"gap_mend\",\"anchor\":[틈 가장 깊은 곳],\"trigger\":{\"type\":\"flag\",\"flag\":\"gap_boss_defeated\"},\"script\":\"gap_mend\"}. 1차 엔딩 컷신이라 skippable false 제안. emit ending은 호스트가 엔딩/크레딧 처리. 여기서만 world_mended 설정.",
+  "steps": [
+    { "type": "camera", "to": { "zoom": 1.3 }, "duration": 1.2, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch6_mend" },
+    { "type": "set", "flag": "world_mended" },
+    { "type": "emit", "name": "ending", "data": { "chapter": "ch6" } }
+  ]
+}

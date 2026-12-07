@@ -1,0 +1,28 @@
+{
+ "id": "ch30_keeper_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심장의 방까지 가야 해. 문은 마모로 잠겨 있어.",
+    "en": "We must reach the heart's chamber. Its door is fray-locked."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "리오와 함께 바늘을 대면 문이 풀려.",
+    "en": "Touch needles with Rio and the door unwinds."
+   }
+  }
+ ]
+}

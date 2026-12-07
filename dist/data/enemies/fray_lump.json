@@ -1,0 +1,30 @@
+{
+ "id": "fray_lump",
+ "since": 27,
+ "name": "마모 덩어리",
+ "sprite": "s_fray_lump",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 3545,
+  "atk": 59,
+  "def": 40,
+  "mag": 39,
+  "mdef": 37,
+  "spd": 7
+ },
+ "skills": [
+  "fray_dust",
+  "unspool",
+  "fray_howl"
+ ],
+ "exp": 1188,
+ "gil": 756,
+ "boss": true
+}

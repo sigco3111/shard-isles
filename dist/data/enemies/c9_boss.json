@@ -1,0 +1,23 @@
+{
+ "id": "c9_boss",
+ "since": 9,
+ "name": "균열의 군주",
+ "sprite": "lm_mw_boss9",
+ "stats": {
+  "hp": 1120,
+  "atk": 40,
+  "def": 19,
+  "mag": 28,
+  "mdef": 18,
+  "spd": 7
+ },
+ "exp": 440,
+ "gil": 280,
+ "skills": [
+  "rift_bite",
+  "rift_surge",
+  "hollow_touch",
+  "void_pulse"
+ ],
+ "boss": true
+}

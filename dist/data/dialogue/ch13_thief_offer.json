@@ -1,0 +1,28 @@
+{
+ "id": "ch13_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 매듭이 가리키는 방향, 암초 쪽이야.",
+    "en": "The star knots point toward the reef."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 유리 네 조각. 그게 해도의 열쇠야.",
+    "en": "Four pieces of knot glass. That's the key to the chart."
+   }
+  }
+ ]
+}

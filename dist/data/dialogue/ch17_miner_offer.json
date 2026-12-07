@@ -1,0 +1,28 @@
+{
+ "id": "ch17_miner_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "실 기둥을 갉는 놈들 여덟. 내가 앞장설게.",
+    "en": "Eight gnawers on the thread pillar. I'll take point."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고 꼭대기까지 올라가. 기둥의 심이 있어.",
+    "en": "Then climb to the top. The pillar's heart is there."
+   }
+  }
+ ]
+}

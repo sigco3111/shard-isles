@@ -1,0 +1,9 @@
+{
+ "id": "chain_spark",
+ "name": "연쇄 스파크",
+ "kind": "magic",
+ "power": 2.4,
+ "mp": 10,
+ "target": "all",
+ "elem": "lightning"
+}

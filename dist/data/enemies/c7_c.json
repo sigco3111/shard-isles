@@ -1,0 +1,26 @@
+{
+ "id": "c7_c",
+ "since": 7,
+ "name": "폭풍 해골",
+ "sprite": "e_skeleton_c7",
+ "stats": {
+  "hp": 177,
+  "atk": 20,
+  "def": 14,
+  "spd": 4
+ },
+ "exp": 38,
+ "gil": 25,
+ "skills": [
+  "squall",
+  "gale_slash"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "unraveler",
+ "since": 6,
+ "name": "해체자",
+ "sprite": "e_unraveler",
+ "stats": {
+  "hp": 1000,
+  "atk": 22,
+  "def": 9,
+  "mag": 17,
+  "mdef": 7,
+  "spd": 8
+ },
+ "skills": [
+  "unravel_cut",
+  "seam_tear",
+  "thread_sever",
+  "void_pulse"
+ ],
+ "exp": 400,
+ "gil": 300,
+ "boss": true
+}

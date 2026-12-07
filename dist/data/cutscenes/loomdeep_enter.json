@@ -1,0 +1,31 @@
+{
+ "id": "loomdeep_enter",
+ "skippable": true,
+ "note": "제안: loomdeep 맵 이벤트 {\"id\":\"loomdeep_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"true_needle_ready\"]},\"script\":\"loomdeep_enter\"}. 노드 잠금 unlock.flags ['true_needle_ready'](결합 플래그, refuge_mend에서 설정).",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.2
+   },
+   "duration": 1.0,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch12_loomdeep_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.6,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "loomdeep_enter_seen"
+  }
+ ]
+}

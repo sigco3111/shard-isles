@@ -1,0 +1,8 @@
+{
+ "id": "loom_lash",
+ "name": "직조 채찍",
+ "kind": "magic",
+ "power": 2.5,
+ "mp": 0,
+ "target": "all"
+}

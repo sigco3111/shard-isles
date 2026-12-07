@@ -1,0 +1,19 @@
+{
+ "id": "daily_loosening_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "의뢰인",
+  "en": "Client"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "오늘의 풀림, 아직이야.",
+    "en": "Today's loosening is still out there."
+   }
+  }
+ ]
+}

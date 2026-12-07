@@ -1,0 +1,26 @@
+{
+ "id": "c8_b",
+ "since": 8,
+ "name": "먼지 골렘병",
+ "sprite": "e_skeleton_c8",
+ "stats": {
+  "hp": 111,
+  "atk": 32,
+  "def": 15,
+  "spd": 9
+ },
+ "exp": 45,
+ "gil": 29,
+ "skills": [
+  "page_cut",
+  "dust_storm"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

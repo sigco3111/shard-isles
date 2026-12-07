@@ -1,0 +1,27 @@
+{
+ "id": "ch2_side_cache",
+ "chapter": "ch2",
+ "title": {
+  "ko": "광맥 수집",
+  "en": "The Mine Cache"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "seamstone",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch2_cache_offer",
+  "active": "ch2_cache_active",
+  "ready": "ch2_cache_ready",
+  "claimed": "ch2_cache_claimed"
+ },
+ "note": "사이드: seamstone는 맵 전리품(맵 담당 배치)."
+}

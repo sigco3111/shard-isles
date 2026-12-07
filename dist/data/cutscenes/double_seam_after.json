@@ -1,0 +1,22 @@
+{
+ "id": "double_seam_after",
+ "skippable": true,
+ "note": "제안: double_seam 맵 이벤트 {\"id\":\"double_seam_after\",\"anchor\":[심장의 방],\"trigger\":{\"type\":\"flag\",\"flag\":\"avatar_unraveled\",\"once\":true},\"script\":\"double_seam_after\"}. 여기서만 worlds_resewn 설정. 마지막 emit ending{chapter:'ch30'}은 호스트가 5부 엔딩 화면으로 처리(ch12/ch18/ch24와 동일 계약).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch30_finale"
+  },
+  {
+   "type": "set",
+   "flag": "worlds_resewn"
+  },
+  {
+   "type": "emit",
+   "name": "ending",
+   "data": {
+    "chapter": "ch30"
+   }
+  }
+ ]
+}

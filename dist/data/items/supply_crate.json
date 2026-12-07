@@ -1,0 +1,8 @@
+{
+ "id": "supply_crate",
+ "name": "보급 상자",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "에필로그/일일 퀘스트 fetch 재료. 판매 불가."
+}

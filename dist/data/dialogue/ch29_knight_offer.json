@@ -1,0 +1,28 @@
+{
+ "id": "ch29_knight_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 벌레 여덟. 회랑에 스며들었어.",
+    "en": "Eight fray mites seeped into the arcade."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고 회랑 중점까지. 솔기의 정중앙이야.",
+    "en": "Then to the arcade's midpoint. The seam's exact center."
+   }
+  }
+ ]
+}

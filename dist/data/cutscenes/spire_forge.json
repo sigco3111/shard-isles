@@ -1,0 +1,23 @@
+{
+ "id": "spire_forge",
+ "skippable": true,
+ "note": "제안: spire 맵 이벤트 {\"id\":\"spire_forge\",\"anchor\":[화로],\"trigger\":{\"type\":\"flag\",\"flag\":\"ch10_quest_claimed\"},\"script\":\"spire_forge\"}. 여기서만 true_needle_forged 설정(refuge 해금).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch10_forge"
+  },
+  {
+   "type": "emit",
+   "name": "give_item",
+   "data": {
+    "item": "true_needle",
+    "count": 1
+   }
+  },
+  {
+   "type": "set",
+   "flag": "true_needle_forged"
+  }
+ ]
+}

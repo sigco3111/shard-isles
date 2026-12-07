@@ -1,0 +1,28 @@
+{
+ "id": "ch18_keeper_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "직조틀의 심장까지 가야 해. 잔영이 길을 열어 줄 거야.",
+    "en": "We must reach the Loom's heart. The Echo will open the way."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그를... 허락해 줘. 멈추는 걸.",
+    "en": "Allow him... to stop."
+   }
+  }
+ ]
+}

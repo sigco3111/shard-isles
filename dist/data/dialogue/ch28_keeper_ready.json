@@ -1,0 +1,28 @@
+{
+ "id": "ch28_keeper_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "두 보빈이 맞물렸어. 소리를 들어 봐.",
+    "en": "The bobbins meshed. Hear that sound."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이제 바늘만 남았어.",
+    "en": "Only the needle remains."
+   }
+  }
+ ]
+}

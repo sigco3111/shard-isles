@@ -1,0 +1,28 @@
+{
+ "id": "ch20_wanderer_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "얽힘 위습 여섯. 그리고 얽힘샘까지 가 줘.",
+    "en": "Six tangle wisps, and on to the tangle spring."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "샘을 막는 올가미를 끊어야 해.",
+    "en": "The snare choking the spring must be cut."
+   }
+  }
+ ]
+}

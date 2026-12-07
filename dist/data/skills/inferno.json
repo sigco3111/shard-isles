@@ -1,0 +1,9 @@
+{
+ "id": "inferno",
+ "name": "업화",
+ "kind": "magic",
+ "power": 2.9,
+ "mp": 13,
+ "target": "all",
+ "elem": "fire"
+}

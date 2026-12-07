@@ -1,0 +1,19 @@
+{
+ "id": "ch4_cull_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "봉인서고에 공허 스프라이트 5마리. 부탁해.",
+    "en": "Void sprites in the seal archive, 5 of them. Please."
+   }
+  }
+ ]
+}

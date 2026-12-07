@@ -1,0 +1,28 @@
+{
+ "id": "ch8_glassbloom_clear",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "이 결정 실... 광맥의 이음석과 결이 비슷해.",
+    "en": "This crystal thread... its grain resembles the lode's seamstone."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "가져가. 대바늘을 다시 벼릴 때 쓸 수 있을 거야.",
+    "en": "Take it. It will serve when the Great Needle is reforged."
+   }
+  }
+ ]
+}

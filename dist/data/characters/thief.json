@@ -1,0 +1,27 @@
+{
+ "id": "thief",
+ "since": 4,
+ "name": "항구 도적 겸 항해사",
+ "accent": "#3aa6a0",
+ "sprite": "lm_hk_rogue",
+ "stats": {
+  "hp": 44,
+  "mp": 16,
+  "atk": 9,
+  "mag": 4,
+  "mdef": 3,
+  "spd": 12,
+  "def": 3
+ },
+ "skills": [
+  "cutlass_flurry",
+  "poison_dart",
+  "tailwind"
+ ],
+ "limit": {
+  "name": "폭풍 속 일격",
+  "power": 5.6,
+  "kind": "phys",
+  "target": "one"
+ }
+}

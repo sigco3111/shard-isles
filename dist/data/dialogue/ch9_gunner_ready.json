@@ -1,0 +1,19 @@
+{
+ "id": "ch9_gunner_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "정리됐네. 발 붙일 곳이 생겼어.",
+    "en": "Cleared. Now there is ground to stand on."
+   }
+  }
+ ]
+}

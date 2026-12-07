@@ -1,0 +1,60 @@
+{
+ "id": "ep_commander_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "성벽 안쪽을 한번 더 봐 주시오. 정기 점검이오.",
+    "en": "Inspect inside the walls once more. A regular check."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "부탁하겠소.",
+    "en": "I ask it of you."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "다녀올게요.",
+      "en": "I will go."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "든든하오.",
+    "en": "Reassuring."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "점검은 미루는 순간 늦는 법이오.",
+    "en": "An inspection postponed is an inspection missed."
+   }
+  }
+ ]
+}

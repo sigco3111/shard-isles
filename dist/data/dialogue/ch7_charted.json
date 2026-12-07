@@ -1,0 +1,28 @@
+{
+ "id": "ch7_charted",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "기점 셋, 항로 확보. 이제 먼 조각군도 우리 구역이야.",
+    "en": "Three waypoints, route secured. The far cluster is our turf now."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "첫 기착지는 유리 꽃밭 섬. 이음이 결정처럼 굳은 곳이래.",
+    "en": "First port: Glassbloom Isle. They say its seams hardened like crystal."
+   }
+  }
+ ]
+}

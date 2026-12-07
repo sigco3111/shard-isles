@@ -1,0 +1,373 @@
+{
+ "id": "glass_abyss",
+ "node": "glass_abyss",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "유리 심연",
+  "en": "Glass Abyss"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 223,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "abyss",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "shard_field",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "abyss_1"
+  },
+  {
+   "id": "shard_nook",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "husk_hall",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "abyss_2"
+  },
+  {
+   "id": "prism_chamber",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "shard_field",
+   "to": "shard_nook",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "husk_hall",
+   "to": "prism_chamber",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_drowned_spire",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_thread_pillar",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_drowned_spire",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "drowned_spire",
+   "toMap": "drowned_spire",
+   "toSpawn": "from_glass_abyss"
+  },
+  {
+   "id": "to_thread_pillar",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "thread_pillar",
+   "toMap": "thread_pillar",
+   "toSpawn": "from_glass_abyss",
+   "requiresHint": {
+    "flag": "abyss_lit"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "abyss_shard_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "abyss_shard",
+   "count": 1,
+   "flag": "abyss_shard_1"
+  },
+  {
+   "id": "abyss_shard_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "abyss_shard",
+   "count": 1,
+   "flag": "abyss_shard_2"
+  },
+  {
+   "id": "abyss_shard_3",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "abyss_shard",
+   "count": 1,
+   "flag": "abyss_shard_3"
+  },
+  {
+   "id": "abyss_shard_4",
+   "type": "pickup",
+   "pos": [
+    23,
+    7
+   ],
+   "item": "abyss_shard",
+   "count": 1,
+   "flag": "abyss_shard_4"
+  },
+  {
+   "id": "abyss_shard_5",
+   "type": "pickup",
+   "pos": [
+    25,
+    5
+   ],
+   "item": "abyss_shard",
+   "count": 1,
+   "flag": "abyss_shard_5"
+  },
+  {
+   "id": "abyss_core",
+   "type": "loot",
+   "pos": [
+    23,
+    8
+   ],
+   "item": "abyss_core",
+   "count": 1,
+   "flag": "abyss_core_taken"
+  },
+  {
+   "id": "beacon_glass_abyss",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "glass_abyss_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "spire_rung"
+    ]
+   },
+   "script": "glass_abyss_enter"
+  },
+  {
+   "id": "glass_abyss_prism",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch16_quest_claimed",
+     "abyss_core_taken"
+    ]
+   },
+   "script": "glass_abyss_prism",
+   "note": "anchor = abyss heart; core must be taken first"
+  },
+  {
+   "id": "glass_abyss_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "prism_shattered",
+    "once": true
+   },
+   "script": "glass_abyss_after"
+  }
+ ],
+ "encounters": {
+  "abyss_1": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "crystal_husk",
+     "crystal_husk"
+    ],
+    [
+     "crystal_husk",
+     "crystal_husk",
+     "crystal_husk"
+    ]
+   ]
+  },
+  "abyss_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "crystal_husk",
+     "crystal_husk",
+     "crystal_husk"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "abyss_prism"
+    ]
+   ],
+   "winFlag": "prism_shattered",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

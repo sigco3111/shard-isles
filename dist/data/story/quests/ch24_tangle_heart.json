@@ -1,0 +1,28 @@
+{
+ "id": "ch24_tangle_heart",
+ "chapter": "ch24",
+ "title": {
+  "ko": "얽힘의 심장",
+  "en": "The Tangle Heart"
+ },
+ "giver": "knotwright_noa",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "heart_chamber",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 500,
+  "exp": 450
+ },
+ "dialogue": {
+  "none": "ch24_noa_offer",
+  "active": "ch24_noa_active",
+  "ready": "ch24_noa_ready",
+  "claimed": "ch24_noa_claimed"
+ },
+ "note": "heart_chamber는 tangle_heart 맵 zone id 제안. ready_when_flag heart_gate_open은 노아의 문 풀기 연출 시 호스트 설정 제안(맵 이벤트). 수령 시 호스트가 ch24_quest_claimed 설정 → tangle_heart_knotter. 엔딩 수집 아이템 knot_needle은 after 컷신 연출(맵/콘텐츠 담당).",
+ "ready_when_flag": "heart_gate_open"
+}

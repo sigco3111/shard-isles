@@ -1,0 +1,28 @@
+{
+ "id": "ch9_echo_1",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기록이 남아 있어. '오늘도 이음을 기웠다. 아이들이 바늘끝을 신기해했다.'",
+    "en": "A record remains. 'Mended seams again today. The children marveled at my needle.'"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "...그도 평범한 수선공이었어.",
+    "en": "...He was an ordinary repairer too."
+   }
+  }
+ ]
+}

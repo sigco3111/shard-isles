@@ -1,0 +1,19 @@
+{
+ "id": "ch11_miner_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "섬이 한결 안정됐어. 고마워.",
+    "en": "The isle sits steadier. Thanks."
+   }
+  }
+ ]
+}

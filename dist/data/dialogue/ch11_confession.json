@@ -1,0 +1,88 @@
+{
+ "id": "ch11_confession",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "해체자",
+  "en": "The Unraveler"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "왔는가, 바늘을 든 자들이여.",
+    "en": "You came, needle-bearers."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "나는 이제 풀 힘이 없다. 풀 것도, 남은 것도.",
+    "en": "I have no strength left to unpick. Nothing to unpick, nothing left."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "'덧옷도 입는 사람이 있다'... 네 말이 자꾸 남는다.",
+    "en": "'Even a patched coat keeps someone warm'... your words linger."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "어찌하면 좋은가.",
+    "en": "What should I do."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "이제 기우러 오세요.",
+      "en": "Come mend with us now."
+     },
+     "next": "a1"
+    },
+    {
+     "text": {
+      "ko": "혼자가 아니에요.",
+      "en": "You are not alone."
+     },
+     "next": "a2"
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "expr": "neutral",
+   "text": {
+    "ko": "...내가 푼 이음을 네가 기웠지. 그럼 내가 끊은 외로움은 누가 깁는가.",
+    "en": "...You mended the seams I unpicked. Then who mends the loneliness I severed."
+   },
+   "next": "d"
+  },
+  {
+   "id": "a2",
+   "expr": "neutral",
+   "text": {
+    "ko": "혼자가 아니다... 그 말을 듣고 싶었던 건 나였는지도 모른다.",
+    "en": "Not alone... perhaps I was the one who wanted to hear that."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "neutral",
+   "text": {
+    "ko": "데려다오. 풀린 곳으로. 이번에는... 기우는 것을 보고 싶다.",
+    "en": "Take me there. To the loosened places. This time... I want to watch a mending."
+   }
+  }
+ ]
+}

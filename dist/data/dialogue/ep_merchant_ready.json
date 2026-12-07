@@ -1,0 +1,19 @@
+{
+ "id": "ep_merchant_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "항구 상인",
+  "en": "Harbor Merchant"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "빠르네! 이제 항구가 다시 붐빌 거야.",
+    "en": "Quick! The harbor will bustle again."
+   }
+  }
+ ]
+}

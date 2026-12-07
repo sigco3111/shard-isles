@@ -1,0 +1,28 @@
+{
+ "id": "ch22_noa_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "황야 끝에 폭풍이 서 있어. 얽힘이 몰아치는 바람이야.",
+    "en": "A storm stands at the wastes' end. The tangle's wind."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "스승의 숨결이 아직 저기 남아 있어.",
+    "en": "My master's breath still lingers there."
+   }
+  }
+ ]
+}

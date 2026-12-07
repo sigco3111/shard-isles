@@ -1,0 +1,19 @@
+{
+ "id": "ch5_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "수정 실 2개를 모아 줘. 공방에 있어.",
+    "en": "Gather 2 crystal thread. They're in the atelier."
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "fray_marsh_after",
+ "skippable": true,
+ "note": "제안: fray_marsh 맵 이벤트 {\"id\":\"fray_marsh_after\",\"anchor\":[접점],\"trigger\":{\"type\":\"flag\",\"flag\":\"lump_soothed\",\"once\":true},\"script\":\"fray_marsh_after\"}. 여기서만 marsh_soothed 설정 → twin_atelier 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch27_soothed"
+  },
+  {
+   "type": "set",
+   "flag": "marsh_soothed"
+  }
+ ]
+}

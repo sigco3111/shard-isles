@@ -1,0 +1,21 @@
+{
+ "id": "seam_arcade_guard",
+ "skippable": true,
+ "note": "제안: seam_arcade 맵 이벤트 {\"id\":\"seam_arcade_guard\",\"anchor\":[회랑 중점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch29_quest_claimed\"]},\"script\":\"seam_arcade_guard\"}. 승리 시 호스트가 winFlag 설정 → seam_arcade_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch29_keeper_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "seam_keeper"
+    ],
+    "winFlag": "keeper_passed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "id": "seam_arcade",
+ "node": "seam_arcade",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "솔기 회랑",
+  "en": "Seam Arcade"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 307,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "arcade",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "arcade_west",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "arcade_1"
+  },
+  {
+   "id": "chalk_alcove",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "arcade_east",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "arcade_2"
+  },
+  {
+   "id": "arcade_midpoint",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "arcade_west",
+   "to": "chalk_alcove",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "arcade_east",
+   "to": "arcade_midpoint",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_twin_atelier",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_double_seam",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_twin_atelier",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "twin_atelier",
+   "toMap": "twin_atelier",
+   "toSpawn": "from_seam_arcade"
+  },
+  {
+   "id": "to_double_seam",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "double_seam",
+   "toMap": "double_seam",
+   "toSpawn": "from_seam_arcade",
+   "requiresHint": {
+    "flag": "seam_duo_ready"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "seam_chalk_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "seam_chalk",
+   "count": 1,
+   "flag": "seam_chalk_1"
+  },
+  {
+   "id": "seam_chalk_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "seam_chalk",
+   "count": 1,
+   "flag": "seam_chalk_2"
+  },
+  {
+   "id": "beacon_seam_arcade",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "seam_arcade_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "twin_atelier_open"
+    ]
+   },
+   "script": "seam_arcade_enter"
+  },
+  {
+   "id": "seam_arcade_guard",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch29_quest_claimed"
+    ]
+   },
+   "script": "seam_arcade_guard"
+  },
+  {
+   "id": "seam_arcade_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "keeper_passed",
+    "once": true
+   },
+   "script": "seam_arcade_after"
+  }
+ ],
+ "encounters": {
+  "arcade_1": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "fray_mite",
+     "fray_mite"
+    ],
+    [
+     "fray_mite",
+     "fray_mite",
+     "fray_mite"
+    ],
+    [
+     "warp_imp",
+     "warp_imp"
+    ]
+   ]
+  },
+  "arcade_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "fray_mite",
+     "fray_mite",
+     "fray_mite"
+    ],
+    [
+     "warp_imp",
+     "warp_imp",
+     "warp_imp"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "seam_keeper"
+    ]
+   ],
+   "winFlag": "keeper_passed",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

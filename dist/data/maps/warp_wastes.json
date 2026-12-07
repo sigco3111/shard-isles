@@ -1,0 +1,350 @@
+{
+ "id": "warp_wastes",
+ "node": "warp_wastes",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "날줄 황야",
+  "en": "Warp Wastes"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 263,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "warp",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "warp_flats",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "warp_imps"
+  },
+  {
+   "id": "strand_hollow",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "wind_ridge",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "warp_imps_2"
+  },
+  {
+   "id": "wastes_far_side",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "warp_flats",
+   "to": "strand_hollow",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "wind_ridge",
+   "to": "wastes_far_side",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_hush_bazaar",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_cloth_canyon",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_hush_bazaar",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "hush_bazaar",
+   "toMap": "hush_bazaar",
+   "toSpawn": "from_warp_wastes"
+  },
+  {
+   "id": "to_cloth_canyon",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "cloth_canyon",
+   "toMap": "cloth_canyon",
+   "toSpawn": "from_warp_wastes",
+   "requiresHint": {
+    "flag": "warp_crossed"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "warp_strand_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "warp_strand",
+   "count": 1,
+   "flag": "warp_strand_1"
+  },
+  {
+   "id": "warp_strand_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "warp_strand",
+   "count": 1,
+   "flag": "warp_strand_2"
+  },
+  {
+   "id": "warp_strand_3",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "warp_strand",
+   "count": 1,
+   "flag": "warp_strand_3"
+  },
+  {
+   "id": "warp_strand_4",
+   "type": "pickup",
+   "pos": [
+    23,
+    7
+   ],
+   "item": "warp_strand",
+   "count": 1,
+   "flag": "warp_strand_4"
+  },
+  {
+   "id": "beacon_warp_wastes",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "warp_wastes_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "bazaar_open"
+    ]
+   },
+   "script": "warp_wastes_enter"
+  },
+  {
+   "id": "warp_wastes_storm",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch22_quest_claimed"
+    ]
+   },
+   "script": "warp_wastes_storm",
+   "note": "anchor = hill beyond the wastes"
+  },
+  {
+   "id": "warp_wastes_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "storm_cut",
+    "once": true
+   },
+   "script": "warp_wastes_after"
+  }
+ ],
+ "encounters": {
+  "warp_imps": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "warp_imp",
+     "warp_imp"
+    ],
+    [
+     "warp_imp",
+     "warp_imp",
+     "warp_imp"
+    ]
+   ]
+  },
+  "warp_imps_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "warp_imp",
+     "warp_imp",
+     "warp_imp"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "warp_devil"
+    ]
+   ],
+   "winFlag": "storm_cut",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

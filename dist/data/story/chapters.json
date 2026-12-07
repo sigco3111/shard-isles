@@ -1,0 +1,137 @@
+{
+ "id": "main",
+ "scope": {
+  "ko": "1차 출시 범위: 챕터 6개, 플레이 3~5시간. 이후 30시간 확장 전제.",
+  "en": "First release scope: 6 chapters, 3-5 hours. Premise of a later 30-hour expansion."
+ },
+ "chapters": [
+  {
+   "id": "ch1",
+   "title": {
+    "ko": "이음 항구의 아침",
+    "en": "Morning at Seam Harbor"
+   },
+   "nodes": [
+    "harbor"
+   ],
+   "est_minutes": [
+    30,
+    40
+   ],
+   "joins": [
+    "gunner"
+   ],
+   "summary": {
+    "ko": "수선공 견습생의 첫날. 항구 가장자리의 이음이 풀려 공백이 스며든다. 떠돌이 마법사에게 이음 보는 법을 배우고, 가장자리를 기우며, 사냥꾼 소녀의 고블린 소탕을 도와 광맥 섬으로 가는 길을 연다.",
+    "en": "The apprentice repairer's first day. A loosened seam at the harbor edge lets the Void seep in. Learn to read seams from the wandering mage, mend the edge, help the huntress cull goblins, and open the road to Lode Isle."
+   }
+  },
+  {
+   "id": "ch2",
+   "title": {
+    "ko": "광맥의 심장",
+    "en": "Heart of the Lode"
+   },
+   "nodes": [
+    "mine"
+   ],
+   "est_minutes": [
+    40,
+    50
+   ],
+   "joins": [
+    "miner"
+   ],
+   "summary": {
+    "ko": "광맥 섬의 이음석 광맥이 빛을 잃어 가고, 갱도에는 뼈 괴물이 걸어 다닌다. 갇힌 광부 청년을 구하고 부식된 광맥 파수꾼을 쓰러뜨려 이음석을 얻어 바늘을 단련한다. 챕터 말미에 이음이 낡아 풀린 게 아니라 누군가 끊은 흔적을 발견한다.",
+    "en": "The lode's seamstone vein is dimming and bones walk the shafts. Rescue a trapped young miner, fell the Corroded Loadwarden, win seamstone to temper the needle. At the end, find proof the seams were cut, not worn."
+   }
+  },
+  {
+   "id": "ch3",
+   "title": {
+    "ko": "요새의 그림자",
+    "en": "Shadow over the Bastion"
+   },
+   "nodes": [
+    "fort"
+   ],
+   "est_minutes": [
+    40,
+    50
+   ],
+   "joins": [
+    "knight"
+   ],
+   "summary": {
+    "ko": "요새 섬의 지휘관은 수선공의 도움을 거절한다. 성벽 안쪽에서 공백 괴물이 나타나는 야습 사건으로 요새 수호기사와 합류하고, 절단된 올의 손자국에서 '해체자'라 불리는 자의 존재를 확인한다.",
+    "en": "The bastion's commander refuses a repairer's help. A night incursion of Void creatures inside the walls brings the Bastion Sentinel to the party, and the cut-thread signature confirms a figure called the Unraveler."
+   }
+  },
+  {
+   "id": "ch4",
+   "title": {
+    "ko": "풀린 봉인",
+    "en": "The Loosened Seal"
+   },
+   "nodes": [
+    "seal"
+   ],
+   "new_nodes": [
+    "seal"
+   ],
+   "est_minutes": [
+    45,
+    55
+   ],
+   "joins": [
+    "thief"
+   ],
+   "summary": {
+    "ko": "최초의 이음이 기록된 옛 봉인 섬. 봉인 실을 훔치는 항구 도적을 추적하며, 대지가 더 오래된 조각들을 기워 이은 것이라는 진실을 마주한다. 진실을 안 그가 동료가 된다. 해체자의 정체 실마리: 공백에 잃은 섬이 있던 옛 수선공.",
+    "en": "An ancient seal isle recording the first seam. Chase the Harbor Thief stealing seal-thread, and face the truth: the Land was mended from older pieces. The thief joins. A clue to the Unraveler: an old repairer who lost an isle to the Void."
+   }
+  },
+  {
+   "id": "ch5",
+   "title": {
+    "ko": "대지의 바늘",
+    "en": "The Needle of the Land"
+   },
+   "nodes": [
+    "atelier"
+   ],
+   "new_nodes": [
+    "atelier"
+   ],
+   "est_minutes": [
+    40,
+    50
+   ],
+   "joins": [],
+   "summary": {
+    "ko": "옛 수선공들의 공방 섬. 큰 이음을 기울 대바늘을 벼려 내고, 세 마을(항구·광맥·요새)의 실을 모은다. 재방문 퀘스트 축으로 설계해 이후 30시간 확장에서 각 마을의 후속 이야기를 붙일 자리로 남긴다.",
+    "en": "The old repairers' atelier isle. Forge the Great Needle and gather thread from the three settlements (harbor, lode, bastion). Built as a revisit-quest hub so the 30-hour expansion can attach follow-up stories to each."
+   }
+  },
+  {
+   "id": "ch6",
+   "title": {
+    "ko": "공백의 틈",
+    "en": "The Void Gap"
+   },
+   "nodes": [
+    "gap"
+   ],
+   "est_minutes": [
+    45,
+    60
+   ],
+   "joins": [],
+   "summary": {
+    "ko": "공백의 틈으로 내려가 해체자와 마주한다. 세상이 기워진 덧옷이라고 믿는 그를 설득이 아니라 수선으로 답한다. 대바늘로 큰 이음을 기우면 1차가 끝난다. 엔딩에서 멀리 다른 조각섬들의 이음이 풀리는 장면으로 확장 여지를 남긴다.",
+    "en": "Descend into the Void Gap and face the Unraveler, who believes the world is a patch hiding what it was. Answer with mending, not argument. Sewing the great seam with the Great Needle ends the first release. The ending shows far isles loosening, leaving room to expand."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ch3_shadow_within",
+  "chapter": "ch3",
+  "title": { "ko": "성벽 안의 그림자", "en": "Shadow Within the Walls" },
+  "giver": "knight",
+  "steps": [
+    { "type": "talk", "target": "commander", "need": 1 },
+    { "type": "reach", "target": "fort_wall_inner", "need": 1 }
+  ],
+  "ready_when_flag": "fort_incursion_done",
+  "reward": { "gil": 80, "exp": 60 },
+  "dialogue": {
+    "none": "ch3_knight_offer",
+    "active": "ch3_knight_active",
+    "ready": "ch3_knight_ready",
+    "claimed": "ch3_knight_claimed"
+  },
+  "note": "talk commander는 fort_commander 컷신 재생으로 집계 제안. reach fort_wall_inner는 fort 맵 zone id 제안."
+}

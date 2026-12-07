@@ -1,0 +1,27 @@
+{
+ "id": "ch5_side_cache",
+ "chapter": "ch5",
+ "title": {
+  "ko": "공방 수집",
+  "en": "The Atelier Cache"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "crystal_thread",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch5_cache_offer",
+  "active": "ch5_cache_active",
+  "ready": "ch5_cache_ready",
+  "claimed": "ch5_cache_claimed"
+ },
+ "note": "사이드: crystal_thread는 맵 전리품(맵 담당 배치)."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "bastion_cry",
+ "name": "성채의 함성",
+ "kind": "status",
+ "power": 0,
+ "mp": 8,
+ "target": "allies",
+ "status": {
+  "id": "haste",
+  "turns": 2
+ }
+}

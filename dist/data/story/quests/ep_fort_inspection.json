@@ -1,0 +1,27 @@
+{
+ "id": "ep_fort_inspection",
+ "chapter": "epilogue",
+ "title": {
+  "ko": "성벽 정기 점검",
+  "en": "Regular Wall Inspection"
+ },
+ "giver": "commander",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "fort_wall_inner",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 60
+ },
+ "dialogue": {
+  "none": "ep_commander_offer",
+  "active": "ep_commander_active",
+  "ready": "ep_commander_ready",
+  "claimed": "ep_commander_claimed"
+ },
+ "note": "선행 플래그 fort_incursion_done + world_mended."
+}

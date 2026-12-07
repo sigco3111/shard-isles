@@ -1,0 +1,28 @@
+{
+ "id": "ch10_trial_3_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "셋째 시련: 기억의 올 기우기. 이 탑이 기억하는 모든 풀림이 네게 올 걸세.",
+    "en": "Third trial: mending the memory-thread. Every loosening this tower remembers will come to you."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "두려워 말게. 기억은 아프지만 무겁지는 않아.",
+    "en": "Fear not. Memories ache but are not heavy."
+   }
+  }
+ ]
+}

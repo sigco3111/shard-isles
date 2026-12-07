@@ -1,0 +1,19 @@
+{
+ "id": "ch28_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "쌍둥이 보빈 1개를 모아 줘. 쌍둥이 공방에 있어.",
+    "en": "Gather 1 twin bobbin. They're in the twin atelier."
+   }
+  }
+ ]
+}

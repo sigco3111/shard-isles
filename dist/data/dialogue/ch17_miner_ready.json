@@ -1,0 +1,28 @@
+{
+ "id": "ch17_miner_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 떨궜다. 기둥이 고요해.",
+    "en": "All shaken off. The pillar is still."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "꼭대기가 열렸어. 올라가자.",
+    "en": "The top is open. Let's climb."
+   }
+  }
+ ]
+}

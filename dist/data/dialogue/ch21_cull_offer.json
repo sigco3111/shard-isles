@@ -1,0 +1,19 @@
+{
+ "id": "ch21_cull_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "침묵 시장에 얽힘 위습 4마리. 부탁해.",
+    "en": "Tangle wisps in the hush bazaar, 4 of them. Please."
+   }
+  }
+ ]
+}

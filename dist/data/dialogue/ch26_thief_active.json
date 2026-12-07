@@ -1,0 +1,19 @@
+{
+ "id": "ch26_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "스풀은 노점에서 팔아. 값은 몸짓으로 흥정해.",
+    "en": "Spools sell at stalls. Haggle with gestures."
+   }
+  }
+ ]
+}

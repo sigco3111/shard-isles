@@ -1,0 +1,19 @@
+{
+ "id": "ch21_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "토큰은 손짓 값이야. 물건이 아니라 마음으로 사.",
+    "en": "Tokens cost gestures. You buy with intent, not goods."
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "ch14_gate_enter",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "배...? 이 곶에 배가 닿는 건 삼십 년 만이야.",
+    "en": "A ship...? No ship has touched this cape in thirty years."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "등대는 꺼졌어. 불을 지키던 내 등불이 바닥났거든.",
+    "en": "The light is out. My lantern, the one that fed it, ran dry."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "조수 등불. 동굴 물이 차오를 때만 잡히는 빛이야.",
+    "en": "A tide lantern. Its light is caught only when the cave water rises."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "smile",
+   "text": {
+    "ko": "그걸 가져다주면, 불을 다시 밝혀 줄게.",
+    "en": "Bring me one, and I'll light it again."
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch25_gunner_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 섬유 네 가닥. 해변에 떨어져 있어.",
+    "en": "Four fray fibers, scattered on the shore."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "모아 와. 마모가 어디서 오는지 읽어야 해.",
+    "en": "Gather them. We need to read where the fray comes from."
+   }
+  }
+ ]
+}

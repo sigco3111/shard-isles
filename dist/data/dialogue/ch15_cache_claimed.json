@@ -1,0 +1,19 @@
+{
+ "id": "ch15_cache_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 잘 쓸게.",
+    "en": "Thank you. I'll put it to use."
+   }
+  }
+ ]
+}

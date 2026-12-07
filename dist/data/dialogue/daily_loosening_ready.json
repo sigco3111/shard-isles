@@ -1,0 +1,19 @@
+{
+ "id": "daily_loosening_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "의뢰인",
+  "en": "Client"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "기워졌군. 오늘의 대지가 안전해.",
+    "en": "Mended. Today's Land is safe."
+   }
+  }
+ ]
+}

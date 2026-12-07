@@ -1,0 +1,60 @@
+{
+ "id": "ch9_wanderer_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기억 조각 세 개를 모아 줘. 그를 이해해야 멈출 수 있어. 어쩌면... 구할 수도.",
+    "en": "Gather three memory fragments. We must understand him to stop him. Perhaps... to save him."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "부탁할게.",
+    "en": "Please."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "모아 올게요.",
+      "en": "I will gather them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "무섭네요.",
+      "en": "It is grim."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "neutral",
+   "text": {
+    "ko": "폐허 깊은 곳에 있어. 조심해.",
+    "en": "They lie deep in the ruin. Careful."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "그래. 하지만 기억은 녹고 있어. 서둘러.",
+    "en": "Yes. But the memories are dissolving. Hurry."
+   }
+  }
+ ]
+}

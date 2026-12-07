@@ -1,0 +1,394 @@
+{
+ "id": "cloth_canyon",
+ "node": "cloth_canyon",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "옷감 협곡",
+  "en": "Cloth Canyon"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 269,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "cloth",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "cloth_terrace",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "cloth_motes"
+  },
+  {
+   "id": "swath_niche",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "stitch_ledge",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "cloth_motes_2"
+  },
+  {
+   "id": "canyon_floor",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cloth_terrace",
+   "to": "swath_niche",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "stitch_ledge",
+   "to": "canyon_floor",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_warp_wastes",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_tangle_heart",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_warp_wastes",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "warp_wastes",
+   "toMap": "warp_wastes",
+   "toSpawn": "from_cloth_canyon"
+  },
+  {
+   "id": "to_tangle_heart",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "tangle_heart",
+   "toMap": "tangle_heart",
+   "toSpawn": "from_cloth_canyon",
+   "requiresHint": {
+    "flag": "canyon_mended"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "memory_swath_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "memory_swath",
+   "count": 1,
+   "flag": "memory_swath_1"
+  },
+  {
+   "id": "memory_swath_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "memory_swath",
+   "count": 1,
+   "flag": "memory_swath_2"
+  },
+  {
+   "id": "memory_swath_3",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "memory_swath",
+   "count": 1,
+   "flag": "memory_swath_3"
+  },
+  {
+   "id": "memory_swath_4",
+   "type": "pickup",
+   "pos": [
+    23,
+    7
+   ],
+   "item": "memory_swath",
+   "count": 1,
+   "flag": "memory_swath_4"
+  },
+  {
+   "id": "loose_thread_1",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_1"
+  },
+  {
+   "id": "loose_thread_2",
+   "type": "pickup",
+   "pos": [
+    23,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_2"
+  },
+  {
+   "id": "loose_thread_3",
+   "type": "pickup",
+   "pos": [
+    25,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_3"
+  },
+  {
+   "id": "loose_thread_4",
+   "type": "pickup",
+   "pos": [
+    17,
+    7
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_4"
+  },
+  {
+   "id": "beacon_cloth_canyon",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "cloth_canyon_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "warp_crossed"
+    ]
+   },
+   "script": "cloth_canyon_enter"
+  },
+  {
+   "id": "cloth_canyon_memory",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch23_quest_claimed"
+    ]
+   },
+   "script": "cloth_canyon_memory",
+   "note": "anchor = canyon floor"
+  },
+  {
+   "id": "cloth_canyon_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "horror_unsewn",
+    "once": true
+   },
+   "script": "cloth_canyon_after"
+  }
+ ],
+ "encounters": {
+  "cloth_motes": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "tangle_wisp",
+     "tangle_wisp"
+    ],
+    [
+     "tangle_wisp",
+     "tangle_wisp",
+     "tangle_wisp"
+    ]
+   ]
+  },
+  "cloth_motes_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "tangle_wisp",
+     "tangle_wisp",
+     "tangle_wisp"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "cloth_horror"
+    ]
+   ],
+   "winFlag": "horror_unsewn",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

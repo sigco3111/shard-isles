@@ -1,0 +1,8 @@
+{
+  "id": "ch4_wanderer_active", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "기록실은 안쪽이야. 이상한 발소리가 들리면... 그건 네 발소리가 아닐 거야.", "en": "The archive lies within. If you hear odd footsteps... they will not be yours." } }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "warp_gust",
+ "name": "날줄 돌풍",
+ "kind": "magic",
+ "power": 2.0,
+ "mp": 0,
+ "target": "all"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch18_cull_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "직조틀에 공허 스프라이트 5마리. 부탁해.",
+    "en": "Void sprites in the loom, 5 of them. Please."
+   }
+  }
+ ]
+}

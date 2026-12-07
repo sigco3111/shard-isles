@@ -1,0 +1,28 @@
+{
+ "id": "ch22_crossed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "폭풍이 걷혔어. 황야가... 숨을 쉬네.",
+    "en": "The storm lifted. The wastes breathe."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "협곡이 보인다. 옷감이 쌓인 골짜기.",
+    "en": "The canyon shows. A valley stacked with cloth."
+   }
+  }
+ ]
+}

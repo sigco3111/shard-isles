@@ -1,0 +1,19 @@
+{
+ "id": "daily_loosening_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "의뢰인",
+  "en": "Client"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "내일도... 부탁할 수 있을까?",
+    "en": "Tomorrow too... may I ask again?"
+   }
+  }
+ ]
+}

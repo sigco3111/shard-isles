@@ -1,0 +1,23 @@
+{
+ "id": "seam_arcade_enter",
+ "skippable": true,
+ "note": "제안: seam_arcade 맵 이벤트 {\"id\":\"seam_arcade_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"twin_atelier_open\"]},\"script\":\"seam_arcade_enter\"}. 여기서만 seam_arcade_seen 설정. seam_arcade 노드 잠금 unlock.flags ['twin_atelier_open'], links ['twin_atelier'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch29_arcade_enter"
+  },
+  {
+   "type": "set",
+   "flag": "seam_arcade_seen"
+  }
+ ]
+}

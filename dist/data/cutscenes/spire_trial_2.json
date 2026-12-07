@@ -1,0 +1,21 @@
+{
+ "id": "spire_trial_2",
+ "skippable": true,
+ "note": "제안: spire 맵 이벤트 {\"id\":\"spire_trial_2\",\"anchor\":[시련 2층],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"spire_enter_seen\"]},\"script\":\"spire_trial_2\"}. trial_puzzle 미채택(통합 결정), 전투로 대체. 승리 시 호스트가 winFlag 설정.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch10_trial_2_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "loom_warden"
+    ],
+    "winFlag": "spire_trial_2_won"
+   }
+  }
+ ]
+}

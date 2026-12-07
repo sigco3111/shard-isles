@@ -1,0 +1,23 @@
+{
+ "id": "fray_marsh_enter",
+ "skippable": true,
+ "note": "제안: fray_marsh 맵 이벤트 {\"id\":\"fray_marsh_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"quay_contact\"]},\"script\":\"fray_marsh_enter\"}. 여기서만 fray_marsh_seen 설정. fray_marsh 노드 잠금 unlock.flags ['quay_contact'], links ['mirror_quay'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch27_marsh_enter"
+  },
+  {
+   "type": "set",
+   "flag": "fray_marsh_seen"
+  }
+ ]
+}

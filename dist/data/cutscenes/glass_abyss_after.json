@@ -1,0 +1,15 @@
+{
+ "id": "glass_abyss_after",
+ "skippable": true,
+ "note": "제안: glass_abyss 맵 이벤트 {\"id\":\"glass_abyss_after\",\"anchor\":[심연의 심],\"trigger\":{\"type\":\"flag\",\"flag\":\"prism_shattered\",\"once\":true},\"script\":\"glass_abyss_after\"}. 여기서만 abyss_lit 설정 → thread_pillar 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch16_lit"
+  },
+  {
+   "type": "set",
+   "flag": "abyss_lit"
+  }
+ ]
+}

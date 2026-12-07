@@ -1,0 +1,28 @@
+{
+ "id": "ep_fort_change",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "그때는... 내가 틀렸소.",
+    "en": "Back then... I was wrong."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "성벽 안의 이음도, 사람의 이음도. 기우는 손이 필요하오. 수선공 님.",
+    "en": "Seams inside walls, and seams between people. Both need a mending hand, repairer."
+   }
+  }
+ ]
+}

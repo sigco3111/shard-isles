@@ -1,0 +1,134 @@
+{
+  "id": "part2",
+  "scope": {
+    "ko": "2부 확장 개요: 챕터 7~12. 1부(1~6) 3~5시간 + 2부 챕터당 약 3~4시간 + 반복 콘텐츠로 총 30시간 목표. 전부 창작 제안[제안], 확정 설정과 규칙(winFlag, 플래그 컷신 단일 설정, 셀 2D 좌표)은 1부 계약 유지.",
+    "en": "Part 2 outline: chapters 7-12. Part 1 (3-5h) + ~3-4h per part-2 chapter + repeatable content toward ~30 hours total. All creative proposals; part 1 contracts (winFlag, single-flag-set, 2D cell coords) carry over."
+  },
+  "premise": {
+    "ko": "공백의 틈을 기운 뒤, 엔딩에서 본 '먼 섬들의 풀림'을 쫓아 항구 도적의 하늘길로 먼 조각군(먼 대지)으로 간다. 해체자의 잃어버린 섬과 최초의 바늘질의 기원을 밟는 2부.",
+    "en": "After mending the Void Gap, the party follows the far isles' loosening seen in the ending, sailing the harbor thief's sky routes to a far cluster. Part 2 traces the Unraveler's lost isle and the origin of the first mending."
+  },
+  "roster_note": {
+    "ko": "플레이어 동료는 사용자 확정 6인 유지(추가 플레이어블 없음). 새 인물은 NPC로만. ch11에서 해체자가 한 번 임시 동행하는 연출은 제안.",
+    "en": "Playable roster stays at the user-confirmed 6; new characters are NPCs only. A one-battle temporary Unraveler companion in ch11 is a proposal."
+  },
+  "chapters": [
+    {
+      "id": "ch7",
+      "title": { "ko": "먼 바다의 항로", "en": "Routes over the Far Sea" },
+      "region": { "node": "routes", "name": { "ko": "하늘길 구간", "en": "Skyway Stretch" }, "kind": "dungeon", "note": "이동식 허브: 도적의 배 + 하늘길 섬 조각들" },
+      "goal": { "ko": "먼 조각군으로 가는 항로를 측량하고 기점 3곳을 확보", "en": "Chart the route to the far cluster and secure three waypoints" },
+      "foes": [ { "id": "void_gull", "name": { "ko": "공백새", "en": "Void Gull" }, "note": "신규 적 제안(콘텐츠 담당)" } ],
+      "key_cutscenes": [
+        { "id": "routes_enter", "note": "출항, 도적의 항해사 면모 소개" },
+        { "id": "routes_storm", "note": "공백 폭풍 전투, emit start_battle, winFlag routes_storm_won" },
+        { "id": "routes_charted", "note": "항로 개척 완료, set routes_charted (다음 노드 해금 플래그)" }
+      ],
+      "quests": [
+        { "id": "ch7_chart_routes", "type": "main", "steps": "기점 3곳 reach" },
+        { "id": "ch7_gull_cull", "type": "side", "steps": "void_gull kill x6" },
+        { "id": "ch7_sky_cache", "type": "side", "steps": "하늘길 부표 fetch x3" }
+      ],
+      "est_minutes": [150, 210]
+    },
+    {
+      "id": "ch8",
+      "title": { "ko": "유리 꽃밭 섬", "en": "Glassbloom Isle" },
+      "region": { "node": "glassbloom", "name": { "ko": "유리 꽃밭 섬", "en": "Glassbloom Isle" }, "kind": "dungeon", "note": "이음이 결정화된 섬. 유리 꽃밭과 수정 광맥" },
+      "goal": { "ko": "결정화된 이음에서 결정 실을 수확(2부 바늘 소재)", "en": "Harvest crystal thread from crystallized seams (part 2 needle material)" },
+      "foes": [ { "id": "crystal_husk", "name": { "ko": "결정 허물", "en": "Crystal Husk" }, "note": "신규 적 제안" } ],
+      "key_cutscenes": [
+        { "id": "glassbloom_enter", "note": "결정화의 미와 위험 소개" },
+        { "id": "glassbloom_warden", "note": "결정 파수 보스, emit start_boss {group:'boss'}, winFlag glass_warden_defeated" },
+        { "id": "glassbloom_clear", "note": "수확 완료, set glass_thread_taken + emit give_item crystal_thread" }
+      ],
+      "quests": [
+        { "id": "ch8_crystal_thread", "type": "main", "steps": "결정 광맥 reach + 보스" },
+        { "id": "ch8_glass_petals", "type": "side", "steps": "유리 꽃잎 fetch x5" },
+        { "id": "ch8_husk_cull", "type": "side", "steps": "crystal_husk kill x6" }
+      ],
+      "est_minutes": [170, 230]
+    },
+    {
+      "id": "ch9",
+      "title": { "ko": "가라앉은 섬", "en": "The Sunken Isle" },
+      "region": { "node": "sunken", "name": { "ko": "가라앉은 섬", "en": "The Sunken Isle" }, "kind": "dungeon", "note": "해체자가 잃은 섬. 절반이 공백에 녹은 폐허" },
+      "goal": { "ko": "해체자의 기억 기록 3조각을 회수해 그의 동기를 확인", "en": "Recover three memory records of the Unraveler to learn his motive" },
+      "foes": [ { "id": "drowned_void", "name": { "ko": "물에 잠긴 공백", "en": "Drowned Void" }, "note": "신규 적 제안" } ],
+      "key_cutscenes": [
+        { "id": "sunken_enter", "note": "폐허 도입" },
+        { "id": "sunken_echo_1", "note": "기억 조각 1: 평범한 수선공의 날들" },
+        { "id": "sunken_echo_2", "note": "기억 조각 2: 섬이 가라앉던 날, 아무도 기워 주지 않았던 밤" },
+        { "id": "sunken_echo_3", "note": "기억 조각 3: 해체자의 시작" },
+        { "id": "sunken_clear", "note": "set memory_recovered, 파티의 태도 변화 대사" }
+      ],
+      "quests": [
+        { "id": "ch9_memory_fragments", "type": "main", "steps": "기억 조각 fetch x3" },
+        { "id": "ch9_salvage", "type": "side", "steps": "침몰 유품 fetch x4" },
+        { "id": "ch9_drowned_cull", "type": "side", "steps": "drowned_void kill x6" }
+      ],
+      "est_minutes": [170, 230]
+    },
+    {
+      "id": "ch10",
+      "title": { "ko": "방직공의 탑", "en": "The Weaver's Spire" },
+      "region": { "node": "spire", "name": { "ko": "방직공의 탑", "en": "The Weaver's Spire" }, "kind": "dungeon", "note": "최초의 수선공들이 대지를 기운 곳. 방직공(NPC) 만남" },
+      "goal": { "ko": "세 시련을 통과해 최초의 바늘질을 배우고 대바늘을 참바늘로 재단련", "en": "Pass three trials, learn the first stitch, reforge the Great Needle into the True Needle" },
+      "foes": [ { "id": "loom_warden", "name": { "ko": "베틀 파수", "en": "Loom Warden" }, "note": "신규 적 제안" } ],
+      "key_cutscenes": [
+        { "id": "spire_enter", "note": "방직공 등장(portrait 'weaver' 신규 에셋 제안, 임시 keeper 대체 재사용)" },
+        { "id": "spire_trial_1", "note": "시련 1: 끊어진 올 잇기(전투)" },
+        { "id": "spire_trial_2", "note": "시련 2: 풀린 올 참기(퍼즐성 이벤트, 제안)" },
+        { "id": "spire_trial_3", "note": "시련 3: 기억의 올 기우기(전투)" },
+        { "id": "spire_forge", "note": "재단련, emit give_item true_needle + set true_needle_forged" }
+      ],
+      "quests": [
+        { "id": "ch10_three_trials", "type": "main", "steps": "시련 reach x3 + trial 컷신 연동" },
+        { "id": "ch10_warden_cull", "type": "side", "steps": "loom_warden kill x4" },
+        { "id": "ch10_old_bobbins", "type": "side", "steps": "옛 실타래 fetch x5" }
+      ],
+      "est_minutes": [190, 250]
+    },
+    {
+      "id": "ch11",
+      "title": { "ko": "해체자의 이음", "en": "The Unraveler's Seam" },
+      "region": { "node": "refuge", "name": { "ko": "해체자의 조각", "en": "The Unraveler's Shard" }, "kind": "town", "note": "그가 주워 모은 잔해 섬. 전투 없는 회유 챕터" },
+      "goal": { "ko": "상처 입은 해체자를 찾아가, 땅이 아니라 사람을 기우는 수선을 행한다", "en": "Find the wounded Unraveler and mend a person, not the land" },
+      "foes": [],
+      "key_cutscenes": [
+        { "id": "refuge_enter", "note": "잔해 섬 도입" },
+        { "id": "refuge_confession", "note": "해체자의 고백: 푸는 일도 외로움이었다" },
+        { "id": "refuge_mend", "note": "사람 수선 컷신(무전투). 선택지 수렴형. set unraveler_mended. 임시 동행 제안은 이 컷신의 emit companion {character:'unraveler', battles:1}로 표현" }
+      ],
+      "quests": [
+        { "id": "ch11_mend_unraveler", "type": "main", "steps": "talk 체인(해체자와 대화 3회)" },
+        { "id": "ch11_shard_cleanup", "type": "side", "steps": "잔해 fetch x5(전투 없음)" }
+      ],
+      "est_minutes": [150, 200]
+    },
+    {
+      "id": "ch12",
+      "title": { "ko": "최초의 이음", "en": "The First Seam" },
+      "region": { "node": "loomdeep", "name": { "ko": "옷감 아래", "en": "Beneath the Garment" }, "kind": "dungeon", "note": "대지의 밑천, 최초의 이음이 있는 곳. 2부 피날레" },
+      "goal": { "ko": "풀림 그 자체와 마주해 최초의 이음을 다시 깁는다", "en": "Face the unraveling itself and re-mend the First Seam" },
+      "foes": [ { "id": "the_unraveling", "name": { "ko": "풀림", "en": "The Unraveling" }, "note": "2부 최종 보스 제안(콘텐츠 담당)" } ],
+      "key_cutscenes": [
+        { "id": "loomdeep_enter", "note": "requires_flags [true_needle_forged, unraveler_mended]" },
+        { "id": "loomdeep_boss", "note": "최종 보스, emit start_boss {group:'boss'}, winFlag loomdeep_boss_defeated" },
+        { "id": "loomdeep_mend", "note": "skippable false 제안. set first_seam_mended + emit ending {chapter:'ch12'}. 엔딩 훅: 대지 곳곳의 일상적 풀림 = 반복 콘텐츠로 연결" }
+      ],
+      "quests": [
+        { "id": "ch12_first_seam", "type": "main", "steps": "심층 reach + 보스" }
+      ],
+      "endgame": {
+        "ko": "ch12 이후 반복 콘텐츠 제안: '오늘의 풀림' 일일 수선 퀘스트(기존 노드 순환, 무작위 kill/fetch/reach 조합), 각 마을 재방문 후일담 퀘스트. 30시간 볼륨의 완충.",
+        "en": "Post-ch12 repeatable proposal: 'Today's Loosening' daily mend quests cycling existing nodes (random kill/fetch/reach mixes), plus settlement epilogue quests. Buffer toward 30 hours."
+      },
+      "est_minutes": [190, 250]
+    }
+  ],
+  "world_chain_proposal": {
+    "ko": "gap 이후 routes → glassbloom → sunken → spire → refuge → loomdeep. 각 노드 locked:true, unlock.flags는 전 챕터 완료 플래그(routes_charted → glassbloom 등). pos는 맵 담당과 협의.",
+    "en": "After gap: routes -> glassbloom -> sunken -> spire -> refuge -> loomdeep. Each node locked, unlocked by the previous chapter's completion flag. Positions to be set with the map owner."
+  }
+}

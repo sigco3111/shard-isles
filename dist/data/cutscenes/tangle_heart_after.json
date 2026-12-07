@@ -1,0 +1,22 @@
+{
+ "id": "tangle_heart_after",
+ "skippable": true,
+ "note": "제안: tangle_heart 맵 이벤트 {\"id\":\"tangle_heart_after\",\"anchor\":[심장의 방],\"trigger\":{\"type\":\"flag\",\"flag\":\"heart_unbound\",\"once\":true},\"script\":\"tangle_heart_after\"}. 여기서만 tangle_unbound 설정. 마지막 emit ending{chapter:'ch24'}은 호스트가 4부 엔딩 화면으로 처리(ch12/ch18과 동일 계약).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch24_finale"
+  },
+  {
+   "type": "set",
+   "flag": "tangle_unbound"
+  },
+  {
+   "type": "emit",
+   "name": "ending",
+   "data": {
+    "chapter": "ch24"
+   }
+  }
+ ]
+}

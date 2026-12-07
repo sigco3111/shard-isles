@@ -1,0 +1,27 @@
+{
+ "id": "ch3_side_cull",
+ "chapter": "ch3",
+ "title": {
+  "ko": "요새 정리",
+  "en": "The Fort Cull"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "goblin",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch3_cull_offer",
+  "active": "ch3_cull_active",
+  "ready": "ch3_cull_ready",
+  "claimed": "ch3_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 goblin 정확 id만."
+}

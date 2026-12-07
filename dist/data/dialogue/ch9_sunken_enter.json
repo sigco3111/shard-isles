@@ -1,0 +1,28 @@
+{
+ "id": "ch9_sunken_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "가라앉은 섬. 절반이 공백에 녹아 있어.",
+    "en": "The Sunken Isle. Half of it dissolved into the Void."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "여기가... 그의 섬이야. 해체자가 잃은 곳.",
+    "en": "This is... his isle. The one the Unraveler lost."
+   }
+  }
+ ]
+}

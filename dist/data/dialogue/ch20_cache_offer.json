@@ -1,0 +1,19 @@
+{
+ "id": "ch20_cache_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "갈대 매듭 2개를 모아 줘. 갈대밭에 있어.",
+    "en": "Gather 2 reed knots. They're in the reeds."
+   }
+  }
+ ]
+}

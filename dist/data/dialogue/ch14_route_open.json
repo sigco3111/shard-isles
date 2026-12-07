@@ -1,0 +1,37 @@
+{
+ "id": "ch14_route_open",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "불이 붙었다! 저 불빛이 항로야.",
+    "en": "It's lit! That beam is our lane."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "아틀라스의 첫 섬이 저기 보여. 물에 잠긴 탑.",
+    "en": "Atlas's first isle, there. A drowned tower."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "출발하자. 바다가 길을 내줬어.",
+    "en": "Let's sail. The sea has made way."
+   }
+  }
+ ]
+}

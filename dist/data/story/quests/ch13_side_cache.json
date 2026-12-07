@@ -1,0 +1,27 @@
+{
+ "id": "ch13_side_cache",
+ "chapter": "ch13",
+ "title": {
+  "ko": "암초 수집",
+  "en": "The Reef Cache"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "star_chart",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch13_cache_offer",
+  "active": "ch13_cache_active",
+  "ready": "ch13_cache_ready",
+  "claimed": "ch13_cache_claimed"
+ },
+ "note": "사이드: star_chart는 맵 전리품(맵 담당 배치)."
+}

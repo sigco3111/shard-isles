@@ -1,0 +1,19 @@
+{
+ "id": "ch30_cache_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 이거면 충분해.",
+    "en": "All gathered. This is plenty."
+   }
+  }
+ ]
+}

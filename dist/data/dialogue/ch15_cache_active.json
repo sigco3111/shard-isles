@@ -1,0 +1,19 @@
+{
+ "id": "ch15_cache_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "종 산호는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Bell coral are easy to spot. They glint."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch10_weaver_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "셋을 모두 지나왔군. 이제 바늘을 벼릴 때.",
+    "en": "All three passed. Time to forge the needle."
+   }
+  }
+ ]
+}

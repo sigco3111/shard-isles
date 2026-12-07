@@ -1,0 +1,60 @@
+{
+ "id": "ch12_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "최초의 실 조각 네 개. ...이번엔 정말 팔 생각 없어. 박물관 감이야.",
+    "en": "Four scraps of the first thread. ...Truly not for sale this time. Museum grade."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "모아줄래?",
+    "en": "Will you gather them?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "모아 올게요.",
+      "en": "I will gather them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "역사를 줍는 기분일 거야.",
+    "en": "You will be picking up history."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "역사는 기다려. ...이번엔 진짜로.",
+    "en": "History waits. ...For real, this time."
+   }
+  }
+ ]
+}

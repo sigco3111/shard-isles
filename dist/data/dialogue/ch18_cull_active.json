@@ -1,0 +1,19 @@
+{
+ "id": "ch18_cull_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "공허 스프라이트는 안쪽에 몰려 있어.",
+    "en": "The void sprites cluster deeper in."
+   }
+  }
+ ]
+}

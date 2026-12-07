@@ -1,0 +1,60 @@
+{
+ "id": "ch9_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "침몰 유품 네 점. ...남의 섬 물건을 줍는 건, 이번엔 도둑질이 아니야. 기록이야.",
+    "en": "Four sunken relics. ...Taking from another's isle is not theft this time. It is record-keeping."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "도와줄래?",
+    "en": "Will you help?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "모아 올게요.",
+      "en": "I will gather them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "neutral",
+   "text": {
+    "ko": "늪지 근처를 봐.",
+    "en": "Check near the mire."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "녹기 전에 와.",
+    "en": "Come before they dissolve."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch20_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "갈대가 흔들리는 방향이 곧 샘의 방향이야.",
+    "en": "The reeds lean toward the spring."
+   }
+  }
+ ]
+}

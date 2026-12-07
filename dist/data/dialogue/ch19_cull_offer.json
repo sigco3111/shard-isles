@@ -1,0 +1,19 @@
+{
+ "id": "ch19_cull_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 벼랑에 얽힘 위습 5마리. 부탁해.",
+    "en": "Tangle wisps in the starfell cliff, 5 of them. Please."
+   }
+  }
+ ]
+}

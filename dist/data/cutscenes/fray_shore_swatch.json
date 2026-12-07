@@ -1,0 +1,22 @@
+{
+ "id": "fray_shore_swatch",
+ "skippable": true,
+ "note": "제안: fray_shore 맵 이벤트 {\"id\":\"fray_shore_swatch\",\"anchor\":[마모 자리],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch25_quest_claimed\"]},\"script\":\"fray_shore_swatch\"}. 승리 시 호스트가 winFlag 설정 → fray_shore_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch25_mites_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "fray_mite",
+     "fray_mite"
+    ],
+    "winFlag": "mites_swept"
+   }
+  }
+ ]
+}

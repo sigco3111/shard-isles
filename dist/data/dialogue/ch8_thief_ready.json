@@ -1,0 +1,19 @@
+{
+ "id": "ch8_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "오, 솜씨 좋은데. 도적 못지않아.",
+    "en": "Oh, deft hands. Near thief-grade."
+   }
+  }
+ ]
+}

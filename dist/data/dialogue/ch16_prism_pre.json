@@ -1,0 +1,28 @@
+{
+ "id": "ch16_prism_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "빛을 쪼개는 놈은, 빛이 하나일 때 약해.",
+    "en": "What splits light is weak when light is one."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "같이 서. 그림자가 겹치게.",
+    "en": "Stand together. Let the shadows overlap."
+   }
+  }
+ ]
+}

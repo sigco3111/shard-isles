@@ -1,0 +1,27 @@
+{
+ "id": "ch27_side_cache",
+ "chapter": "ch27",
+ "title": {
+  "ko": "마모 습지 수집",
+  "en": "The Fray Marsh Cache"
+ },
+ "giver": "rio",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "marsh_down",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch27_cache_offer",
+  "active": "ch27_cache_active",
+  "ready": "ch27_cache_ready",
+  "claimed": "ch27_cache_claimed"
+ },
+ "note": "사이드: marsh_down는 맵 전리품(맵 담당 배치)."
+}

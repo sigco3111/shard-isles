@@ -1,0 +1,10 @@
+{
+  "id": "ch4_thief_post", "portrait": "thief",
+  "speaker": { "ko": "항구 도적", "en": "Harbor Thief" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "도와줬으니 솔직해질게. 내가 훔친 '풀린 실'들... 전부 누가 일부러 끊은 거였어.", "en": "You helped me, so I will be honest. Every 'loose thread' I stole... someone had cut on purpose." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "이 기록을 봐. 대지는 원래 하나가 아니야. 더 오래된 조각들을 기워 이은 거야. 우리는 덧옷 위에 살고 있어.", "en": "Read this record. The Land was never one piece. Older shards were mended together. We live on a patched garment." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "하늘길은 내가 제일 잘 알아. 데려가 줄게. 대신... 이 일, 끝까지 보고 싶어.", "en": "No one knows the sky routes better. I will take you. In return... I want to see this through." } }
+  ]
+}

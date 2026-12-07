@@ -1,0 +1,26 @@
+{
+ "id": "c8_a",
+ "since": 8,
+ "name": "서고 해골 서기",
+ "sprite": "e_skeleton_c8",
+ "stats": {
+  "hp": 139,
+  "atk": 26,
+  "def": 12,
+  "spd": 6
+ },
+ "exp": 45,
+ "gil": 29,
+ "skills": [
+  "ink_blot",
+  "page_cut"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

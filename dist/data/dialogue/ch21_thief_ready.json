@@ -1,0 +1,28 @@
+{
+ "id": "ch21_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "토큰은 챙겼고. 이제 노아. 노점 골목 안쪽이야.",
+    "en": "Tokens in hand. Now Noa. Inside the stall lane."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭꾼의 제자였대. 지금은... 도망친 눈이야.",
+    "en": "The Knotter's disciple once. Now... the eyes of a runaway."
+   }
+  }
+ ]
+}

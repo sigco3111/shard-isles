@@ -1,0 +1,23 @@
+{
+ "id": "glass_abyss_enter",
+ "skippable": true,
+ "note": "제안: glass_abyss 맵 이벤트 {\"id\":\"glass_abyss_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"spire_rung\"]},\"script\":\"glass_abyss_enter\"}. glass_abyss 노드 잠금 unlock.flags ['spire_rung'], links ['drowned_spire'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch16_abyss_enter"
+  },
+  {
+   "type": "set",
+   "flag": "glass_abyss_seen"
+  }
+ ]
+}

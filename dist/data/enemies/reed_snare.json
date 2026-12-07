@@ -1,0 +1,30 @@
+{
+ "id": "reed_snare",
+ "since": 20,
+ "name": "갈대 올가미",
+ "sprite": "s_reed_snare",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 2724,
+  "atk": 53,
+  "def": 34,
+  "mag": 35,
+  "mdef": 31,
+  "spd": 7
+ },
+ "skills": [
+  "reed_whip",
+  "tangle_squeeze",
+  "knot_bind"
+ ],
+ "exp": 968,
+ "gil": 616,
+ "boss": true
+}

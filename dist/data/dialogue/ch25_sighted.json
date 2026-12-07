@@ -1,0 +1,28 @@
+{
+ "id": "ch25_sighted",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "불빛이 항구였어. 거울처럼 생긴 부두야.",
+    "en": "The lights were a harbor. A quay shaped like a mirror."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "뱃길을 잡을게. 옆 세계로 가 보자.",
+    "en": "I'll set the course. Let's sail to the other side."
+   }
+  }
+ ]
+}

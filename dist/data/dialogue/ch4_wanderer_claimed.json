@@ -1,0 +1,8 @@
+{
+  "id": "ch4_wanderer_claimed", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "대지가 기워진 옷이라는 사실이 두려워? 난 아니야. 기워졌기에 아름다운 거야.", "en": "Does it frighten you that the Land is a mended garment? Not me. It is beautiful because it was mended." } }
+  ]
+}

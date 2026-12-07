@@ -1,0 +1,19 @@
+{
+ "id": "ch28_cull_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 벌레는 안쪽에 몰려 있어.",
+    "en": "The fray mites cluster deeper in."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "needle_rain",
+ "name": "바늘비",
+ "kind": "phys",
+ "power": 2.0,
+ "mp": 12,
+ "target": "all"
+}

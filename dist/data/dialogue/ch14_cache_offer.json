@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cache_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 유리 2개를 모아 줘. 등대 곶에 있어.",
+    "en": "Gather 2 knot glass. They're in the cape."
+   }
+  }
+ ]
+}

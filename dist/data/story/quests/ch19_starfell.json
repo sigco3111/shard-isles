@@ -1,0 +1,28 @@
+{
+ "id": "ch19_starfell",
+ "chapter": "ch19",
+ "title": {
+  "ko": "별이 떨어진 벼랑",
+  "en": "Starfell Cliff"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "star_fragment",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 320,
+  "exp": 260
+ },
+ "dialogue": {
+  "none": "ch19_gunner_offer",
+  "active": "ch19_gunner_active",
+  "ready": "ch19_gunner_ready",
+  "claimed": "ch19_gunner_claimed"
+ },
+ "note": "star_fragment는 starfell_cliff 맵 전리품(맵 담당 배치). ready_when_flag star_fragment_taken은 조각 3개 수거 시 호스트 설정 제안. 수령 시 호스트가 ch19_quest_claimed 설정 → starfell_fragment.",
+ "ready_when_flag": "star_fragment_taken"
+}

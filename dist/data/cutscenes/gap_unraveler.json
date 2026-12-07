@@ -1,0 +1,20 @@
+{
+ "id": "gap_unraveler",
+ "skippable": true,
+ "note": "제안: gap 맵 이벤트 {\"id\":\"gap_unraveler\",\"anchor\":[틈 가장 깊은 곳],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"gap_enter_seen\"]},\"script\":\"gap_unraveler\"}. portrait 'unraveler'는 신규 에셋 제안. 선택지는 분기 효과 없이 d로 수렴. 승리 시 호스트가 gap_boss_defeated 설정.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch6_unraveler"
+  },
+  {
+   "type": "emit",
+   "name": "start_boss",
+   "data": {
+    "map": "gap",
+    "group": "boss",
+    "winFlag": "gap_boss_defeated"
+   }
+  }
+ ]
+}

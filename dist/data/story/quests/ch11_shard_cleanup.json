@@ -1,0 +1,27 @@
+{
+ "id": "ch11_shard_cleanup",
+ "chapter": "ch11",
+ "title": {
+  "ko": "잔해 정리",
+  "en": "Debris Cleanup"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "shard_debris",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 90,
+  "exp": 70
+ },
+ "dialogue": {
+  "none": "ch11_miner_offer",
+  "active": "ch11_miner_active",
+  "ready": "ch11_miner_ready",
+  "claimed": "ch11_miner_claimed"
+ },
+ "note": "shard_debris는 신규 아이템 제안(전투 없는 챕터)."
+}

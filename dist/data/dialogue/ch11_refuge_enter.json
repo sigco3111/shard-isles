@@ -1,0 +1,28 @@
+{
+ "id": "ch11_refuge_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "그의 조각 섬. 주워 모은 잔해로 겨우 떠 있어.",
+    "en": "His shard isle. Barely afloat on gathered debris."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "무기는 내려놔. 오늘 우리가 들 바늘은 싸움의 바늘이 아니야.",
+    "en": "Weapons down. The needle we wield today is not for battle."
+   }
+  }
+ ]
+}

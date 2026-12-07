@@ -1,0 +1,15 @@
+{
+ "id": "twin_atelier_after",
+ "skippable": true,
+ "note": "제안: twin_atelier 맵 이벤트 {\"id\":\"twin_atelier_after\",\"anchor\":[바틀 앞],\"trigger\":{\"type\":\"flag\",\"flag\":\"golem_unwound\",\"once\":true},\"script\":\"twin_atelier_after\"}. 여기서만 twin_atelier_open 설정 → seam_arcade 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch28_open"
+  },
+  {
+   "type": "set",
+   "flag": "twin_atelier_open"
+  }
+ ]
+}

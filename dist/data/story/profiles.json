@@ -1,0 +1,113 @@
+{
+ "id": "profiles",
+ "note": "스토리 프로필만. 전투 수치·스킬·스프라이트는 동료·전투 콘텐츠 담당 소유. 초상화 id는 기존 에셋(apprentice/gunner/wanderer/miner/knight/thief)만 사용. 역할(방패수 탱커/기사/도적 겸 항해사)은 사용자 확정, 합류 시점은 시나리오 제안.",
+ "playable": [
+  {
+   "id": "apprentice",
+   "name": {
+    "ko": "수선공 견습생",
+    "en": "Apprentice Repairer"
+   },
+   "portrait": "apprentice",
+   "role": "주인공",
+   "joins": "ch1 시작",
+   "arc": {
+    "ko": "스승의 바늘을 물려받은 견습생. 이음을 '고치는 일'에서 '지키는 일'로 배우며 진짜 수선공이 된다.",
+    "en": "An apprentice who inherited a master's needle. Grows from fixing seams to guarding them, becoming a true repairer."
+   }
+  },
+  {
+   "id": "gunner",
+   "name": {
+    "ko": "사냥꾼 소녀",
+    "en": "Huntress Girl"
+   },
+   "portrait": "gunner",
+   "role": "동료·원거리 물리",
+   "joins": "ch1",
+   "arc": {
+    "ko": "광맥 길을 아는 사냥꾼. 고블린 소탕을 계기로 합류한다.",
+    "en": "A huntress who knows the lode road. Joins after the goblin cull."
+   }
+  },
+  {
+   "id": "wanderer",
+   "name": {
+    "ko": "떠돌이 마법사",
+    "en": "Wandering Mage"
+   },
+   "portrait": "wanderer",
+   "role": "동료·마법/해설",
+   "joins": "ch1",
+   "arc": {
+    "ko": "이음의 결을 읽는 떠돌이. 주인공에게 수선을 가르치는 스승 역할.",
+    "en": "A wanderer who reads the grain of seams. Mentor to the protagonist."
+   }
+  },
+  {
+   "id": "miner",
+   "name": {
+    "ko": "광부 방패수",
+    "en": "Miner Shieldbearer"
+   },
+   "portrait": "miner",
+   "role": "동료·방패수(탱커) [사용자 확정]",
+   "joins": "ch2",
+   "arc": {
+    "ko": "광맥 섬 토박이. 광맥을 망가뜨린 자를 찾기 위해 합류한다.",
+    "en": "Born on Lode Isle. Joins to find whoever broke his lode."
+   }
+  },
+  {
+   "id": "knight",
+   "name": {
+    "ko": "요새 수호기사",
+    "en": "Bastion Sentinel"
+   },
+   "portrait": "knight",
+   "role": "동료·기사 [사용자 확정]",
+   "joins": "ch3",
+   "arc": {
+    "ko": "요새 섬의 수호기사. 성벽 안 야습 사건으로 수선공 일행과 뜻을 함께한다.",
+    "en": "Sentinel of Bastion Isle. Joins after the incursion inside the walls."
+   }
+  },
+  {
+   "id": "thief",
+   "name": {
+    "ko": "항구 도적",
+    "en": "Harbor Thief"
+   },
+   "portrait": "thief",
+   "role": "동료·도적 겸 항해사(속도/지원) [사용자 확정]",
+   "joins": "ch4",
+   "arc": {
+    "ko": "하늘길을 아는 항구 도적 겸 항해사. 풀린 이음의 유물을 훔치다 봉인 섬의 진실을 알고 동료가 된다. 봉인 섬 항로를 아는 것도 이 사람뿐.",
+    "en": "A harbor thief and navigator who knows the sky routes. Steals loose-seam relics, then joins after learning the seal isle's truth. Only she knows the route there."
+   }
+  }
+ ],
+ "npcs": [
+  {
+   "id": "merchant",
+   "name": {
+    "ko": "항구 상인",
+    "en": "Harbor Merchant"
+   },
+   "portrait": "knight",
+   "note": "초상화는 knight 임시 사용. 전용 초상화는 에셋 담당에게 제안."
+  },
+  {
+   "id": "unraveler",
+   "name": {
+    "ko": "해체자",
+    "en": "The Unraveler"
+   },
+   "role": "적대자",
+   "arc": {
+    "ko": "이음을 끊고 다니는 자. 세상이 '기워진 덧옷'이라 믿는 옛 수선공이라는 실마리. 정체와 초상화는 ch3~ch4 구현 때 확정.",
+    "en": "The one cutting seams. Clues point to an old repairer who believes the world is a patched garment. Identity and portrait fixed at ch3-ch4 implementation."
+   }
+  }
+ ]
+}

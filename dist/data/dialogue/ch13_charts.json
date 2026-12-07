@@ -1,0 +1,37 @@
+{
+ "id": "ch13_charts",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "해독 끝. 아틀라스 군도 — 아직 잇지 못한 바다.",
+    "en": "Deciphered. The Atlas isles — a sea not yet mended."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "등대가 하나 있대. 불을 밝히면 항로가 열려.",
+    "en": "There's a lighthouse. Light it, and the lane opens."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "돛 올려. 이번엔 내가 뱃길을 잡는다.",
+    "en": "Hoist the sail. This time I take the helm."
+   }
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch11_mend",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "수선공 견습생",
+  "en": "Apprentice Repairer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "사람의 이음은... 보이지 않아. 하지만 풀린 곳은 알 수 있어.",
+    "en": "A person's seam... cannot be seen. But you can tell where it loosened."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "천천히. 억지로 당기지 않고. ...스승님이 그러셨듯.",
+    "en": "Slowly. Without forcing. ...Like my master did."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "됐어. ...따뜻해졌어요.",
+    "en": "Done. ...It has grown warm."
+   }
+  }
+ ]
+}

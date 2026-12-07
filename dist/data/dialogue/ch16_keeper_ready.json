@@ -1,0 +1,28 @@
+{
+ "id": "ch16_keeper_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다섯 개... 이걸 겹치면 심장이 보여.",
+    "en": "Five... overlaid, they show the heart."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "심연의 심. 거기에 프리즘이 숨어 있어.",
+    "en": "The abyss core. The prism hides there."
+   }
+  }
+ ]
+}

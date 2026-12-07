@@ -1,0 +1,19 @@
+{
+ "id": "ch20_wanderer_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "샘을 끊으면 갈대가 풀려. 그게 이 땅의 숨이야.",
+    "en": "Cut the spring's snare and the reeds loosen. That's this land's breath."
+   }
+  }
+ ]
+}

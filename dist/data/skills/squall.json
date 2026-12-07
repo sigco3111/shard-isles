@@ -1,0 +1,8 @@
+{
+ "id": "squall",
+ "name": "스콜",
+ "kind": "magic",
+ "power": 1.8,
+ "mp": 0,
+ "target": "all"
+}

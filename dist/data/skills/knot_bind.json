@@ -1,0 +1,12 @@
+{
+ "id": "knot_bind",
+ "name": "매듭 묶기",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 3
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ch3_knight_ready", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "벽 안에서 공백이... 그 마법사의 말이, 너희 말이 맞았어.", "en": "The Void inside the walls... the mage was right. You were right." }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "보상은 이쪽이야. 그리고 나도 동행을 청할게.", "en": "Your reward. And I will ask to come along." } }
+  ]
+}

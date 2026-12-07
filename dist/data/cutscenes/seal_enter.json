@@ -1,0 +1,10 @@
+{
+  "id": "seal_enter", "skippable": true,
+  "note": "제안: seal 맵 이벤트 {\"id\":\"seal_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"seal_enter\"}. 맵 미작성, 카메라는 zoom만.",
+  "steps": [
+    { "type": "camera", "to": { "zoom": 1.15 }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch4_seal_enter" },
+    { "type": "camera", "to": { "zoom": 1.0 }, "duration": 0.5, "ease": "inout" },
+    { "type": "set", "flag": "seal_enter_seen" }
+  ]
+}

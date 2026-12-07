@@ -1,0 +1,15 @@
+{
+ "id": "mirror_quay_after",
+ "skippable": true,
+ "note": "제안: mirror_quay 맵 이벤트 {\"id\":\"mirror_quay_after\",\"anchor\":[부두 끝],\"trigger\":{\"type\":\"flag\",\"flag\":\"quay_contact\",\"once\":true},\"script\":\"mirror_quay_after\"}. 여기서만 rio_joined 설정. 리오는 사용자 확정 전까지 NPC 동행(호스트 처리 제안).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch26_after"
+  },
+  {
+   "type": "set",
+   "flag": "rio_joined"
+  }
+ ]
+}

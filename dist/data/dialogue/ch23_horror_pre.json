@@ -1,0 +1,28 @@
+{
+ "id": "ch23_horror_pre",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 괴물은 버려진 옷들의 한이에요.",
+    "en": "That horror is the grudge of discarded cloths."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀지 마세요. 잘라 내세요. 한은 잇는 게 아니에요.",
+    "en": "Don't mend it. Cut it out. Grudge is not a seam."
+   }
+  }
+ ]
+}

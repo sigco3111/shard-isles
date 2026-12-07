@@ -1,0 +1,9 @@
+{
+  "id": "mine_evidence", "skippable": true,
+  "note": "제안: mine 맵에 이벤트 추가 {\"id\":\"mine_evidence\",\"anchor\":[42,10],\"trigger\":{\"type\":\"flag\",\"flag\":\"mine_cleared\"},\"script\":\"mine_evidence\"}. mine_clear 직후 연속 재생(플래그 연쇄). 좌표는 맵 셀 [x,z] 2D.",
+  "steps": [
+    { "type": "camera", "to": { "target": [42, 10] }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch2_evidence" },
+    { "type": "set", "flag": "ch2_evidence_seen" }
+  ]
+}

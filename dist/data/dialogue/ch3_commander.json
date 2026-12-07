@@ -1,0 +1,37 @@
+{
+ "id": "ch3_commander",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "수선공? 바느질하는 사람들이 군사 요새에 무슨 볼일이오.",
+    "en": "A repairer? What business do stitchers have in a military bastion."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "성벽은 돌과 강철로 지키는 것이오. 이음이니 공백이니, 겁 많은 민간인의 이야기일 뿐.",
+    "en": "Walls are held by stone and steel. Seams and the Void are tales for timid civilians."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "돌아가시오. 도움은 필요 없소.",
+    "en": "Go back. We need no help."
+   }
+  }
+ ]
+}

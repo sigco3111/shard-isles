@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cache_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 잘 쓸게.",
+    "en": "Thank you. I'll put it to use."
+   }
+  }
+ ]
+}

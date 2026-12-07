@@ -1,0 +1,26 @@
+{
+ "id": "c10_a",
+ "since": 10,
+ "name": "끊긴 올 병사",
+ "sprite": "e_skeleton_c10",
+ "stats": {
+  "hp": 181,
+  "atk": 34,
+  "def": 17,
+  "spd": 6
+ },
+ "exp": 58,
+ "gil": 38,
+ "skills": [
+  "severing_arc",
+  "frayed_wail"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

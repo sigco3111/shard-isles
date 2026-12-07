@@ -1,0 +1,19 @@
+{
+ "id": "ch11_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "충분해. 이제... 바늘을 들 시간이야. 사람을 위한 바늘.",
+    "en": "Enough. Now... time to raise the needle. The needle for a person."
+   }
+  }
+ ]
+}

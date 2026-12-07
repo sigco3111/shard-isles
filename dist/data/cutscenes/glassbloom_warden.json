@@ -1,0 +1,20 @@
+{
+ "id": "glassbloom_warden",
+ "skippable": true,
+ "note": "제안: glassbloom 맵 이벤트 {\"id\":\"glassbloom_warden\",\"anchor\":[결정 광맥],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"glassbloom_enter_seen\"]},\"script\":\"glassbloom_warden\"}.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch8_warden_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_boss",
+   "data": {
+    "map": "glassbloom",
+    "group": "boss",
+    "winFlag": "glass_warden_defeated"
+   }
+  }
+ ]
+}

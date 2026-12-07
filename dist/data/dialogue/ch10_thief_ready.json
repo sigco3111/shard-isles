@@ -1,0 +1,19 @@
+{
+ "id": "ch10_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "오~ 수집가의 눈이 있네.",
+    "en": "Oh, a collector's eye."
+   }
+  }
+ ]
+}

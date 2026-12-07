@@ -1,0 +1,28 @@
+{
+ "id": "ch26_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "거울 스풀 두 개. 부두 상인들이 파는 실타래야.",
+    "en": "Two mirror spools. Thread reels the quay merchants sell."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고... 잇는 자를 찾아. 이쪽 세계의 우리 같은 사람.",
+    "en": "And find their mender. Someone like us, on their side."
+   }
+  }
+ ]
+}

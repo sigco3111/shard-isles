@@ -1,0 +1,28 @@
+{
+ "id": "ep_harbor_home",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "항구 상인",
+  "en": "Harbor Merchant"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "대바늘의 영웅! 자네 덕에 하늘길 상선이 늘었다네.",
+    "en": "The Great Needle's hero! Thanks to you, the skyway traders are back."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "항구가 다시 살았어. 이게 다 수선공 덕이야.",
+    "en": "The harbor lives again. All thanks to the repairer."
+   }
+  }
+ ]
+}

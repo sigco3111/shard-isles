@@ -1,0 +1,23 @@
+{
+ "id": "tangle_reeds_enter",
+ "skippable": true,
+ "note": "제안: tangle_reeds 맵 이벤트 {\"id\":\"tangle_reeds_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"reeds_marked\"]},\"script\":\"tangle_reeds_enter\"}. 여기서만 tangle_reeds_seen 설정. tangle_reeds 노드 잠금 unlock.flags ['reeds_marked'], links ['starfell_cliff'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch20_reeds_enter"
+  },
+  {
+   "type": "set",
+   "flag": "tangle_reeds_seen"
+  }
+ ]
+}

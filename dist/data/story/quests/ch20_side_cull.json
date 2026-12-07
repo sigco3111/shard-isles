@@ -1,0 +1,27 @@
+{
+ "id": "ch20_side_cull",
+ "chapter": "ch20",
+ "title": {
+  "ko": "갈대밭 정리",
+  "en": "The Reeds Cull"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "tangle_wisp",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch20_cull_offer",
+  "active": "ch20_cull_active",
+  "ready": "ch20_cull_ready",
+  "claimed": "ch20_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 tangle_wisp 정확 id만."
+}

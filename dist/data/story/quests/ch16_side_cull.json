@@ -1,0 +1,27 @@
+{
+ "id": "ch16_side_cull",
+ "chapter": "ch16",
+ "title": {
+  "ko": "유리 심연 정리",
+  "en": "The Glass Abyss Cull"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "crystal_husk",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch16_cull_offer",
+  "active": "ch16_cull_active",
+  "ready": "ch16_cull_ready",
+  "claimed": "ch16_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 crystal_husk 정확 id만."
+}

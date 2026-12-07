@@ -1,0 +1,28 @@
+{
+ "id": "ch23_apprentice_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "네 폭 다 모았어요. 기억들이 하나로 이어져요.",
+    "en": "All four. The memories join into one."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭꾼은... 세상을 잃는 게 두려웠대요. 풀려서 사라지는 게.",
+    "en": "The Knotter feared losing the world. Loosened, gone."
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "refuge_enter",
+ "skippable": true,
+ "note": "제안: refuge 맵 이벤트 {\"id\":\"refuge_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"refuge_enter\"}. 노드 잠금 unlock.flags ['true_needle_forged'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch11_refuge_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.5,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "refuge_enter_seen"
+  }
+ ]
+}

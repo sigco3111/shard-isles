@@ -1,0 +1,37 @@
+{
+ "id": "ch27_marsh_enter",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "여기야. 두 세계가 스치는 자리.",
+    "en": "Here. Where the two worlds brush."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모된 실이 뭉쳐서... 저렇게 돼. 보여?",
+    "en": "Frayed thread wads up into... that. See?"
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "우리 세계도 똑같아. 반대편 습지에 똑같은 덩어리가 있어.",
+    "en": "Our world has the same. A matching lump on our side."
+   }
+  }
+ ]
+}

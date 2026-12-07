@@ -1,0 +1,27 @@
+{
+ "id": "ch26_side_cache",
+ "chapter": "ch26",
+ "title": {
+  "ko": "거울 부두 수집",
+  "en": "The Mirror Quay Cache"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "mirror_spool",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch26_cache_offer",
+  "active": "ch26_cache_active",
+  "ready": "ch26_cache_ready",
+  "claimed": "ch26_cache_claimed"
+ },
+ "note": "사이드: mirror_spool는 맵 전리품(맵 담당 배치)."
+}

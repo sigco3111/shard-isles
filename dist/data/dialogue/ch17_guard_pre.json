@@ -1,0 +1,28 @@
+{
+ "id": "ch17_guard_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 파수꾼, 기둥의 실로 짜였어. 칼보다 바늘이 먼저야.",
+    "en": "That sentry is woven from the pillar's thread. Needle before sword."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "내 방패 뒤에서 바늘을 놀려.",
+    "en": "Work the needle from behind my shield."
+   }
+  }
+ ]
+}

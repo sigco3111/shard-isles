@@ -1,0 +1,27 @@
+{
+ "id": "dawn_loom_enter",
+ "skippable": true,
+ "note": "제안: dawn_loom 맵 이벤트 {\"id\":\"dawn_loom_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"pillar_settled\"]},\"script\":\"dawn_loom_enter\"}. 여기서만 dawn_loom_seen, loom_heart_open 설정(이 컷신 1곳). dawn_loom 노드 잠금 unlock.flags ['pillar_settled'], links ['thread_pillar'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch18_loom_enter"
+  },
+  {
+   "type": "set",
+   "flag": "dawn_loom_seen"
+  },
+  {
+   "type": "set",
+   "flag": "loom_heart_open"
+  }
+ ]
+}

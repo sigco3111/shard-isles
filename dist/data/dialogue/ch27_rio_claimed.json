@@ -1,0 +1,28 @@
+{
+ "id": "ch27_rio_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "덩어리를 가라앉혀야 해. 때리지 말고, 어루만지듯.",
+    "en": "The lump must be soothed. Not struck, stroked."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "...농담 아니야. 마모는 겁먹은 실이야.",
+    "en": "...Not a joke. The fray is frightened thread."
+   }
+  }
+ ]
+}

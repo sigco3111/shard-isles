@@ -1,0 +1,28 @@
+{
+ "id": "ch15_bell_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "장어들이 종을 물고 울려. 그게 합창이야.",
+    "en": "Eels ring the bell in their jaws. That is the choir."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "종을 빼앗아. 그러면 노래가 멈춰.",
+    "en": "Take the bell. The song will stop."
+   }
+  }
+ ]
+}

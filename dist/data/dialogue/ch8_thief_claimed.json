@@ -1,0 +1,19 @@
+{
+ "id": "ch8_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "꽃잎은 챙겼지? 좋은 데 쓰자.",
+    "en": "Petals safe? Let us put them to good use."
+   }
+  }
+ ]
+}

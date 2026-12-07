@@ -1,0 +1,28 @@
+{
+ "id": "ch28_keeper_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "쌍둥이 보빈 두 개. 양쪽 공방에 하나씩 있어.",
+    "en": "Two twin bobbins. One in each atelier."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고 바틀 앞으로. 맞물리는 걸 확인해야 해.",
+    "en": "Then to the loom. We must see them mesh."
+   }
+  }
+ ]
+}

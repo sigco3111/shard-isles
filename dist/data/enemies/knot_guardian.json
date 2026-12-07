@@ -1,0 +1,27 @@
+{
+ "id": "knot_guardian",
+ "since": 13,
+ "name": "매듭 수호자",
+ "sprite": "s_knot_guardian",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 1583,
+  "atk": 41,
+  "def": 24,
+  "mag": 27,
+  "mdef": 22,
+  "spd": 7
+ },
+ "skills": [
+  "knot_pull",
+  "star_flare",
+  "shard_rain"
+ ],
+ "exp": 638,
+ "gil": 406,
+ "boss": true
+}

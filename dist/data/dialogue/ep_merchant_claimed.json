@@ -1,0 +1,19 @@
+{
+ "id": "ep_merchant_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "항구 상인",
+  "en": "Harbor Merchant"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "언제든 오게. 영웅에겐 특별 할인이야.",
+    "en": "Come any time. Heroes get a special discount."
+   }
+  }
+ ]
+}
