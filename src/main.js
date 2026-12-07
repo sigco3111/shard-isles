@@ -304,7 +304,7 @@ async function field() {
   function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
     const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
     if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
-  window.__zoneTick = zoneTick; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs;
+  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs;
   // party
   const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
   function openParty() {

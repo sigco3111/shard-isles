@@ -4,11 +4,11 @@
  "name": "해체자",
  "sprite": "e_unraveler",
  "stats": {
-  "hp": 2200,
-  "atk": 30,
-  "def": 12,
-  "mag": 24,
-  "mdef": 9,
+  "hp": 1000,
+  "atk": 22,
+  "def": 9,
+  "mag": 17,
+  "mdef": 7,
   "spd": 8
  },
  "skills": [
