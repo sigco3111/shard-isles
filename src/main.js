@@ -188,7 +188,7 @@ async function field() {
     orbit.target.x += (p.x - orbit.target.x) * Math.min(1, dt * 6); orbit.target.z += (p.z - orbit.target.z) * Math.min(1, dt * 6); orbit.target.y += (p.y + 0.5 - orbit.target.y) * Math.min(1, dt * 6);
     placeCam();
   };
-  window.__hero = hero; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length;
+  window.__hero = hero; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length; window.__plan = (x, z) => { plan({ x, y: groundAt(x, z), z }); return route.map((r) => [+r.x.toFixed(2), +r.z.toFixed(2)]); };
   placeCam();
 }
 let battleRun = null;
