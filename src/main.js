@@ -349,9 +349,13 @@ async function field() {
     if (p.flag) setFlag(p.flag); showHud(`${fdata.items[item]?.name ?? item} 획득`); setTimeout(() => showHud(), 2500); } }
   // zone encounters
   let curZone = null, stepN = 0, stepNeed = 0, lastCellKey = '';
-  function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
+  // visible goblins for the active ch1 quest (so the target is on screen) + guaranteed early encounter in quest mode
+  const fieldFoes = []; const fgEnc = () => Object.values(MAP?.encounters ?? {}).find((e) => e.groups?.some((g) => g.includes('goblin')));
+  if (MAP && game.quest.state === 'active' && MAP.zones.some((z) => z.type === 'combat') && fgEnc()) { const sp = foeSpot(); if (sp) for (const [ox, oz] of [[0, 0], [0.9, 0.5], [-0.7, 0.8]]) { try { const f = await sprite('e_goblin', { bodyWorldH: 1.0 }); f.root.position.set(sp[0] + ox, groundAt(sp[0] + ox, sp[1] + oz), sp[1] + oz); f.setFacingWorld(-1, 0); scene.add(f.root); fieldFoes.push(f); } catch {} } }
+  const clearFieldFoes = () => { for (const f of fieldFoes.splice(0)) scene.remove(f.root); };
+  function zoneTick(cx, cz) { if (fieldFoes.length && !inBattle && !csRun) { const f0 = fieldFoes[0].root.position; if (Math.hypot(cx - f0.x, cz - f0.z) < 1.7) { clearFieldFoes(); const g0 = fgEnc(); encounter({ foes: g0.groups.find((g) => g.includes('goblin')) ?? g0.groups[0] }); return; } } const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
     const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
-    if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
+    const qm = game.quest.state === 'active' && z.type === 'combat'; if (!stepNeed) stepNeed = qm ? 3 + Math.floor(Math.random() * 3) : g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (qm || Math.random() < g.rate) { clearFieldFoes(); encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); } }
   window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); window.__allq = () => Object.keys(QDEFS); mapReady = true; window.__loadp?.(100); window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
   // party
   const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
