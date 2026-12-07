@@ -82,7 +82,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     if (act.type === 'limit') {
       if (src === 'apprentice') { fxp.play('spin-slash', at(tgt, 0), { k: 1.1 }); fxp.play('crit-hit', p); shake = 0.5; }
       else if (src === 'gunner') { fxp.play('crit-hit', p, { k: 1.8 }); fxp.play('bullet-impact', p, { k: 1.4 }); shake = 0.6; }
-      else { fxp.play('dark-explosion', at(tgt, 0), { k: 0.9 }); shake = 0.7; }
+      else { fxp.play('dark-explosion', at(tgt, 0), { k: 0.5 }); shake = 0.7; }
     } else if (sk === 'spark') { fxp.play('lightning-strike', at(tgt, 0)); fxp.play('hit-spark', p, { k: 1.4, delay: 450 }); shake = 0.25; }
     else if (sk === 'ember') { fxp.play('small-explosion', at(tgt, 0), { k: 0.7 }); }
     else if (sk === 'stitch_slash') { fxp.play('sword-slash', p, { k: 1.1 }); fxp.play('hit-spark', p, { delay: 120 }); }
