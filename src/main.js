@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker } from 'diorama-engine';
+import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
 const q = new URLSearchParams(location.search);
@@ -23,17 +23,19 @@ function placeCam() {
   cam.lookAt(orbit.target);
 }
 const setDist = (d) => { orbit.dist = Math.max(5, Math.min(24, d)); placeCam(); };
-{ const pts = new Map(); let pd = 0;
+let onTap = null;
+{ const pts = new Map(); let pd = 0, tapInfo = null;
   canvas.style.touchAction = 'none';
-  canvas.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); if (pts.size === 1) tapInfo = { x: e.clientX, y: e.clientY, t: performance.now(), ok: true }; else if (tapInfo) tapInfo.ok = false; });
   canvas.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (tapInfo && Math.hypot(e.clientX - tapInfo.x, e.clientY - tapInfo.y) > 8) tapInfo.ok = false;
     if (pts.size === 1) { orbit.az -= dx * 0.35; orbit.el = Math.max(+(q.get("elmin") ?? 25), Math.min(70, orbit.el + dy * 0.25)); placeCam(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pd > 0) setDist(orbit.dist * pd / d); pd = d; } });
-  const up = (e) => { pts.delete(e.pointerId); pd = 0; };
+  const up = (e) => { const was = pts.size; pts.delete(e.pointerId); pd = 0; if (e.type === 'pointerup' && was === 1 && tapInfo?.ok && performance.now() - tapInfo.t < 500) onTap?.(e.clientX, e.clientY); if (!pts.size) tapInfo = null; };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); setDist(orbit.dist * (e.deltaY > 0 ? 1.08 : 0.92)); }, { passive: false });
 }
-window.__orbit = orbit; window.__placeCam = placeCam;
+window.__orbit = orbit; window.__setTap = (f) => { onTap = f; }; window.__placeCam = placeCam;
 
 const VS = 0.25, grid = makeIsland();
 const occ = createOccluderMaterial();
@@ -42,10 +44,33 @@ if (mode !== 'world') scene.add(island.group);
 const topY = 15 * VS + 0.0; // approximate ground height near the path
 
 // ---- input: WASD/arrows + on-screen stick (bottom-left) ----
+const LANG = (q.get('lang') ?? (navigator.language || 'ko').slice(0, 2)) === 'ko' ? 'ko' : 'en';
+const dialogue = (() => {
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#101420e8;color:#f3ead2;border:2px solid #ffffff44;border-radius:12px;padding:10px 14px;font:16px/1.5 system-ui,sans-serif;z-index:5;touch-action:manipulation';
+  const img = document.createElement('img'); img.style.cssText = 'width:112px;height:112px;border-radius:8px;object-fit:cover;flex:none;image-rendering:auto';
+  const col = document.createElement('div'); col.style.cssText = 'flex:1;min-width:0';
+  const nm = document.createElement('div'); nm.style.cssText = 'font-weight:700;color:#ffd98a;margin-bottom:2px';
+  const tx = document.createElement('div'); const ch = document.createElement('div'); ch.style.cssText = 'display:flex;flex-direction:column;gap:6px;margin-top:8px';
+  const hint = document.createElement('div'); hint.style.cssText = 'opacity:.55;font-size:12px;text-align:right'; hint.textContent = '▼';
+  col.append(nm, tx, ch, hint); box.append(img, col); document.body.append(box);
+  const api = { open: false, run: null, data: null };
+  const L = (o) => o?.[LANG] ?? o?.ko ?? '';
+  function render() {
+    const n = api.run.node; if (!n) return api.close();
+    img.src = `${import.meta.env.BASE_URL}assets/portraits/${api.data.portrait}_${n.expr ?? 'neutral'}.png`;
+    nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
+    (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:8px;border:1px solid #ffffff55;background:#2a3350;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
+  }
+  api.close = () => { api.open = false; box.style.display = 'none'; };
+  box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
+  api.start = async (npc) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; render(); };
+  api.box = box; window.__dialogue = api; return api;
+})();
 const keys = new Set(); addEventListener('keydown', (e) => keys.add(e.key.toLowerCase())); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 const stick = { x: 0, y: 0 };
 { const base = document.createElement('div'), knob = document.createElement('div');
-  base.style.cssText = 'position:fixed;left:24px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;touch-action:none;display:' + (mode === 'field' ? 'block' : 'none');
+  base.style.cssText = 'position:fixed;left:24px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;touch-action:none;display:' + (mode === 'field' && q.get('stick') ? 'block' : 'none');
   knob.style.cssText = 'position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#ffffffaa';
   base.appendChild(knob); document.body.appendChild(base); let id = null;
   const set = (e) => { const r = base.getBoundingClientRect(); let dx = (e.clientX - (r.left + 60)) / 60, dy = (e.clientY - (r.top + 60)) / 60; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } stick.x = dx; stick.y = dy; knob.style.left = 40 + dx * 40 + 'px'; knob.style.top = 40 + dy * 40 + 'px'; };
@@ -72,21 +97,51 @@ async function field() {
   const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); wz.root.position.set(3.2, groundAt(3.2, 0.2), 0.2); wz.setFacingWorld(-1, 0); scene.add(wz.root);
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
   actors.push(hero, wz, hu);
-  const SPEED = 2.4;
+  const SPEED = 2.4, npcs = [wz, hu];
+  wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '포수 소녀', portrait: 'gunner' };
+  let route = [], pendingNpc = null;
+  const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
+  marker.rotation.x = -Math.PI / 2; marker.visible = false; marker.renderOrder = 20; scene.add(marker);
+  const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
+  const plan = (to) => { const p = hero.root.position; route = walker.findPath({ x: p.x, y: p.y, z: p.z }, to); };
+  onTap = (cx, cy) => {
+    if (dialogue.open) return;
+    const r = canvas.getBoundingClientRect(); nd.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam);
+    const nHit = ray.intersectObjects(npcs.map((n) => n.body), false)[0];
+    if (nHit) { const n = npcs.find((a) => a.body === nHit.object); pendingNpc = n; plan(n.root.position); marker.visible = false; if (!route.length) arrive(); return; }
+    pendingNpc = null;
+    const gHit = ray.intersectObjects(island.group.children, false)[0]; if (!gHit) return;
+    const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
+    plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
+  };
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); dialogue.start(n.npc); } }
   hero.tick = (dt) => {
-    const [sx, sy] = inputVec(); const len = Math.hypot(sx, sy);
-    if (len > 0.1) {
-      const az = orbit.az * Math.PI / 180, fx = -Math.cos(az), fz = -Math.sin(az); // camera forward on the ground plane
-      const wx = (-fz) * sx + fx * (-sy), wz = fx * sx + fz * (-sy); // screen right/up -> world
-      const k = SPEED * Math.min(1, len) * dt / len;
-      const p = hero.root.position, r = walker.move({ x: p.x, y: p.y, z: p.z }, wx * k, wz * k);
-      if (r.moved) { p.x = r.x; p.z = r.z; p.y += (r.y - p.y) * Math.min(1, dt * 14); }
-      hero.setFacingWorld(wx, wz); hero.setAnim(r.moved ? 'run' : 'idle');
-    } else hero.setAnim('idle');
-    const p = hero.root.position; orbit.target.x += (p.x - orbit.target.x) * Math.min(1, dt * 6); orbit.target.z += (p.z - orbit.target.z) * Math.min(1, dt * 6); orbit.target.y += (p.y + 0.5 - orbit.target.y) * Math.min(1, dt * 6);
+    const [sx, sy] = inputVec(); const len = Math.hypot(sx, sy); const p = hero.root.position; let moving = false;
+    if (len > 0.1 && !dialogue.open) { // optional WASD / stick: cancels tap route
+      route = []; pendingNpc = null; marker.visible = false;
+      const az = orbit.az * Math.PI / 180, fx = -Math.cos(az), fz = -Math.sin(az);
+      const wx = (-fz) * sx + fx * (-sy), wz2 = fx * sx + fz * (-sy), k = SPEED * Math.min(1, len) * dt / len;
+      const r = walker.move({ x: p.x, y: p.y, z: p.z }, wx * k, wz2 * k);
+      if (r.moved) { p.x = r.x; p.z = r.z; p.y += (r.y - p.y) * Math.min(1, dt * 14); moving = true; }
+      hero.setFacingWorld(wx, wz2);
+    } else if (route.length) {
+      let step = SPEED * dt;
+      while (step > 0 && route.length) {
+        const t = route[0], dx = t.x - p.x, dz = t.z - p.z, d = Math.hypot(dx, dz);
+        const last = route.length === 1, stopAt = last && pendingNpc ? 0.75 : 0;
+        const npcD = pendingNpc ? Math.hypot(pendingNpc.root.position.x - p.x, pendingNpc.root.position.z - p.z) : 99;
+        if (npcD <= 0.8) { route = []; break; }
+        if (d <= step) { p.x = t.x; p.z = t.z; p.y = t.y; step -= d; route.shift(); }
+        else { p.x += dx / d * step; p.z += dz / d * step; p.y += (t.y - p.y) * Math.min(1, dt * 14); step = 0; hero.setFacingWorld(dx, dz); }
+        moving = true; void stopAt;
+      }
+      if (!route.length) { marker.visible = false; arrive(); }
+    }
+    hero.setAnim(moving ? 'run' : 'idle');
+    orbit.target.x += (p.x - orbit.target.x) * Math.min(1, dt * 6); orbit.target.z += (p.z - orbit.target.z) * Math.min(1, dt * 6); orbit.target.y += (p.y + 0.5 - orbit.target.y) * Math.min(1, dt * 6);
     placeCam();
   };
-  window.__hero = hero;
+  window.__hero = hero; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length;
   placeCam();
 }
 async function battle() {
