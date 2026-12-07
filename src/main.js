@@ -98,9 +98,11 @@ async function field() {
   hero.root.position.set(-2, groundAt(-2, 0.4), 0.4); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
   const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); wz.root.position.set(3.2, groundAt(3.2, 0.2), 0.2); wz.setFacingWorld(-1, 0); scene.add(wz.root);
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
-  actors.push(hero, wz, hu);
+  const mc = await sprite('lm_hk2', { bodyWorldH: 1.1 }); mc.root.position.set(-1.0, groundAt(-1.0, 2.2), 2.2); mc.setFacingWorld(1, -0.3); scene.add(mc.root);
+  actors.push(hero, wz, hu, mc);
   const fdata = await loadData(); let inBattle = false, foe = null;
-  const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {} };
+  const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
+  game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:600 14px system-ui,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
@@ -113,9 +115,9 @@ async function field() {
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5; placeCam();
     const hide = [hero, wz, hu, foe]; hide.forEach((a) => { a.root.visible = false; });
-    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party });
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv });
     window.__battleRun = battleRun;
-    const res = await battleRun.done;
+    const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
     if (res.result === 'victory') { game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
@@ -125,7 +127,17 @@ async function field() {
     setTimeout(spawnFoe, 20000);
   }
   window.__encounter = encounter;
-  const SPEED = 2.4, npcs = [wz, hu];
+  let shopEl = null;
+  function openShop() {
+    if (shopEl) return; shopEl = document.createElement('div');
+    shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#101420ee;border:2px solid #ffffff44;border-radius:12px;padding:14px;color:#fff;font:600 15px system-ui,sans-serif;min-width:260px;z-index:20';
+    const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
+      for (const [id, it] of Object.entries(fdata.items)) { const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:8px;border:1px solid #fff4;background:#2a3350;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
+    draw(); document.body.appendChild(shopEl);
+  }
+  window.__shopOpen = () => !!shopEl;
+  const SPEED = 2.4, npcs = [wz, hu, mc]; mc.shop = true;
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '포수 소녀', portrait: 'gunner' };
   let route = [], pendingNpc = null;
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
@@ -133,7 +145,7 @@ async function field() {
   const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
   const plan = (to) => { const p = hero.root.position; route = walker.findPath({ x: p.x, y: p.y, z: p.z }, to); };
   onTap = (cx, cy) => {
-    if (dialogue.open) return;
+    if (dialogue.open || shopEl) return;
     const r = canvas.getBoundingClientRect(); nd.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam);
     const nHit = ray.intersectObjects(npcs.map((n) => n.body), false)[0];
     if (nHit) { const n = npcs.find((a) => a.body === nHit.object); pendingNpc = n; plan(n.root.position); marker.visible = false; if (!route.length) arrive(); return; }
@@ -142,7 +154,7 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); dialogue.start(n.npc); healAll(); } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { dialogue.start(n.npc); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }

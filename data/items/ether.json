@@ -3,5 +3,6 @@
  "name": "마력약",
  "mp": 15,
  "target": "ally",
- "count": 2
+ "count": 2,
+ "price": 40
 }
