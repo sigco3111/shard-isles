@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
+import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue, createCutscene } from 'diorama-engine';
 import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
 import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
-import { buildMapGrid, cellToWorld } from './game/maploader.js';
+import { buildMapGrid, cellToWorld, worldToCell } from './game/maploader.js';
 
 const q = new URLSearchParams(location.search);
 const mode = q.get('scene') || 'field';
@@ -71,9 +71,10 @@ const dialogue = (() => {
     nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
     (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
   }
-  api.close = () => { api.open = false; box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = ''; };
+  api.close = () => { api.open = false; box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = ''; const eq2 = document.getElementById('eqbtn'); if (eq2) eq2.style.display = ''; };
   box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
-  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; render(); };
+  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
+  api.showRun = (data, run) => { api.data = data; api.run = run; api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
   api.box = box; window.__dialogue = api; return api;
 })();
 const keys = new Set(); addEventListener('keydown', (e) => keys.add(e.key.toLowerCase())); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -110,11 +111,11 @@ async function field() {
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
   game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
-  game.gear ??= initGear();
+  game.gear ??= initGear(); game.flags ??= {};
   game.quest ??= { id: 'goblin', state: 'none', have: 0, need: 4 }; // none -> active -> ready -> claimed (kills drive progress, no errands)
   const SAVE = 'shard-isles-save-v1';
-  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; if (sv.gear) game.gear = sv.gear; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
-  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest, gear: game.gear })); } catch {} };
+  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; if (sv.gear) game.gear = sv.gear; if (sv.flags) game.flags = sv.flags; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest, gear: game.gear, flags: game.flags })); } catch {} };
   window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
@@ -132,16 +133,16 @@ async function field() {
   const foeSpot = () => { if (!MAP) return [1.0, -1.6]; const z = MAP.zones.find((a) => a.type === 'combat'); return z ? cellToWorld(MAP, [(z.rect[0] + z.rect[2]) / 2, (z.rect[1] + z.rect[3]) / 2]) : null; };
   async function spawnFoe() { const sp = foeSpot(); if (!sp) return; foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(sp[0], groundAt(sp[0], sp[1]), sp[1]); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
-  async function encounter() {
+  async function encounter(opts = {}) {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5 * Math.max(1, Math.min(3, 1.6 / (innerWidth / innerHeight))); placeCam();
     const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none'; eqb.style.display = 'none';
-    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: opts.foes ?? ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
-    if (res.result === 'victory') { if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
+    if (res.result === 'victory') { if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
@@ -190,16 +191,68 @@ async function field() {
     npcs = [drop(wz, 'wanderer') && wz, drop(hu, 'huntress') && hu, drop(mc, 'merchant') && mc].filter(Boolean);
     for (const n of MAP.npcs) if (!['wanderer', 'huntress', 'merchant'].includes(n.id)) {
       const a = await sprite(n.sprite === 'lm_mw' || n.id === 'miner' ? 'lm_mw' : n.sprite, { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
-      a.npc = { id: n.dialogue ?? n.id, name: n.id, portrait: n.dialogue ?? n.id }; npcs.push(a); }
+      a.mapId = n.id; a.npc = { id: n.dialogue ?? n.id, name: n.id, portrait: n.dialogue ?? n.id }; npcs.push(a); }
   }
+  wz.mapId = 'wanderer'; hu.mapId = 'huntress'; mc.mapId = 'merchant';
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
+
+  // ---- map events and cutscenes (data/cutscenes, map.events) ----
+  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; save(); queueMicrotask(flagEvents); };
+  const flagOn = (f) => !!game.flags[f];
+  let csRun = null, csQueue = [];
+  const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;right:10px;top:44px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
+  const nodeCell = () => worldToCell(MAP, hero.root.position.x, hero.root.position.z);
+  async function runCutscene(id, after) {
+    if (csRun || inBattle) { csQueue.push([id, after]); return; }
+    const script = await (await fetch(`${import.meta.env.BASE_URL}data/cutscenes/${id}.json`)).json();
+    const refs = new Set(); const walk = (st) => st.forEach((x) => { if (x.ref) refs.add(x.ref); if (x.steps) walk(x.steps); }); walk(script.steps);
+    const dialogues = {}; for (const r of refs) dialogues[r] = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${r}.json`)).json();
+    route = []; pendingNpc = null; marker.visible = false;
+    const emits = [];
+    const cs = createCutscene(script, { dialogues, camera: { target: nodeCell() } });
+    csRun = { cs, id, dialogues, lastStep: null, emits, after };
+    cs.on((e) => {
+      if (e.type === 'set') setFlag(e.flag);
+      else if (e.type === 'emit') emits.push(e);
+      else if (e.type === 'choice' && e.node === 'ask' && e.index === 0 && game.quest.state === 'none') { game.quest = { id: 'goblin', state: 'active', have: 0, need: 4 }; showHud('퀘스트 수락: 고블린 처치'); }
+      else if (e.type === 'end') { for (const f of e.flags ?? []) setFlag(f); queueMicrotask(finishCutscene); }
+    });
+    skipBtn.style.display = script.skippable === false ? 'none' : '';
+    for (const f of cs.done ? [] : []) void f;
+  }
+  function csTick(dt) {
+    const r = csRun; if (!r) return; r.cs.tick(dt);
+    const t = r.cs.camera.target; if (t && MAP) { const [x, z] = cellToWorld(MAP, t); orbit.target.x += (x - orbit.target.x) * Math.min(1, dt * 8); orbit.target.z += (z - orbit.target.z) * Math.min(1, dt * 8); orbit.target.y = groundAt(x, z) + 0.5; }
+    const st = r.cs.step;
+    if (r.cs.node) { if (r.lastStep !== st) { r.lastStep = st; const proxy = { get node() { return r.cs.node; }, advance: (i) => { r.cs.advance(i); } }; dialogue.showRun(st.dialogue ?? r.dialogues[st.ref], proxy); } }
+    else if (dialogue.open && r.lastStep) { r.lastStep = null; dialogue.close(); }
+  }
+  function finishCutscene() {
+    const r = csRun; if (!r) return; csRun = null; skipBtn.style.display = 'none'; if (dialogue.open) dialogue.close();
+    if (r.id.startsWith('mine_clear') || true) game.flags['ev_' + r.id] = 1; save();
+    for (const e of r.emits) {
+      const d = e.data ?? {};
+      if (e.name === 'give_item') { game.inv[d.item] = (game.inv[d.item] ?? 0) + (d.count ?? 1); }
+      else if (e.name === 'recruit') { game.flags['recruited_' + d.character] = 1; }
+      else if (e.name === 'start_boss') encounter({ foes: ['lode_warden', 'skeleton'], winFlag: 'mine_boss_defeated' });
+      else if (e.name === 'start_battle') encounter({ foes: d.enemies ?? ['goblin'], winFlag: 'seam_edge_battle_won' });
+    }
+    showHud(); const nx = csQueue.shift(); if (nx) runCutscene(...nx); else queueMicrotask(flagEvents);
+  }
+  const reqOk = (ev) => (ev.trigger.requires_flags ?? []).every(flagOn);
+  const evDone = (ev) => !!game.flags['ev_' + ev.script];
+  function flagEvents() { if (!MAP || csRun || inBattle) return; for (const ev of MAP.events ?? []) if (ev.trigger.type === 'flag' && flagOn(ev.trigger.flag) && !evDone(ev) && reqOk(ev)) { runCutscene(ev.script); return; } }
+  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell();
+    for (const ev of MAP.events ?? []) if (ev.trigger.type === 'enter' && !evDone(ev) && reqOk(ev) && Math.hypot(cx - ev.anchor[0], cz - ev.anchor[1]) <= 2.5) { runCutscene(ev.script); return; } }
+  function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || game.quest.state !== 'none') return false; runCutscene(ev.script); return true; }
+  window.__flags = () => game.flags; window.__runCutscene = runCutscene; window.__setFlag = setFlag;
   let route = [], pendingNpc = null;
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
   marker.rotation.x = -Math.PI / 2; marker.visible = false; marker.renderOrder = 20; scene.add(marker);
   const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
   const plan = (to) => { const p = hero.root.position; route = walker.findPath({ x: p.x, y: p.y, z: p.z }, to); };
   onTap = (cx, cy) => {
-    if (dialogue.open || shopEl) return;
+    if (dialogue.open || shopEl || csRun) return;
     const r = canvas.getBoundingClientRect(); nd.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam);
     const nHit = ray.intersectObjects(npcs.map((n) => n.body), false)[0];
     if (nHit) { const n = npcs.find((a) => a.body === nHit.object); pendingNpc = n; plan(n.root.position); marker.visible = false; if (!route.length) arrive(); return; }
@@ -208,9 +261,11 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
+    if (csRun) { csTick(dt); hero.setAnim('idle'); placeCam(); return; }
+    if (MAP) eventTick();
     if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }
     const [sx, sy] = inputVec(); const len = Math.hypot(sx, sy); const p = hero.root.position; let moving = false;
     if (len > 0.1 && !dialogue.open) { // optional WASD / stick: cancels tap route
