@@ -64,9 +64,9 @@ const dialogue = (() => {
     nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
     (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
   }
-  api.close = () => { api.open = false; box.style.display = 'none'; };
+  api.close = () => { api.open = false; box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; };
   box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
-  api.start = async (npc) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; render(); };
+  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; render(); };
   api.box = box; window.__dialogue = api; return api;
 })();
 const keys = new Set(); addEventListener('keydown', (e) => keys.add(e.key.toLowerCase())); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
@@ -112,9 +112,13 @@ async function field() {
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
   const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + (extra ? '\n' + extra : ''); }; showHud();
-  const rst = document.createElement('button'); rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst);
+  const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
-  function questTalk() { const Q = game.quest; if (Q.state === 'none') { Q.state = 'active'; showHud('퀘스트 수락: 고블린 4마리 처치'); setTimeout(() => showHud(), 3500); } else if (Q.state === 'ready') { Q.state = 'claimed'; game.gil += 150; game.exp += 60; levelUp(); showHud('퀘스트 완료! 골드 150, EXP 60'); setTimeout(() => showHud(), 3500); } }
+  function questTalk() { const Q = game.quest;
+    if (Q.state === 'none') { Q.state = 'active'; showHud(); return [['고블린이 길목을 막고 있어. 네 마리만 처치해 줘.', 'Goblins are blocking the road. Take down four.'], ['돌아오면 보상을 줄게.', 'Come back and I will reward you.']]; }
+    if (Q.state === 'active') return [[`아직이야. 고블린 ${Q.have}/${Q.need}마리 처치했어.`, `Not yet. Goblins ${Q.have}/${Q.need}.`]];
+    if (Q.state === 'ready') { Q.state = 'claimed'; game.gil += 150; game.exp += 60; levelUp(); showHud('퀘스트 완료! 골드 150, EXP 60'); setTimeout(() => showHud(), 3500); return [['정말 해냈네! 약속한 보상이야. 골드 150, EXP 60.', 'You did it! Here is the reward: 150 gold, 60 EXP.']]; }
+    return null; }
   window.__quest = () => game.quest; window.__questTalk = questTalk;
   async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
@@ -162,7 +166,7 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { dialogue.start(n.npc); healAll(); if (n.npc.id === 'gunner') questTalk(); } } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }
