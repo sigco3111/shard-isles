@@ -1,0 +1,12 @@
+{
+ "id": "tailwind",
+ "name": "순풍",
+ "kind": "status",
+ "power": 0,
+ "mp": 6,
+ "target": "ally",
+ "status": {
+  "id": "haste",
+  "turns": 3
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "skeleton_caller",
+ "since": 3,
+ "name": "해골 주술사",
+ "sprite": "e_skeleton",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 48,
+  "atk": 8,
+  "def": 3,
+  "mag": 9,
+  "mdef": 6,
+  "spd": 6
+ },
+ "skills": [
+  "bone_rattle",
+  "void_pulse"
+ ],
+ "exp": 28,
+ "gil": 20
+}

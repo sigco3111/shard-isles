@@ -1,0 +1,8 @@
+{
+ "id": "cutlass_flurry",
+ "name": "단검 난무",
+ "kind": "phys",
+ "power": 1.8,
+ "mp": 3,
+ "target": "one"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "void_pulse",
+ "name": "공백 파동",
+ "kind": "magic",
+ "power": 1.5,
+ "mp": 0,
+ "target": "all"
+}

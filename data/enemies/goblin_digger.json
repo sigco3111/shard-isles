@@ -1,0 +1,17 @@
+{
+ "id": "goblin_digger",
+ "since": 1,
+ "name": "고블린 굴착꾼",
+ "sprite": "e_goblin",
+ "stats": {
+  "hp": 46,
+  "atk": 8,
+  "def": 3,
+  "spd": 5
+ },
+ "skills": [
+  "rock_throw"
+ ],
+ "exp": 16,
+ "gil": 10
+}

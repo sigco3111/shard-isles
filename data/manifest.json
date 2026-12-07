@@ -2,29 +2,71 @@
  "characters": [
   "apprentice",
   "gunner",
+  "knight",
+  "miner",
+  "thief",
   "wanderer"
  ],
  "enemies": [
   "goblin",
+  "goblin_chief",
+  "goblin_digger",
+  "goblin_raider",
+  "lode_warden",
   "skeleton",
+  "skeleton_caller",
+  "skeleton_captain",
+  "skeleton_guard",
   "void_sprite"
  ],
  "skills": [
   "aimed_shot",
+  "bastion_cry",
+  "bone_rattle",
+  "cutlass_flurry",
   "ember",
   "mend",
   "mist_slow",
+  "pick_strike",
+  "poison_dart",
+  "rally_heal",
+  "rock_throw",
+  "rubble_wall",
+  "rusty_stab",
+  "shield_bash",
+  "shield_slam",
   "spark",
   "stitch_slash",
-  "volley"
+  "tailwind",
+  "tremor",
+  "void_pulse",
+  "volley",
+  "war_cry_smash"
  ],
  "items": [
   "ether",
   "phoenix",
-  "potion"
+  "potion",
+  "seamstone"
  ],
  "dialogue": [
+  "ch1_gunner_active",
+  "ch1_gunner_claimed",
+  "ch1_gunner_offer",
+  "ch1_gunner_ready",
+  "ch1_intro",
+  "ch1_seam_edge_post",
+  "ch1_seam_edge_pre",
+  "ch1_wanderer_active",
+  "ch1_wanderer_claimed",
+  "ch1_wanderer_offer",
+  "ch1_wanderer_ready",
+  "ch2_boss_intro",
+  "ch2_mine_clear",
+  "ch2_mine_enter",
   "gunner",
+  "merchant",
+  "miner",
   "wanderer"
  ],
  "world": [
@@ -34,8 +76,23 @@
   "e_goblin",
   "e_skeleton",
   "lm_hk2",
+  "lm_hk_rogue",
   "lm_hu2",
+  "lm_mw",
   "lm_mw2",
   "lm_wz"
+ ],
+ "cutscenes": [
+  "harbor_edge",
+  "harbor_edge_mend",
+  "harbor_intro",
+  "mine_boss_intro",
+  "mine_clear",
+  "mine_enter",
+  "mine_gate"
+ ],
+ "maps": [
+  "harbor",
+  "mine"
  ]
 }

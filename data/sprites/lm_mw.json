@@ -1,0 +1,46 @@
+{
+ "id": "lm_mw",
+ "cw": 157,
+ "ch": 126,
+ "ax": 65.5,
+ "ay": 125,
+ "bodyH": 81,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 3,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 9,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "source": {
+  "pack": "LuizMelo Medieval Warrior Pack",
+  "license": "CC0 1.0 (itch.io page: 'can be used freely and commercially', Asset license: Creative Commons Zero v1.0 Universal)",
+  "url": "https://luizmelo.itch.io/medieval-warrior-pack",
+  "note": "CC0 permits modification and redistribution. Sheet taken from the repo's proto/s; its assembly from the original pack was not independently re-verified."
+ }
+}
