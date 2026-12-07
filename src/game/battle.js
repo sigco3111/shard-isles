@@ -4,7 +4,7 @@ import { createBattle, mulberry32 } from 'diorama-engine';
 const L = (o) => (typeof o === 'string' ? o : o?.ko ?? '');
 const css = (el, s) => { el.style.cssText = s; return el; };
 const div = (s, txt = '') => { const e = css(document.createElement('div'), s); if (txt) e.textContent = txt; return e; };
-const btn = (txt, on, s = '') => { const b = css(document.createElement('button'), 'padding:9px 12px;border-radius:8px;border:1px solid #ffffff55;background:#2a3350;color:#f3ead2;font:15px system-ui,sans-serif;min-width:64px;' + s); b.textContent = txt; b.onclick = (e) => { e.stopPropagation(); on(); }; return b; };
+const btn = (txt, on, s = '') => { const b = css(document.createElement('button'), 'padding:9px 12px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:#f3ead2;font:15px Galmuri11,sans-serif;min-width:64px;' + s); b.textContent = txt; b.onclick = (e) => { e.stopPropagation(); on(); }; return b; };
 
 /**
  * Sets up a battle in the current three scene. ctx: { scene, cam, canvas, sprite(id,opts), groundAt(x,z), actors:[], data, seed? }
@@ -33,7 +33,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   const later = (ms, fn) => timers.push({ at: performance.now() + ms, fn });
   const lunge = (id, tgtId) => { const a = vis.get(id), t = vis.get(tgtId); if (!a || !t) return; const dx = t.home.x - a.home.x; a.lunge = { t0: performance.now(), dir: Math.sign(dx) || 1, amt: Math.min(1.6, Math.abs(dx) - 0.8) }; };
   // ---- UI ----
-  const ui = css(document.createElement('div'), 'position:fixed;inset:0;pointer-events:none;font:15px/1.4 system-ui,sans-serif;color:#f3ead2;z-index:4'); document.body.appendChild(ui);
+  const ui = css(document.createElement('div'), 'position:fixed;inset:0;pointer-events:none;font:15px/1.4 Galmuri11,sans-serif;color:#f3ead2;z-index:4'); document.body.appendChild(ui);
   const bars = css(document.createElement('div'), 'position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-width:min(52vw,360px)');
   const menu = css(document.createElement('div'), 'position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;align-items:stretch;max-height:60vh;overflow:auto');
   const banner = css(document.createElement('div'), 'position:absolute;left:0;right:0;top:30%;text-align:center;font-size:30px;font-weight:700;text-shadow:0 2px 6px #000;display:none;pointer-events:auto');
@@ -41,8 +41,8 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   ui.append(fl, bars, menu, banner);
   const rowOf = new Map();
   for (const u of b.units.filter((x) => x.side === 'ally')) {
-    const mk = (c) => { const o = div('height:6px;background:#00000088;border-radius:3px;overflow:hidden'), i = div(`height:100%;width:100%;background:${c}`); o.appendChild(i); return [o, i]; };
-    const r = div('background:#101420d0;border:2px solid #ffffff33;border-radius:8px;padding:4px 8px;display:grid;grid-template-columns:76px 1fr;gap:2px 8px;align-items:center');
+    const mk = (c) => { const o = div('height:6px;background:#00000088;border-radius:2px;overflow:hidden'), i = div(`height:100%;width:100%;background:${c}`); o.appendChild(i); return [o, i]; };
+    const r = div('background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:4px 8px;display:grid;grid-template-columns:104px 1fr;white-space:nowrap;font-size:13px;gap:2px 8px;align-items:center');
     const nm = div('font-weight:700;color:' + (u.accent ?? '#fff'), u.name.length > 6 ? u.name.slice(0, 6) : u.name); const info = div('font-size:12px;opacity:.9');
     const [hpO, hpI] = mk('#58c870'), [mpO, mpI] = mk('#58a0e8'), [atO, atI] = mk('#f0c040'), [liO, liI] = mk('#e060d0');
     const stack = div('display:flex;flex-direction:column;gap:2px'); stack.append(info, hpO, mpO, atO, liO);
@@ -60,7 +60,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   };
   const cmdRoot = (u) => {
     menu.textContent = '';
-    const head = div('background:#101420d0;border:2px solid #ffe070;border-radius:8px;padding:4px 10px;text-align:center;font-weight:700', u.name); menu.appendChild(head);
+    const head = div('background:#0a0b0fe6;border:1px solid #ffd77a;border-radius:2px;padding:4px 10px;text-align:center;font-weight:700', u.name); menu.appendChild(head);
     menu.appendChild(btn('공격', () => { mode = 'target'; chooseTarget({ type: 'attack' }, 'one'); }));
     menu.appendChild(btn('기술', () => { mode = 'skills'; menu.textContent = ''; for (const id of u.skills ?? []) { const s = data.skills[id]; const ok = (s.mp ?? 0) <= u.mp; const bt = btn(`${s.name}  MP${s.mp}`, () => { if (!ok) return; const t = s.target; if (t === 'one' || t === 'ally') { mode = 'target'; chooseTarget({ type: 'skill', skill: id }, t); } else { b.command({ type: 'skill', skill: id }); mode = 'root'; } }, ok ? '' : 'opacity:.4'); menu.appendChild(bt); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
     menu.appendChild(btn('아이템', () => { mode = 'items'; menu.textContent = ''; for (const [id, it] of Object.entries(items)) { if ((it.count ?? 1) <= 0) continue; menu.appendChild(btn(`${it.name} x${it.count}`, () => { mode = 'target'; chooseTarget({ type: 'item', item: id }, 'ally'); })); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));

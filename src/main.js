@@ -49,8 +49,8 @@ const topY = 15 * VS + 0.0; // approximate ground height near the path
 const LANG = (q.get('lang') ?? (navigator.language || 'ko').slice(0, 2)) === 'ko' ? 'ko' : 'en';
 const dialogue = (() => {
   const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#101420e8;color:#f3ead2;border:2px solid #ffffff44;border-radius:12px;padding:10px 14px;font:16px/1.5 system-ui,sans-serif;z-index:5;touch-action:manipulation';
-  const img = document.createElement('img'); img.style.cssText = 'width:112px;height:112px;border-radius:8px;object-fit:cover;flex:none;image-rendering:auto';
+  box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#0a0b0fe6;color:#f3ead2;border:1px solid #c8a24a;border-radius:2px;padding:10px 14px;font:16px/1.5 Galmuri11,sans-serif;z-index:5;touch-action:manipulation';
+  const img = document.createElement('img'); img.style.cssText = 'width:112px;height:112px;border-radius:2px;object-fit:cover;flex:none;image-rendering:auto';
   const col = document.createElement('div'); col.style.cssText = 'flex:1;min-width:0';
   const nm = document.createElement('div'); nm.style.cssText = 'font-weight:700;color:#ffd98a;margin-bottom:2px';
   const tx = document.createElement('div'); const ch = document.createElement('div'); ch.style.cssText = 'display:flex;flex-direction:column;gap:6px;margin-top:8px';
@@ -62,7 +62,7 @@ const dialogue = (() => {
     const n = api.run.node; if (!n) return api.close();
     img.src = `${import.meta.env.BASE_URL}assets/portraits/${api.data.portrait}_${n.expr ?? 'neutral'}.png`;
     nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
-    (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:8px;border:1px solid #ffffff55;background:#2a3350;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
+    (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
   }
   api.close = () => { api.open = false; box.style.display = 'none'; };
   box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
@@ -72,7 +72,7 @@ const dialogue = (() => {
 const keys = new Set(); addEventListener('keydown', (e) => keys.add(e.key.toLowerCase())); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
 const stick = { x: 0, y: 0 };
 { const base = document.createElement('div'), knob = document.createElement('div');
-  base.style.cssText = 'position:fixed;left:24px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;touch-action:none;display:' + (mode === 'field' && q.get('stick') ? 'block' : 'none');
+  base.style.cssText = 'position:fixed;left:24px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:1px solid #c8a24a;touch-action:none;display:' + (mode === 'field' && q.get('stick') ? 'block' : 'none');
   knob.style.cssText = 'position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#ffffffaa';
   base.appendChild(knob); document.body.appendChild(base); let id = null;
   const set = (e) => { const r = base.getBoundingClientRect(); let dx = (e.clientX - (r.left + 60)) / 60, dy = (e.clientY - (r.top + 60)) / 60; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } stick.x = dx; stick.y = dy; knob.style.left = 40 + dx * 40 + 'px'; knob.style.top = 40 + dy * 40 + 'px'; };
@@ -109,8 +109,9 @@ async function field() {
   window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
-  const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:600 14px system-ui,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
+  const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
   const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (extra ? '\n' + extra : ''); }; showHud();
+  const rst = document.createElement('button'); rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
   async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
@@ -134,10 +135,10 @@ async function field() {
   let shopEl = null;
   function openShop() {
     if (shopEl) return; shopEl = document.createElement('div');
-    shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#101420ee;border:2px solid #ffffff44;border-radius:12px;padding:14px;color:#fff;font:600 15px system-ui,sans-serif;min-width:260px;z-index:20';
+    shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;z-index:20';
     const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
-      for (const [id, it] of Object.entries(fdata.items)) { const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:8px;border:1px solid #fff4;background:#2a3350;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
-      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
+      for (const [id, it] of Object.entries(fdata.items)) { const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
     draw(); document.body.appendChild(shopEl);
   }
   window.__shopOpen = () => !!shopEl;
