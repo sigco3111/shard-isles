@@ -1,0 +1,28 @@
+{
+ "id": "ch15_wanderer_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "물에 잠긴 자들 여섯. 아직 층을 떠돌아.",
+    "en": "Six drowned ones still drift between floors."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그들을 보내 주고, 합창단 자리까지 올라가 줘.",
+    "en": "Send them on, and climb to the choir's seat."
+   }
+  }
+ ]
+}

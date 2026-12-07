@@ -1,0 +1,28 @@
+{
+ "id": "ch14_keeper_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "동굴은 곶 뒤편. 밀물 때 가야 해.",
+    "en": "The cave is behind the cape. Go at high tide."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "조수 등불 하나면 돼. 오래된 게 좋아.",
+    "en": "One tide lantern is enough. The older, the better."
+   }
+  }
+ ]
+}

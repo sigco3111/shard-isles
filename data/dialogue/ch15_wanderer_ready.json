@@ -1,0 +1,28 @@
+{
+ "id": "ch15_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 보냈구나. 탑이 가벼워졌어.",
+    "en": "All sent on. The tower feels lighter."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "합창단 자리가 열렸어. 올라가자.",
+    "en": "The choir's seat is open. Let's climb."
+   }
+  }
+ ]
+}

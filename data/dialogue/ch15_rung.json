@@ -1,0 +1,28 @@
+{
+ "id": "ch15_rung",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "종이 울렸어. 탑 전체가 깨어난 것처럼.",
+    "en": "The bell rang. As if the tower woke."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "이 울림이 다음 섬에 닿을 거야. 길이 울리는 거지.",
+    "en": "This peal will reach the next isle. The road rings."
+   }
+  }
+ ]
+}

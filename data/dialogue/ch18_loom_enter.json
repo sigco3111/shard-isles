@@ -1,0 +1,37 @@
+{
+ "id": "ch18_loom_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "직조틀의 잔영",
+  "en": "Echo of the Loom"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "...이어진 세계. 아름답구나. 나는 그걸 보지 못하고 누웠다.",
+    "en": "...A mended world. Beautiful. I lay down before ever seeing it."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "나는 세계를 '짰다'. 하지만 잇는 법은 몰랐다.",
+    "en": "I wove the world. But I never learned to mend it."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "내 직조틀이 아직 돌고 있다. 멈추게 해 다오.",
+    "en": "My loom still turns. Please, stop it."
+   }
+  }
+ ]
+}

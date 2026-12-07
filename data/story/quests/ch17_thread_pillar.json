@@ -1,0 +1,32 @@
+{
+ "id": "ch17_thread_pillar",
+ "chapter": "ch17",
+ "title": {
+  "ko": "실 기둥",
+  "en": "The Thread Pillar"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "unravel_spawn",
+   "need": 8
+  },
+  {
+   "type": "reach",
+   "target": "pillar_top",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 300,
+  "exp": 240
+ },
+ "dialogue": {
+  "none": "ch17_miner_offer",
+  "active": "ch17_miner_active",
+  "ready": "ch17_miner_ready",
+  "claimed": "ch17_miner_claimed"
+ },
+ "note": "pillar_top은 thread_pillar 맵 zone id 제안. 수령 시 호스트가 ch17_quest_claimed 설정 → thread_pillar_guard."
+}

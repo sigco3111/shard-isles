@@ -1,278 +1,393 @@
 {
-  "id": "main",
-  "nodes": [
+ "id": "main",
+ "nodes": [
+  {
+   "id": "harbor",
+   "name": {
+    "ko": "이음 항구",
+    "en": "Seam Harbor"
+   },
+   "kind": "town",
+   "pos": [
+    -6,
+    0,
+    2
+   ],
+   "links": [
+    "mine",
     {
-      "id": "harbor",
-      "name": {
-        "ko": "이음 항구",
-        "en": "Seam Harbor"
-      },
-      "kind": "town",
-      "pos": [
-        -6,
-        0,
-        2
-      ],
-      "links": [
-        "mine",
-        {
-          "to": "fort",
-          "flag": "mine_cleared"
-        },
-        "routes",
-        "star_reef"
-      ]
+     "to": "fort",
+     "flag": "mine_cleared"
     },
+    "routes",
+    "star_reef"
+   ]
+  },
+  {
+   "id": "mine",
+   "name": {
+    "ko": "광맥 섬",
+    "en": "Lode Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -1,
+    1,
+    -4
+   ],
+   "links": [
+    "harbor"
+   ]
+  },
+  {
+   "id": "fort",
+   "name": {
+    "ko": "요새 섬",
+    "en": "Bastion Isle"
+   },
+   "kind": "town",
+   "pos": [
+    1,
+    0,
+    5
+   ],
+   "links": [
+    "harbor",
     {
-      "id": "mine",
-      "name": {
-        "ko": "광맥 섬",
-        "en": "Lode Isle"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -1,
-        1,
-        -4
-      ],
-      "links": [
-        "harbor"
-      ]
-    },
-    {
-      "id": "fort",
-      "name": {
-        "ko": "요새 섬",
-        "en": "Bastion Isle"
-      },
-      "kind": "town",
-      "pos": [
-        1,
-        0,
-        5
-      ],
-      "links": [
-        "harbor",
-        {
-          "to": "seal",
-          "flag": "seal_route_open"
-        }
-      ]
-    },
-    {
-      "id": "seal",
-      "name": {
-        "ko": "봉인 섬",
-        "en": "Seal Isle"
-      },
-      "kind": "dungeon",
-      "pos": [
-        7,
-        1,
-        5
-      ],
-      "links": [
-        "fort",
-        {
-          "to": "atelier",
-          "flag": "atelier_route_open"
-        }
-      ]
-    },
-    {
-      "id": "atelier",
-      "name": {
-        "ko": "옛 공방",
-        "en": "Old Atelier"
-      },
-      "kind": "town",
-      "pos": [
-        11,
-        2,
-        0
-      ],
-      "links": [
-        "seal",
-        {
-          "to": "gap",
-          "flag": "great_needle_forged"
-        }
-      ]
-    },
-    {
-      "id": "gap",
-      "name": {
-        "ko": "공백의 틈",
-        "en": "The Void Gap"
-      },
-      "kind": "dungeon",
-      "pos": [
-        15,
-        3,
-        -4
-      ],
-      "links": [
-        "atelier"
-      ]
-    },
-    {
-      "id": "routes",
-      "name": {
-        "ko": "먼 바다의 항로",
-        "en": "Far Sea Routes"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -11,
-        1,
-        -3
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "world_mended"
-        ]
-      },
-      "links": [
-        "harbor",
-        "glassbloom"
-      ]
-    },
-    {
-      "id": "glassbloom",
-      "name": {
-        "ko": "유리 꽃밭 섬",
-        "en": "Glassbloom Isle"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -16,
-        2,
-        2
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "routes_charted"
-        ]
-      },
-      "links": [
-        "routes",
-        "sunken"
-      ]
-    },
-    {
-      "id": "sunken",
-      "name": {
-        "ko": "가라앉은 섬",
-        "en": "Sunken Isle"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -20,
-        0,
-        -2
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "glass_thread_taken"
-        ]
-      },
-      "links": [
-        "glassbloom",
-        "spire"
-      ]
-    },
-    {
-      "id": "spire",
-      "name": {
-        "ko": "방직공의 탑",
-        "en": "Weaver's Spire"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -24,
-        2,
-        3
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "memory_recovered"
-        ]
-      },
-      "links": [
-        "sunken",
-        "refuge"
-      ]
-    },
-    {
-      "id": "refuge",
-      "name": {
-        "ko": "해체자의 이음",
-        "en": "Unraveler's Seam"
-      },
-      "kind": "town",
-      "pos": [
-        -28,
-        1,
-        -1
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "true_needle_forged"
-        ]
-      },
-      "links": [
-        "spire",
-        "loomdeep"
-      ]
-    },
-    {
-      "id": "loomdeep",
-      "name": {
-        "ko": "최초의 이음",
-        "en": "The First Seam"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -32,
-        3,
-        3
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "true_needle_ready"
-        ]
-      },
-      "links": [
-        "refuge"
-      ]
-    },
-    {
-      "id": "star_reef",
-      "name": {
-        "ko": "별 매듭 암초",
-        "en": "Star Reef"
-      },
-      "kind": "dungeon",
-      "pos": [
-        -6,
-        1,
-        8
-      ],
-      "locked": true,
-      "unlock": {
-        "flags": [
-          "world_mended"
-        ]
-      },
-      "links": [
-        "harbor"
-      ]
+     "to": "seal",
+     "flag": "seal_route_open"
     }
-  ]
+   ]
+  },
+  {
+   "id": "seal",
+   "name": {
+    "ko": "봉인 섬",
+    "en": "Seal Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    7,
+    1,
+    5
+   ],
+   "links": [
+    "fort",
+    {
+     "to": "atelier",
+     "flag": "atelier_route_open"
+    }
+   ]
+  },
+  {
+   "id": "atelier",
+   "name": {
+    "ko": "옛 공방",
+    "en": "Old Atelier"
+   },
+   "kind": "town",
+   "pos": [
+    11,
+    2,
+    0
+   ],
+   "links": [
+    "seal",
+    {
+     "to": "gap",
+     "flag": "great_needle_forged"
+    }
+   ]
+  },
+  {
+   "id": "gap",
+   "name": {
+    "ko": "공백의 틈",
+    "en": "The Void Gap"
+   },
+   "kind": "dungeon",
+   "pos": [
+    15,
+    3,
+    -4
+   ],
+   "links": [
+    "atelier"
+   ]
+  },
+  {
+   "id": "routes",
+   "name": {
+    "ko": "먼 바다의 항로",
+    "en": "Far Sea Routes"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -11,
+    1,
+    -3
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "world_mended"
+    ]
+   },
+   "links": [
+    "harbor",
+    "glassbloom"
+   ]
+  },
+  {
+   "id": "glassbloom",
+   "name": {
+    "ko": "유리 꽃밭 섬",
+    "en": "Glassbloom Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -16,
+    2,
+    2
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "routes_charted"
+    ]
+   },
+   "links": [
+    "routes",
+    "sunken"
+   ]
+  },
+  {
+   "id": "sunken",
+   "name": {
+    "ko": "가라앉은 섬",
+    "en": "Sunken Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -20,
+    0,
+    -2
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "glass_thread_taken"
+    ]
+   },
+   "links": [
+    "glassbloom",
+    "spire"
+   ]
+  },
+  {
+   "id": "spire",
+   "name": {
+    "ko": "방직공의 탑",
+    "en": "Weaver's Spire"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -24,
+    2,
+    3
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "memory_recovered"
+    ]
+   },
+   "links": [
+    "sunken",
+    "refuge"
+   ]
+  },
+  {
+   "id": "refuge",
+   "name": {
+    "ko": "해체자의 이음",
+    "en": "Unraveler's Seam"
+   },
+   "kind": "town",
+   "pos": [
+    -28,
+    1,
+    -1
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "true_needle_forged"
+    ]
+   },
+   "links": [
+    "spire",
+    "loomdeep"
+   ]
+  },
+  {
+   "id": "loomdeep",
+   "name": {
+    "ko": "최초의 이음",
+    "en": "The First Seam"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -32,
+    3,
+    3
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "true_needle_ready"
+    ]
+   },
+   "links": [
+    "refuge"
+   ]
+  },
+  {
+   "id": "star_reef",
+   "name": {
+    "ko": "별 매듭 암초",
+    "en": "Star Reef"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -6,
+    1,
+    8
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "world_mended"
+    ]
+   },
+   "links": [
+    "harbor",
+    "atlas_gate"
+   ]
+  },
+  {
+   "id": "atlas_gate",
+   "name": {
+    "ko": "아틀라스 관문",
+    "en": "Atlas Gate"
+   },
+   "kind": "town",
+   "pos": [
+    -6,
+    0,
+    14
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "atlas_course_charts"
+    ]
+   },
+   "links": [
+    "star_reef",
+    "drowned_spire"
+   ]
+  },
+  {
+   "id": "drowned_spire",
+   "name": {
+    "ko": "익사한 봉우리",
+    "en": "Drowned Spire"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -9,
+    1,
+    18
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "atlas_route_open"
+    ]
+   },
+   "links": [
+    "atlas_gate",
+    "glass_abyss"
+   ]
+  },
+  {
+   "id": "glass_abyss",
+   "name": {
+    "ko": "유리 심연",
+    "en": "Glass Abyss"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -13,
+    2,
+    20
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "spire_rung"
+    ]
+   },
+   "links": [
+    "drowned_spire",
+    "thread_pillar"
+   ]
+  },
+  {
+   "id": "thread_pillar",
+   "name": {
+    "ko": "실 기둥",
+    "en": "Thread Pillar"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -17,
+    2,
+    17
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "abyss_lit"
+    ]
+   },
+   "links": [
+    "glass_abyss",
+    "dawn_loom"
+   ]
+  },
+  {
+   "id": "dawn_loom",
+   "name": {
+    "ko": "새벽 직조틀",
+    "en": "Dawn Loom"
+   },
+   "kind": "dungeon",
+   "pos": [
+    -20,
+    3,
+    12
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "pillar_settled"
+    ]
+   },
+   "links": [
+    "thread_pillar"
+   ]
+  }
+ ]
 }

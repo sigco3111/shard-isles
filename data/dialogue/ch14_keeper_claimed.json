@@ -1,0 +1,28 @@
+{
+ "id": "ch14_keeper_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "등대 꼭대기에 파수꾼이 둥지를 틀었어. 불이 꺼진 사이에.",
+    "en": "A warden nested at the top while the light was out."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "불을 밝히려면, 그걸 먼저 쫓아야 해.",
+    "en": "To light it, you must drive it out first."
+   }
+  }
+ ]
+}

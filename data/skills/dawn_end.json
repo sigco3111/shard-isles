@@ -1,0 +1,8 @@
+{
+ "id": "dawn_end",
+ "name": "새벽의 끝올",
+ "kind": "magic",
+ "power": 2.6,
+ "mp": 0,
+ "target": "all"
+}

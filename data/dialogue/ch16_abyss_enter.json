@@ -1,0 +1,37 @@
+{
+ "id": "ch16_abyss_enter",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "유리가... 빛을 삼켜. 여긴 8장의 유리꽃보다 오래된 곳이야.",
+    "en": "The glass swallows light. This place is older than the glassblooms."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "심연의 프리즘이 빛을 쪼개 버려. 실이 쪼개진 빛을 따라 풀려.",
+    "en": "The abyss prism splits the light. Thread frays along the split."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "심연 파편 다섯. 모으면 프리즘의 심장 위치를 읽을 수 있어.",
+    "en": "Five abyss shards. Gathered, they'll show the prism's heart."
+   }
+  }
+ ]
+}

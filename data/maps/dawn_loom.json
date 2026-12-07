@@ -1,0 +1,311 @@
+{
+ "id": "dawn_loom",
+ "node": "dawn_loom",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "새벽 직조틀",
+  "en": "Dawn Loom"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 233,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "dawnloom",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "warp_field",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "loom_1"
+  },
+  {
+   "id": "loom_nook",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "weft_hall",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "loom_2"
+  },
+  {
+   "id": "loom_heart",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "warp_field",
+   "to": "loom_nook",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "weft_hall",
+   "to": "loom_heart",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_thread_pillar",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "loom_echo",
+   "sprite": null,
+   "portrait": "wanderer",
+   "pos": [
+    42,
+    14
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "dialogue": "ch18_echo_pre",
+   "role": "story",
+   "note": "temp wanderer portrait; boss encounter is scripted"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_thread_pillar",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "thread_pillar",
+   "toMap": "thread_pillar",
+   "toSpawn": "from_dawn_loom"
+  }
+ ],
+ "props": [
+  {
+   "id": "chest_loom",
+   "type": "chest",
+   "pos": [
+    21,
+    6
+   ],
+   "loot": {
+    "item": "phoenix",
+    "count": 2
+   },
+   "flag": "chest_dawn_loom"
+  },
+  {
+   "id": "beacon_dawn_loom",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "dawn_loom_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "pillar_settled"
+    ]
+   },
+   "script": "dawn_loom_enter"
+  },
+  {
+   "id": "dawn_loom_echo",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch18_quest_claimed"
+    ]
+   },
+   "script": "dawn_loom_echo",
+   "note": "anchor = loom heart; final boss via start_boss"
+  },
+  {
+   "id": "dawn_loom_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "loom_echo_down",
+    "once": true
+   },
+   "script": "dawn_loom_after"
+  }
+ ],
+ "encounters": {
+  "loom_1": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "unravel_spawn",
+     "unravel_spawn",
+     "unravel_spawn"
+    ],
+    [
+     "unravel_spawn",
+     "unravel_spawn"
+    ]
+   ]
+  },
+  "loom_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "unravel_spawn",
+     "unravel_spawn",
+     "unravel_spawn"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "loom_echo"
+    ]
+   ],
+   "winFlag": "loom_echo_down",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

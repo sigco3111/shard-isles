@@ -1,0 +1,19 @@
+{
+ "id": "ch17_miner_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "놈들은 실이 느슨해진 틈에서 나와. 틈을 조심해.",
+    "en": "They crawl from the slackened gaps. Watch the gaps."
+   }
+  }
+ ]
+}

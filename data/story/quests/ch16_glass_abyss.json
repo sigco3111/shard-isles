@@ -1,0 +1,28 @@
+{
+ "id": "ch16_glass_abyss",
+ "chapter": "ch16",
+ "title": {
+  "ko": "유리 심연",
+  "en": "The Glass Abyss"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "abyss_shard",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 280,
+  "exp": 220
+ },
+ "dialogue": {
+  "none": "ch16_keeper_offer",
+  "active": "ch16_keeper_active",
+  "ready": "ch16_keeper_ready",
+  "claimed": "ch16_keeper_claimed"
+ },
+ "note": "abyss_shard는 glass_abyss 맵 전리품(맵 담당 배치). ready_when_flag abyss_core_taken은 같은 맵 전리품 abyss_core 획득 플래그 제안. 수령 시 호스트가 ch16_quest_claimed 설정 → glass_abyss_prism.",
+ "ready_when_flag": "abyss_core_taken"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch17_miner_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "꼭대기에 파수꾼이 있어. 기둥이 만든 경비병이지.",
+    "en": "A guard waits at the top. The pillar's own sentry."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "등 뒤는 내가 막을게.",
+    "en": "I'll hold your back."
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch14_beacon_pre",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 파수꾼, 등불 빛을 먹고 자랐어.",
+    "en": "That warden grew fat on lantern light."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "조심해. 빛을 먹는 놈은 빛을 아는 놈이야.",
+    "en": "Careful. What eats light knows light."
+   }
+  }
+ ]
+}

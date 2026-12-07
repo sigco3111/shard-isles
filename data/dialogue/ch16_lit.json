@@ -1,0 +1,28 @@
+{
+ "id": "ch16_lit",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "심연이... 무지개처럼 빛나요!",
+    "en": "The abyss glows like a rainbow!"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "바닥이 보여요. 옛 사람들의 도시가 있어요.",
+    "en": "I can see the bottom. A city of old people is there."
+   }
+  }
+ ]
+}

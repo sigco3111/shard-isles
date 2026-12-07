@@ -1,0 +1,22 @@
+{
+ "id": "drowned_spire_bell",
+ "skippable": true,
+ "note": "제안: drowned_spire 맵 이벤트 {\"id\":\"drowned_spire_bell\",\"anchor\":[합창단 자리],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch15_quest_claimed\"]},\"script\":\"drowned_spire_bell\"}. 승리 시 호스트가 winFlag 설정 → drowned_spire_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch15_bell_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "choir_eel",
+     "choir_eel"
+    ],
+    "winFlag": "choir_silenced"
+   }
+  }
+ ]
+}
