@@ -1,0 +1,19 @@
+{
+ "id": "ch23_apprentice_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "협곡 바닥에 괴물이 있어요. 옷감들이 뭉쳐서 된... 슬픔이요.",
+    "en": "A horror lies at the floor. Cloths wadded into sorrow."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "heart_tighten",
+ "name": "심장 조이기",
+ "kind": "magic",
+ "power": 2.8,
+ "mp": 0,
+ "target": "all"
+}

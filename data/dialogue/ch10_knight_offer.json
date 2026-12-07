@@ -11,49 +11,8 @@
    "id": "a",
    "expr": "neutral",
    "text": {
-    "ko": "베틀 파수 넷. 탑의 시험과 별개로, 주변이 위험해.",
-    "en": "Four loom wardens. Apart from the trials, the perimeter is dangerous."
-   },
-   "next": "ask"
-  },
-  {
-   "id": "ask",
-   "expr": "neutral",
-   "text": {
-    "ko": "정리를 부탁해.",
-    "en": "Please clear them."
-   },
-   "choices": [
-    {
-     "text": {
-      "ko": "맡겨 주세요.",
-      "en": "Leave it to me."
-     },
-     "next": "accept"
-    },
-    {
-     "text": {
-      "ko": "조금 이따요.",
-      "en": "In a bit."
-     },
-     "next": "later"
-    }
-   ]
-  },
-  {
-   "id": "accept",
-   "expr": "smile",
-   "text": {
-    "ko": "든든해.",
-    "en": "Reassuring."
-   }
-  },
-  {
-   "id": "later",
-   "expr": "neutral",
-   "text": {
-    "ko": "파수는 층을 옮겨 다녀. 조심해.",
-    "en": "Wardens move between floors. Careful."
+    "ko": "직조 조각 넷. 시련 층에 부스러기가 떠다녀.",
+    "en": "Four loom shreds. Scraps drift about the trial floors."
    }
   }
  ]

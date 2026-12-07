@@ -1,0 +1,21 @@
+{
+ "id": "warp_wastes_storm",
+ "skippable": true,
+ "note": "제안: warp_wastes 맵 이벤트 {\"id\":\"warp_wastes_storm\",\"anchor\":[황야 건너편 언덕],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch22_quest_claimed\"]},\"script\":\"warp_wastes_storm\"}. 승리 시 호스트가 winFlag 설정 → warp_wastes_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch22_storm_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "warp_devil"
+    ],
+    "winFlag": "storm_cut"
+   }
+  }
+ ]
+}

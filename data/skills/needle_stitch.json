@@ -1,0 +1,8 @@
+{
+ "id": "needle_stitch",
+ "name": "매듭 바늘질",
+ "kind": "phys",
+ "power": 3.0,
+ "mp": 0,
+ "target": "one"
+}

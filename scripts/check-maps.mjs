@@ -35,7 +35,7 @@ for (const m of maps) {
   for (const ev of m.events ?? []) pts.push(['event ' + ev.id, ev.anchor]);
   for (const [n, [x, z]] of pts) { if (!inB(x, z) || !inIsle(x, z)) E(m, `${n} off the isle`); else if (!walkable(x, z)) W(m, `${n} (${x},${z}) not inside any zone`); }
   for (const n of m.npcs ?? []) if (n.dialogue && !exists('dialogue', n.dialogue)) SW(m, `npc ${n.id} dialogue ${n.dialogue} file missing (data/dialogue)`);
-  for (const ev of m.events ?? []) { if (!exists('cutscenes', ev.script)) SW(m, `event ${ev.id} cutscene ${ev.script} missing (data/cutscenes)`); if (ev.sets) W(m, `event ${ev.id} has sets; use a cutscene set step`);
+  for (const ev of m.events ?? []) { if (!(ev.setFlags && !ev.script) && !exists('cutscenes', ev.script)) SW(m, `event ${ev.id} cutscene ${ev.script} missing (data/cutscenes)`); if (ev.sets) W(m, `event ${ev.id} has sets; use a cutscene set step`);
     const [ax, az] = ev.anchor, t = ev.trigger.target && (m.npcs ?? []).find((n) => n.id === ev.trigger.target);
     if (ev.trigger.type === 'talk') { if (!t) E(m, `event ${ev.id} talk target missing`); else if (t.pos[0] !== ax || t.pos[1] !== az) E(m, `event ${ev.id} anchor differs from npc ${t.id} position`); } }
   for (const e of m.exits ?? []) if (e.requires) W(m, `exit ${e.id}: use requiresHint (world is the lock source)`);

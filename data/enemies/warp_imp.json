@@ -1,0 +1,25 @@
+{
+ "id": "warp_imp",
+ "since": 22,
+ "name": "날줄 도깨비",
+ "sprite": "s_warp_imp",
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 256,
+  "atk": 47,
+  "def": 30,
+  "spd": 10,
+  "mag": 47,
+  "mdef": 33
+ },
+ "skills": [
+  "warp_gust",
+  "strand_snap"
+ ],
+ "exp": 109,
+ "gil": 70
+}

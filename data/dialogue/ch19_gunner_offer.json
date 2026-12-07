@@ -1,0 +1,28 @@
+{
+ "id": "ch19_gunner_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 조각 세 개. 벼랑에 흩어졌어.",
+    "en": "Three star fragments, scattered over the cliff."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "모아 와. 얽힘의 원인을 읽어야 해.",
+    "en": "Gather them. We need to read the tangle's cause."
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch24_noa_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이기고 나면... 매듭 바늘을 가져가. 스승의 유품이야.",
+    "en": "When you win, take the knot needle. My master's heirloom."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그걸 세계에 심어. 바르게 이어지는 법을 아는 바늘이야.",
+    "en": "Plant it in the world. A needle that knows right mending."
+   }
+  }
+ ]
+}

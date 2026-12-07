@@ -139,6 +139,17 @@
         23,
         11
       ]
+    },
+    {
+      "id": "cliff_trail",
+      "type": "path",
+      "rect": [
+        40,
+        15,
+        44,
+        17
+      ],
+      "note": "east trail to the starfell cliff"
     }
   ],
   "spawns": [
@@ -195,6 +206,17 @@
       "facing": [
         0,
         1
+      ]
+    },
+    {
+      "id": "from_starfell_cliff",
+      "pos": [
+        40,
+        18
+      ],
+      "facing": [
+        -1,
+        0
       ]
     }
   ],
@@ -302,6 +324,20 @@
       "toSpawn": "from_harbor",
       "requiresHint": {
         "flag": "world_mended"
+      }
+    },
+    {
+      "id": "to_starfell_cliff",
+      "pos": [
+        44,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "starfell_cliff",
+      "toMap": "starfell_cliff",
+      "toSpawn": "from_harbor",
+      "requiresHint": {
+        "flag": "dawn_loom_mended"
       }
     }
   ],

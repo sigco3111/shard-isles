@@ -1,0 +1,32 @@
+{
+ "id": "ch22_warp_wastes",
+ "chapter": "ch22",
+ "title": {
+  "ko": "날줄 황야",
+  "en": "The Warp Wastes"
+ },
+ "giver": "knotwright_noa",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "warp_imp",
+   "need": 8
+  },
+  {
+   "type": "reach",
+   "target": "wastes_far_side",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 380,
+  "exp": 320
+ },
+ "dialogue": {
+  "none": "ch22_noa_offer",
+  "active": "ch22_noa_active",
+  "ready": "ch22_noa_ready",
+  "claimed": "ch22_noa_claimed"
+ },
+ "note": "wastes_far_side는 warp_wastes 맵 zone id 제안. giver knotwright_noa는 NPC(초상화 임시 gunner), requires noa_joined는 별도 명시 없이 챕터 순서로 보장. 수령 시 호스트가 ch22_quest_claimed 설정 → warp_wastes_storm."
+}

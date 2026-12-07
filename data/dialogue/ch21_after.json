@@ -1,0 +1,28 @@
+{
+ "id": "ch21_after",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "황야로 가자. 날줄이 드러난 땅.",
+    "en": "To the wastes. The land of bare warp."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "얽힘은 거기서 실을 빌려 와. 내가 읽어 줄게.",
+    "en": "The tangle borrows thread there. I'll read it for you."
+   }
+  }
+ ]
+}

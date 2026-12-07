@@ -1,0 +1,23 @@
+{
+ "id": "cloth_canyon_enter",
+ "skippable": true,
+ "note": "제안: cloth_canyon 맵 이벤트 {\"id\":\"cloth_canyon_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"warp_crossed\"]},\"script\":\"cloth_canyon_enter\"}. 여기서만 cloth_canyon_seen 설정. cloth_canyon 노드 잠금 unlock.flags ['warp_crossed'], links ['warp_wastes'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch23_canyon_enter"
+  },
+  {
+   "type": "set",
+   "flag": "cloth_canyon_seen"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch20_reeds_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "갈대가 서로를 안고 있어. 사랑이 아니라, 옭아맴이야.",
+    "en": "The reeds hold each other. Not in love, in bondage."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "하나도 자라지 못해. 얽힘이 생장을 막아.",
+    "en": "None can grow. The tangle blocks growing."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "밑바닥에 샘이 있어. 얽힘이 거기서 솟아.",
+    "en": "A spring lies below. The tangle wells from it."
+   }
+  }
+ ]
+}

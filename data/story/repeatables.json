@@ -4,7 +4,7 @@
   "ko": "오늘의 풀림",
   "en": "Today's Loosening"
  },
- "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등. 3부 확장: 아틀라스 노드 4종 템플릿 추가(노드 잠금 플래그로 후보 제한).",
+ "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등. 3부 확장: 아틀라스 노드 4종 템플릿 추가(노드 잠금 플래그로 후보 제한). 4부 확장: 얽힘 바다 노드 5종 템플릿 추가. kill 대상 정리: tangle_mote/loom_warden은 전투 전용, 반복 퀘스트는 tangle_wisp/loom_shred로 교체(통합 결정).",
  "unlock_flag": "world_mended",
  "selection": {
   "per_day": 3,
@@ -214,7 +214,7 @@
    "steps": [
     {
      "type": "kill",
-     "target": "loom_warden",
+     "target": "loom_shred",
      "need": 3
     }
    ],
@@ -309,6 +309,111 @@
    "title": {
     "ko": "기둥의 풀림",
     "en": "Pillar Loosening"
+   }
+  },
+  {
+   "id": "starfell_motes",
+   "node": "starfell_cliff",
+   "tier": 4,
+   "giver": "gunner",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "tangle_wisp",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 200,
+    "exp": 160
+   },
+   "title": {
+    "ko": "벼랑의 얽힘",
+    "en": "Cliff Tangle"
+   }
+  },
+  {
+   "id": "reeds_snares",
+   "node": "tangle_reeds",
+   "tier": 4,
+   "giver": "miner",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "tangle_wisp",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 210,
+    "exp": 170
+   },
+   "title": {
+    "ko": "갈대밭의 얽힘",
+    "en": "Reeds Tangle"
+   }
+  },
+  {
+   "id": "bazaar_tokens",
+   "node": "hush_bazaar",
+   "tier": 4,
+   "giver": "knight",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 3
+    }
+   ],
+   "reward": {
+    "gil": 210,
+    "exp": 170
+   },
+   "title": {
+    "ko": "시장의 얽힘",
+    "en": "Bazaar Tangle"
+   }
+  },
+  {
+   "id": "wastes_imps",
+   "node": "warp_wastes",
+   "tier": 5,
+   "giver": "wanderer",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "warp_imp",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 230,
+    "exp": 190
+   },
+   "title": {
+    "ko": "황야의 얽힘",
+    "en": "Wastes Tangle"
+   }
+  },
+  {
+   "id": "canyon_swaths",
+   "node": "cloth_canyon",
+   "tier": 5,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 4
+    }
+   ],
+   "reward": {
+    "gil": 240,
+    "exp": 200
+   },
+   "title": {
+    "ko": "협곡의 얽힘",
+    "en": "Canyon Tangle"
    }
   }
  ]

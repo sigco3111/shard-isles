@@ -39,6 +39,20 @@
   "ch15_quest_claimed",
   "ch16_quest_claimed",
   "ch17_quest_claimed",
-  "ch18_quest_claimed"
+  "ch18_quest_claimed",
+  "fragment_quelled",
+  "star_fragment_taken",
+  "snare_cut",
+  "storm_cut",
+  "horror_unsewn",
+  "heart_unbound",
+  "knot_needle_taken",
+  "ch19_quest_claimed",
+  "ch20_quest_claimed",
+  "ch21_quest_claimed",
+  "ch22_quest_claimed",
+  "ch23_quest_claimed",
+  "ch24_quest_claimed",
+  "heart_gate_open"
  ]
 }

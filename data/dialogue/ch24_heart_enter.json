@@ -1,0 +1,37 @@
+{
+ "id": "ch24_heart_enter",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "매듭꾼(회상)",
+  "en": "The Knotter (memory)"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "세상은 자꾸 풀렸다. 잇고 또 이어도, 풀렸다.",
+    "en": "The world kept loosening. Mend and mend again, and still it loosened."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그래서 나는 묶기로 했다. 영원히, 누구도 풀 수 없게.",
+    "en": "So I chose to bind. Forever, beyond anyone's untying."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "그것이... 나의 마지막 옷감이었다.",
+    "en": "That was my last cloth."
+   }
+  }
+ ]
+}

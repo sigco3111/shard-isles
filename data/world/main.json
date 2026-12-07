@@ -20,7 +20,8 @@
      "flag": "mine_cleared"
     },
     "routes",
-    "star_reef"
+    "star_reef",
+    "starfell_cliff"
    ]
   },
   {
@@ -387,6 +388,143 @@
    },
    "links": [
     "thread_pillar"
+   ]
+  },
+  {
+   "id": "starfell_cliff",
+   "name": {
+    "ko": "별이 떨어진 벼랑",
+    "en": "Starfell Cliff"
+   },
+   "kind": "dungeon",
+   "pos": [
+    2,
+    1,
+    -8
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "dawn_loom_mended"
+    ]
+   },
+   "links": [
+    "harbor",
+    "tangle_reeds"
+   ]
+  },
+  {
+   "id": "tangle_reeds",
+   "name": {
+    "ko": "얽힌 갈대밭",
+    "en": "Tangle Reeds"
+   },
+   "kind": "dungeon",
+   "pos": [
+    7,
+    1,
+    -12
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "reeds_marked"
+    ]
+   },
+   "links": [
+    "starfell_cliff",
+    "hush_bazaar"
+   ]
+  },
+  {
+   "id": "hush_bazaar",
+   "name": {
+    "ko": "침묵 벼룩시장",
+    "en": "Hush Bazaar"
+   },
+   "kind": "town",
+   "pos": [
+    12,
+    2,
+    -9
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "reeds_loosened"
+    ]
+   },
+   "links": [
+    "tangle_reeds",
+    "warp_wastes"
+   ]
+  },
+  {
+   "id": "warp_wastes",
+   "name": {
+    "ko": "날줄 황야",
+    "en": "Warp Wastes"
+   },
+   "kind": "dungeon",
+   "pos": [
+    17,
+    2,
+    -13
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "bazaar_open"
+    ]
+   },
+   "links": [
+    "hush_bazaar",
+    "cloth_canyon"
+   ]
+  },
+  {
+   "id": "cloth_canyon",
+   "name": {
+    "ko": "옷감 협곡",
+    "en": "Cloth Canyon"
+   },
+   "kind": "dungeon",
+   "pos": [
+    22,
+    3,
+    -9
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "warp_crossed"
+    ]
+   },
+   "links": [
+    "warp_wastes",
+    "tangle_heart"
+   ]
+  },
+  {
+   "id": "tangle_heart",
+   "name": {
+    "ko": "얽힘의 심장",
+    "en": "Tangle Heart"
+   },
+   "kind": "dungeon",
+   "pos": [
+    27,
+    4,
+    -13
+   ],
+   "locked": true,
+   "unlock": {
+    "flags": [
+     "canyon_mended"
+    ]
+   },
+   "links": [
+    "cloth_canyon"
    ]
   }
  ]

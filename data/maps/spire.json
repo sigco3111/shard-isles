@@ -1,452 +1,452 @@
 {
- "id": "spire",
- "node": "spire",
- "kind": "dungeon",
- "schema": 2,
- "name": {
-  "ko": "방직공의 탑",
-  "en": "Weaver's Spire"
- },
- "grid": {
-  "X": 48,
-  "Y": 24,
-  "Z": 32,
-  "vs": 0.25
- },
- "generator": {
-  "type": "isle",
-  "seed": 151,
-  "edge": 0.96,
-  "heightBase": 14,
-  "heightAmp": [
-   1.4,
-   1.0
-  ],
-  "palette": "loom",
-  "trees": {
-   "density": 0.0
-  }
- },
- "zones": [
-  {
-   "id": "entry",
-   "type": "safe",
-   "rect": [
-    2,
-    14,
-    9,
-    18
-   ]
+  "id": "spire",
+  "node": "spire",
+  "kind": "dungeon",
+  "schema": 2,
+  "name": {
+    "ko": "방직공의 탑",
+    "en": "Weaver's Spire"
   },
-  {
-   "id": "stair_a",
-   "type": "path",
-   "rect": [
-    9,
-    15,
-    12,
-    17
-   ]
+  "grid": {
+    "X": 48,
+    "Y": 24,
+    "Z": 32,
+    "vs": 0.25
   },
-  {
-   "id": "trial_floor_1",
-   "type": "boss",
-   "rect": [
-    12,
-    11,
-    19,
-    21
-   ],
-   "encounterGroup": "trial1",
-   "note": "trial 1 battle, quest reach target"
-  },
-  {
-   "id": "stair_b",
-   "type": "path",
-   "rect": [
-    19,
-    15,
-    21,
-    17
-   ]
-  },
-  {
-   "id": "trial_floor_2",
-   "type": "boss",
-   "rect": [
-    21,
-    11,
-    28,
-    21
-   ],
-   "encounterGroup": "trial2",
-   "note": "trial 2 puzzle (trial_puzzle emit) or fallback battle"
-  },
-  {
-   "id": "stair_c",
-   "type": "path",
-   "rect": [
-    28,
-    15,
-    30,
-    17
-   ]
-  },
-  {
-   "id": "trial_floor_3",
-   "type": "boss",
-   "rect": [
-    30,
-    11,
-    37,
-    21
-   ],
-   "encounterGroup": "trial3",
-   "note": "trial 3 battle"
-  },
-  {
-   "id": "stair_d",
-   "type": "path",
-   "rect": [
-    37,
-    15,
-    39,
-    17
-   ]
-  },
-  {
-   "id": "forge_hall",
-   "type": "safe",
-   "rect": [
-    39,
-    13,
-    44,
-    19
-   ],
-   "note": "weaver and the true needle forge"
-  },
-  {
-   "id": "warden_gallery",
-   "type": "combat",
-   "rect": [
-    14,
-    4,
-    36,
-    9
-   ],
-   "encounterGroup": "wardens",
-   "note": "optional side: loom wardens"
-  },
-  {
-   "id": "bobbin_loft",
-   "type": "explore",
-   "rect": [
-    14,
-    23,
-    36,
-    27
-   ],
-   "note": "optional side: old bobbins"
-  }
- ],
- "connectors": [
-  {
-   "from": "trial_floor_2",
-   "to": "warden_gallery",
-   "rect": [
-    24,
-    9,
-    26,
-    11
-   ]
-  },
-  {
-   "from": "trial_floor_2",
-   "to": "bobbin_loft",
-   "rect": [
-    24,
-    21,
-    26,
-    23
-   ]
-  }
- ],
- "spawns": [
-  {
-   "id": "from_sunken",
-   "pos": [
-    6,
-    16
-   ],
-   "facing": [
-    1,
-    0
-   ]
-  },
-  {
-   "id": "from_refuge",
-   "pos": [
-    41,
-    16
-   ],
-   "facing": [
-    -1,
-    0
-   ]
-  }
- ],
- "npcs": [
-  {
-   "id": "weaver",
-   "sprite": null,
-   "portrait": "weaver",
-   "pos": [
-    41,
-    14
-   ],
-   "facing": [
-    0,
-    1
-   ],
-   "dialogue": "ch10_weaver_offer",
-   "role": "quest_giver",
-   "note": "weaver portrait is a new asset proposal; temp miner portrait"
-  }
- ],
- "exits": [
-  {
-   "id": "to_sunken",
-   "pos": [
-    3,
-    16
-   ],
-   "radius": 1.5,
-   "toNode": "sunken",
-   "toMap": "sunken",
-   "toSpawn": "from_spire"
-  },
-  {
-   "id": "to_refuge",
-   "pos": [
-    44,
-    16
-   ],
-   "radius": 1.5,
-   "toNode": "refuge",
-   "toMap": "refuge",
-   "toSpawn": "from_spire",
-   "requiresHint": {
-    "flag": "true_needle_forged"
-   }
-  }
- ],
- "props": [
-  {
-   "id": "old_bobbin_1",
-   "type": "pickup",
-   "pos": [
-    16,
-    25
-   ],
-   "item": "old_bobbin",
-   "count": 1,
-   "flag": "old_bobbin_1"
-  },
-  {
-   "id": "old_bobbin_2",
-   "type": "pickup",
-   "pos": [
-    20,
-    26
-   ],
-   "item": "old_bobbin",
-   "count": 1,
-   "flag": "old_bobbin_2"
-  },
-  {
-   "id": "old_bobbin_3",
-   "type": "pickup",
-   "pos": [
-    25,
-    25
-   ],
-   "item": "old_bobbin",
-   "count": 1,
-   "flag": "old_bobbin_3"
-  },
-  {
-   "id": "old_bobbin_4",
-   "type": "pickup",
-   "pos": [
-    30,
-    26
-   ],
-   "item": "old_bobbin",
-   "count": 1,
-   "flag": "old_bobbin_4"
-  },
-  {
-   "id": "old_bobbin_5",
-   "type": "pickup",
-   "pos": [
-    34,
-    25
-   ],
-   "item": "old_bobbin",
-   "count": 1,
-   "flag": "old_bobbin_5"
-  },
-  {
-   "id": "true_forge",
-   "type": "forge",
-   "pos": [
-    42,
-    17
-   ]
-  },
-  {
-   "id": "beacon_spire",
-   "type": "save_point",
-   "pos": [
-    10,
-    16
-   ]
-  },
-  {
-   "id": "chest_gallery",
-   "type": "chest",
-   "pos": [
-    25,
-    6
-   ],
-   "loot": {
-    "item": "ether",
-    "count": 3
-   },
-   "flag": "chest_spire_gallery"
-  }
- ],
- "events": [
-  {
-   "id": "spire_enter",
-   "anchor": [
-    6,
-    16
-   ],
-   "trigger": {
-    "type": "enter",
-    "once": true
-   },
-   "script": "spire_enter"
-  },
-  {
-   "id": "spire_trial_1",
-   "anchor": [
-    15,
-    16
-   ],
-   "trigger": {
-    "type": "enter",
-    "once": true,
-    "requires_flags": [
-     "spire_enter_seen"
-    ]
-   },
-   "script": "spire_trial_1"
-  },
-  {
-   "id": "spire_trial_2",
-   "anchor": [
-    24,
-    16
-   ],
-   "trigger": {
-    "type": "enter",
-    "once": true,
-    "requires_flags": [
-     "spire_enter_seen"
-    ]
-   },
-   "script": "spire_trial_2"
-  },
-  {
-   "id": "spire_trial_3",
-   "anchor": [
-    33,
-    16
-   ],
-   "trigger": {
-    "type": "enter",
-    "once": true,
-    "requires_flags": [
-     "spire_enter_seen"
-    ]
-   },
-   "script": "spire_trial_3"
-  },
-  {
-   "id": "spire_forge",
-   "anchor": [
-    42,
-    17
-   ],
-   "trigger": {
-    "type": "flag",
-    "flag": "ch10_quest_claimed"
-   },
-   "script": "spire_forge"
-  }
- ],
- "encounters": {
-  "trial1": {
-   "rate": 0,
-   "fixed": [
-    [
-     "loom_warden",
-     "loom_warden"
-    ]
-   ],
-   "winFlag": "spire_trial_1_won"
-  },
-  "trial2": {
-   "rate": 0,
-   "fixed": [
-    [
-     "loom_warden"
-    ]
-   ],
-   "winFlag": "spire_trial_2_won",
-   "puzzle": true,
-   "note": "fallback battle if trial_puzzle emit is not adopted"
-  },
-  "trial3": {
-   "rate": 0,
-   "fixed": [
-    [
-     "loom_warden",
-     "loom_warden",
-     "loom_warden"
-    ]
-   ],
-   "winFlag": "spire_trial_3_won"
-  },
-  "wardens": {
-   "rate": 0.4,
-   "steps": [
-    8,
-    16
-   ],
-   "groups": [
-    [
-     "loom_warden",
-     "loom_warden"
+  "generator": {
+    "type": "isle",
+    "seed": 151,
+    "edge": 0.96,
+    "heightBase": 14,
+    "heightAmp": [
+      1.4,
+      1
     ],
-    [
-     "loom_warden",
-     "loom_warden",
-     "loom_warden"
-    ]
-   ]
+    "palette": "loom",
+    "trees": {
+      "density": 0
+    }
+  },
+  "zones": [
+    {
+      "id": "entry",
+      "type": "safe",
+      "rect": [
+        2,
+        14,
+        9,
+        18
+      ]
+    },
+    {
+      "id": "stair_a",
+      "type": "path",
+      "rect": [
+        9,
+        15,
+        12,
+        17
+      ]
+    },
+    {
+      "id": "trial_floor_1",
+      "type": "boss",
+      "rect": [
+        12,
+        11,
+        19,
+        21
+      ],
+      "encounterGroup": "trial1",
+      "note": "trial 1 battle, quest reach target"
+    },
+    {
+      "id": "stair_b",
+      "type": "path",
+      "rect": [
+        19,
+        15,
+        21,
+        17
+      ]
+    },
+    {
+      "id": "trial_floor_2",
+      "type": "boss",
+      "rect": [
+        21,
+        11,
+        28,
+        21
+      ],
+      "encounterGroup": "trial2",
+      "note": "trial 2 puzzle (trial_puzzle emit) or fallback battle"
+    },
+    {
+      "id": "stair_c",
+      "type": "path",
+      "rect": [
+        28,
+        15,
+        30,
+        17
+      ]
+    },
+    {
+      "id": "trial_floor_3",
+      "type": "boss",
+      "rect": [
+        30,
+        11,
+        37,
+        21
+      ],
+      "encounterGroup": "trial3",
+      "note": "trial 3 battle"
+    },
+    {
+      "id": "stair_d",
+      "type": "path",
+      "rect": [
+        37,
+        15,
+        39,
+        17
+      ]
+    },
+    {
+      "id": "forge_hall",
+      "type": "safe",
+      "rect": [
+        39,
+        13,
+        44,
+        19
+      ],
+      "note": "weaver and the true needle forge"
+    },
+    {
+      "id": "warden_gallery",
+      "type": "combat",
+      "rect": [
+        14,
+        4,
+        36,
+        9
+      ],
+      "encounterGroup": "wardens",
+      "note": "optional side: loom wardens"
+    },
+    {
+      "id": "bobbin_loft",
+      "type": "explore",
+      "rect": [
+        14,
+        23,
+        36,
+        27
+      ],
+      "note": "optional side: old bobbins"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "trial_floor_2",
+      "to": "warden_gallery",
+      "rect": [
+        24,
+        9,
+        26,
+        11
+      ]
+    },
+    {
+      "from": "trial_floor_2",
+      "to": "bobbin_loft",
+      "rect": [
+        24,
+        21,
+        26,
+        23
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "id": "from_sunken",
+      "pos": [
+        6,
+        16
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "from_refuge",
+      "pos": [
+        41,
+        16
+      ],
+      "facing": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "weaver",
+      "sprite": null,
+      "portrait": "weaver",
+      "pos": [
+        41,
+        14
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "dialogue": "ch10_weaver_offer",
+      "role": "quest_giver",
+      "note": "weaver portrait is a new asset proposal; temp miner portrait"
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_sunken",
+      "pos": [
+        3,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "sunken",
+      "toMap": "sunken",
+      "toSpawn": "from_spire"
+    },
+    {
+      "id": "to_refuge",
+      "pos": [
+        44,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "refuge",
+      "toMap": "refuge",
+      "toSpawn": "from_spire",
+      "requiresHint": {
+        "flag": "true_needle_forged"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "old_bobbin_1",
+      "type": "pickup",
+      "pos": [
+        16,
+        25
+      ],
+      "item": "old_bobbin",
+      "count": 1,
+      "flag": "old_bobbin_1"
+    },
+    {
+      "id": "old_bobbin_2",
+      "type": "pickup",
+      "pos": [
+        20,
+        26
+      ],
+      "item": "old_bobbin",
+      "count": 1,
+      "flag": "old_bobbin_2"
+    },
+    {
+      "id": "old_bobbin_3",
+      "type": "pickup",
+      "pos": [
+        25,
+        25
+      ],
+      "item": "old_bobbin",
+      "count": 1,
+      "flag": "old_bobbin_3"
+    },
+    {
+      "id": "old_bobbin_4",
+      "type": "pickup",
+      "pos": [
+        30,
+        26
+      ],
+      "item": "old_bobbin",
+      "count": 1,
+      "flag": "old_bobbin_4"
+    },
+    {
+      "id": "old_bobbin_5",
+      "type": "pickup",
+      "pos": [
+        34,
+        25
+      ],
+      "item": "old_bobbin",
+      "count": 1,
+      "flag": "old_bobbin_5"
+    },
+    {
+      "id": "true_forge",
+      "type": "forge",
+      "pos": [
+        42,
+        17
+      ]
+    },
+    {
+      "id": "beacon_spire",
+      "type": "save_point",
+      "pos": [
+        10,
+        16
+      ]
+    },
+    {
+      "id": "chest_gallery",
+      "type": "chest",
+      "pos": [
+        25,
+        6
+      ],
+      "loot": {
+        "item": "ether",
+        "count": 3
+      },
+      "flag": "chest_spire_gallery"
+    }
+  ],
+  "events": [
+    {
+      "id": "spire_enter",
+      "anchor": [
+        6,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true
+      },
+      "script": "spire_enter"
+    },
+    {
+      "id": "spire_trial_1",
+      "anchor": [
+        15,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "spire_enter_seen"
+        ]
+      },
+      "script": "spire_trial_1"
+    },
+    {
+      "id": "spire_trial_2",
+      "anchor": [
+        24,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "spire_enter_seen"
+        ]
+      },
+      "script": "spire_trial_2"
+    },
+    {
+      "id": "spire_trial_3",
+      "anchor": [
+        33,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "spire_enter_seen"
+        ]
+      },
+      "script": "spire_trial_3"
+    },
+    {
+      "id": "spire_forge",
+      "anchor": [
+        42,
+        17
+      ],
+      "trigger": {
+        "type": "flag",
+        "flag": "ch10_quest_claimed"
+      },
+      "script": "spire_forge"
+    }
+  ],
+  "encounters": {
+    "trial1": {
+      "rate": 0,
+      "fixed": [
+        [
+          "loom_warden",
+          "loom_warden"
+        ]
+      ],
+      "winFlag": "spire_trial_1_won"
+    },
+    "trial2": {
+      "rate": 0,
+      "fixed": [
+        [
+          "loom_warden"
+        ]
+      ],
+      "winFlag": "spire_trial_2_won",
+      "puzzle": true,
+      "note": "fallback battle if trial_puzzle emit is not adopted"
+    },
+    "trial3": {
+      "rate": 0,
+      "fixed": [
+        [
+          "loom_warden",
+          "loom_warden",
+          "loom_warden"
+        ]
+      ],
+      "winFlag": "spire_trial_3_won"
+    },
+    "wardens": {
+      "rate": 0.4,
+      "steps": [
+        8,
+        16
+      ],
+      "groups": [
+        [
+          "loom_shred",
+          "loom_shred"
+        ],
+        [
+          "loom_shred",
+          "loom_shred",
+          "loom_shred"
+        ]
+      ]
+    }
   }
- }
 }

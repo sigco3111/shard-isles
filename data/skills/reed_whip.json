@@ -1,0 +1,8 @@
+{
+ "id": "reed_whip",
+ "name": "갈대 채찍",
+ "kind": "phys",
+ "power": 1.9,
+ "mp": 0,
+ "target": "all"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch24_finale",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "풀렸다... 내 매듭이, 풀렸어.",
+    "en": "Loosened... my knot is loosened."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 바늘을 심자. 여기, 심장이 뛰던 자리에.",
+    "en": "Let's plant the knot needle. Here, where the heart beat."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "세상은 이제, 풀려도 다시 이어져. 우리가 있는 한.",
+    "en": "The world will loosen and mend again. As long as we are here."
+   }
+  }
+ ]
+}

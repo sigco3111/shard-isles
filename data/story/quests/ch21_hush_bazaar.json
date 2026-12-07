@@ -1,0 +1,32 @@
+{
+ "id": "ch21_hush_bazaar",
+ "chapter": "ch21",
+ "title": {
+  "ko": "침묵 벼룩시장",
+  "en": "The Hush Bazaar"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "hush_token",
+   "need": 2
+  },
+  {
+   "type": "talk",
+   "target": "knotwright_noa",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 360,
+  "exp": 300
+ },
+ "dialogue": {
+  "none": "ch21_thief_offer",
+  "active": "ch21_thief_active",
+  "ready": "ch21_thief_ready",
+  "claimed": "ch21_thief_claimed"
+ },
+ "note": "hush_token은 hush_bazaar 맵 전리품/상인 교환(맵 담당 배치). knotwright_noa는 신규 NPC, 초상화 임시 gunner. 수령 시 호스트가 ch21_quest_claimed 설정 → hush_bazaar_noa."
+}

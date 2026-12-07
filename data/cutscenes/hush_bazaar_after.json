@@ -1,0 +1,15 @@
+{
+ "id": "hush_bazaar_after",
+ "skippable": true,
+ "note": "제안: hush_bazaar 맵 이벤트 {\"id\":\"hush_bazaar_after\",\"anchor\":[노점 골목 안쪽],\"trigger\":{\"type\":\"flag\",\"flag\":\"bazaar_open\",\"once\":true},\"script\":\"hush_bazaar_after\"}. 여기서만 noa_joined 설정. 노아는 사용자 확정 전까지 NPC 동행(호스트가 동행자 표시 처리 제안).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch21_after"
+  },
+  {
+   "type": "set",
+   "flag": "noa_joined"
+  }
+ ]
+}

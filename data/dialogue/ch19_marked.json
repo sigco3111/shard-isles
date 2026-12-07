@@ -1,0 +1,28 @@
+{
+ "id": "ch19_marked",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "해도에 새 길이 그려졌어. 별빛이 길을 낸 거야.",
+    "en": "A new line drew itself on the chart. Starlight made the road."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "갈대밭이야. 얽힘의 샘이 거기 있어.",
+    "en": "The reeds. The tangle's spring is there."
+   }
+  }
+ ]
+}

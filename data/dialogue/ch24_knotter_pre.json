@@ -1,0 +1,37 @@
+{
+ "id": "ch24_knotter_pre",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "매듭꾼(회상)",
+  "en": "The Knotter (memory)"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "왔는가. 푸는 자들이여.",
+    "en": "So you came. You who loosen."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "보아라. 내가 묶은 세계는 한 번도 찢어지지 않았다.",
+    "en": "Behold. My bound world never tore. Not once."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "그러나... 숨도 쉬지 않았다.",
+    "en": "Yet it never breathed, either."
+   }
+  }
+ ]
+}

@@ -2,14 +2,14 @@
  "id": "ch10_warden_cull",
  "chapter": "ch10",
  "title": {
-  "ko": "베틀 파수",
-  "en": "Loom Wardens"
+  "ko": "직조 조각",
+  "en": "Loom Shreds"
  },
  "giver": "knight",
  "steps": [
   {
    "type": "kill",
-   "target": "loom_warden",
+   "target": "loom_shred",
    "need": 4
   }
  ],
@@ -23,5 +23,5 @@
   "ready": "ch10_knight_ready",
   "claimed": "ch10_knight_claimed"
  },
- "note": "kill은 loom_warden 정확 id만."
+ "note": "kill은 일반 적 loom_shred 정확 id만(신규 일반 적 제안; loom_warden은 시련 전투 전용으로 정리, 통합 방침에 맞춤)."
 }

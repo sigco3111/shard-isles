@@ -1,0 +1,37 @@
+{
+ "id": "ch21_bazaar_enter",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "시장인데... 아무도 말을 안 해.",
+    "en": "A market where... nobody speaks."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "말이 얽히는 곳이래. 소리 내면 실이 엉켜.",
+    "en": "Speech tangles here. Make a sound and the threads knot."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "몸짓으로 장사해. 손가락이 혀야.",
+    "en": "They trade in gestures. Fingers are tongues."
+   }
+  }
+ ]
+}

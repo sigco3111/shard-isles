@@ -1,0 +1,19 @@
+{
+ "id": "ch21_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "노아를 설득해. 우리가 심장으로 간다고.",
+    "en": "Convince Noa. Tell them we sail for the Heart."
+   }
+  }
+ ]
+}

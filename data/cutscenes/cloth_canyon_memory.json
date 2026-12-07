@@ -1,0 +1,21 @@
+{
+ "id": "cloth_canyon_memory",
+ "skippable": true,
+ "note": "제안: cloth_canyon 맵 이벤트 {\"id\":\"cloth_canyon_memory\",\"anchor\":[협곡 바닥],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch23_quest_claimed\"]},\"script\":\"cloth_canyon_memory\"}. 승리 시 호스트가 winFlag 설정 → cloth_canyon_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch23_horror_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "cloth_horror"
+    ],
+    "winFlag": "horror_unsewn"
+   }
+  }
+ ]
+}

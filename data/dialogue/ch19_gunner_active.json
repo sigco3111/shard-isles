@@ -1,0 +1,19 @@
+{
+ "id": "ch19_gunner_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "조각은 빛나. 얽힌 실 사이에서도 빛나.",
+    "en": "The fragments glow, even inside the tangle."
+   }
+  }
+ ]
+}

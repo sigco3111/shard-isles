@@ -1,0 +1,15 @@
+{
+ "id": "hush_bazaar_noa",
+ "skippable": true,
+ "note": "제안: hush_bazaar 맵 이벤트 {\"id\":\"hush_bazaar_noa\",\"anchor\":[노점 골목 안쪽],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch21_quest_claimed\"]},\"script\":\"hush_bazaar_noa\"}. 노아 동행 챕터, 전투 없음. 여기서만 bazaar_open 설정 → warp_wastes 잠금 해제 원천. 이후 hush_bazaar_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch21_noa"
+  },
+  {
+   "type": "set",
+   "flag": "bazaar_open"
+  }
+ ]
+}

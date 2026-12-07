@@ -1,0 +1,8 @@
+{
+ "id": "knot_charm",
+ "name": "매듭 부적",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "ch21 교환 보상(장비 제안은 문서 참조). 현재는 key 아이템."
+}

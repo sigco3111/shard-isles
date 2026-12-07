@@ -1,0 +1,28 @@
+{
+ "id": "ch20_snare_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 올가미... 스스로 묶인 게 아니야. 묶으려고 만들어진 놈이야.",
+    "en": "That snare wasn't bound. It was made to bind."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "바늘로 끊어. 풀지 말고.",
+    "en": "Cut it with the needle. Don't untie it."
+   }
+  }
+ ]
+}

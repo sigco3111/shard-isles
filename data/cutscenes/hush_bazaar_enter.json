@@ -1,0 +1,23 @@
+{
+ "id": "hush_bazaar_enter",
+ "skippable": true,
+ "note": "제안: hush_bazaar 맵 이벤트 {\"id\":\"hush_bazaar_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"reeds_loosened\"]},\"script\":\"hush_bazaar_enter\"}. 여기서만 bazaar_seen 설정. hush_bazaar 노드 잠금 unlock.flags ['reeds_loosened'], links ['tangle_reeds'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch21_bazaar_enter"
+  },
+  {
+   "type": "set",
+   "flag": "bazaar_seen"
+  }
+ ]
+}

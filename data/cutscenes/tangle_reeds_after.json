@@ -1,0 +1,15 @@
+{
+ "id": "tangle_reeds_after",
+ "skippable": true,
+ "note": "제안: tangle_reeds 맵 이벤트 {\"id\":\"tangle_reeds_after\",\"anchor\":[얽힘샘],\"trigger\":{\"type\":\"flag\",\"flag\":\"snare_cut\",\"once\":true},\"script\":\"tangle_reeds_after\"}. 여기서만 reeds_loosened 설정 → hush_bazaar 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch20_loosened"
+  },
+  {
+   "type": "set",
+   "flag": "reeds_loosened"
+  }
+ ]
+}

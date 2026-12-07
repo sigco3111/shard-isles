@@ -1,0 +1,28 @@
+{
+ "id": "ch23_mended",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "협곡이 조용해졌어. 기억들이 제자리로 갔어.",
+    "en": "The canyon is quiet. The memories went home."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "이제 심장만 남았다. 매듭꾼의 심장.",
+    "en": "Only the Heart remains. The Knotter's heart."
+   }
+  }
+ ]
+}

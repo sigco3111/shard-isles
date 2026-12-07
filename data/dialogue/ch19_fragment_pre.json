@@ -1,0 +1,28 @@
+{
+ "id": "ch19_fragment_pre",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 알갱이들, 얽힌 실의 찌꺼기야.",
+    "en": "Those motes are the dregs of tangled thread."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "조심해. 엮이면 움직임이 묶여.",
+    "en": "Careful. Get caught and you stop moving."
+   }
+  }
+ ]
+}

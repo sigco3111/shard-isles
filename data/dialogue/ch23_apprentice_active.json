@@ -1,0 +1,19 @@
+{
+ "id": "ch23_apprentice_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기억 옷감은 따뜻해요. 손에 쥐면 속삭임이 들려요.",
+    "en": "Memory swaths are warm. Held, they whisper."
+   }
+  }
+ ]
+}

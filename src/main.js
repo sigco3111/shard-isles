@@ -191,6 +191,10 @@ async function field() {
   }
   window.__shopOpen = () => !!shopEl;
   const SPEED = 2.4; let npcs = [wz, hu, mc]; mc.shop = true;
+  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep', ch13: 'star_reef', ch14: 'atlas_gate', ch15: 'drowned_spire', ch16: 'glass_abyss', ch17: 'thread_pillar', ch18: 'dawn_loom', ch19: 'starfell_cliff', ch20: 'tangle_reeds', ch21: 'hush_bazaar', ch22: 'warp_wastes', ch23: 'cloth_canyon', ch24: 'tangle_heart' };
+  if (MAP) { // quest givers without a map NPC are placed on the entry road so every chapter quest is reachable on foot
+    try { const qids = (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []; for (const id of qids) { if (id.startsWith('ch1_')) continue; const qd = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); if (QMAP[qd.chapter] === MAP.id && qd.giver && !MAP.npcs.some((n) => n.id === qd.giver)) MAP.npcs.push({ id: qd.giver, sprite: null, pos: [11, 15], role: 'quest_giver' }); } } catch {}
+  }
   if (MAP) { // only the NPCs this map defines; extras (e.g. the miner) are created from map data
     const have = new Set(MAP.npcs.map((n) => n.id)); const drop = (a, id) => { if (have.has(id)) return true; scene.remove(a.root); actors.splice(actors.indexOf(a), 1); return false; };
     npcs = [drop(wz, 'wanderer') && wz, drop(hu, 'huntress') && hu, drop(mc, 'merchant') && mc].filter(Boolean);
@@ -247,8 +251,8 @@ async function field() {
     showHud(); const nx = csQueue.shift(); if (nx) runCutscene(...nx); else queueMicrotask(flagEvents);
   }
   const reqOk = (ev) => (ev.trigger.requires_flags ?? []).every(flagOn);
-  const evDone = (ev) => !!game.flags['ev_' + ev.script];
-  function flagEvents() { if (!MAP || csRun || inBattle) return; for (const ev of MAP.events ?? []) if (ev.trigger.type === 'flag' && flagOn(ev.trigger.flag) && !evDone(ev) && reqOk(ev)) { runCutscene(ev.script); return; } }
+  const evDone = (ev) => !!game.flags['ev_' + (ev.script ?? ev.id)];
+  function flagEvents() { if (!MAP || csRun || inBattle) return; for (const ev of MAP.events ?? []) if (ev.trigger.type === 'flag' && flagOn(ev.trigger.flag) && !evDone(ev) && reqOk(ev)) { if (!ev.script) { game.flags['ev_' + ev.id] = 1; for (const f of ev.setFlags ?? []) setFlag(f); save(); continue; } runCutscene(ev.script); return; } }
   let builtMaps = null; fetch(`${import.meta.env.BASE_URL}data/manifest.json`).then((r) => r.json()).then((m) => { builtMaps = m.maps ?? []; });
   let exitMsgAt = 0; window.__endCs = () => { csQueue.length = 0; finishCutscene(); }; window.__dbg = () => ({ builtMaps, cell: nodeCell(), cs: !!csRun, csId: csRun?.id, dlg: dialogue.open, exits: (MAP.exits || []).map((e) => e.pos) });
   let exitArmed = false;
@@ -282,7 +286,6 @@ async function field() {
 
   // ---- generic quests, map props, zone encounters, party, ending ----
   const BOSS = { mine: ['lode_warden', 'skeleton'], gap: ['unraveler'], glassbloom: ['crystal_warden'], loomdeep: ['the_unraveling'] };
-  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep', ch13: 'star_reef', ch14: 'atlas_gate', ch15: 'drowned_spire', ch16: 'glass_abyss', ch17: 'thread_pillar', ch18: 'dawn_loom' };
   const QDEFS = {};
   if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
   const DAILY_NODE = {};
@@ -302,7 +305,7 @@ async function field() {
   function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && (DAILY_NODE[x.id] ?? QMAPQ[x.id] ?? QMAP[x.chapter]) === MAP?.id && (!['epilogue', 'daily'].includes(x.chapter) || game.flags.world_mended)); }
   function talkGiver(gid) {
     const pr = (x) => ({ ready: 0, active: 1, none: 2, claimed: 3 })[qOf(x.id).state]; const d = questsFor(gid).sort((a, b) => pr(a) - pr(b))[0]; if (!d) return false; let st = qOf(d.id).state; pendingQuest = d; if (st === 'active') { qNote('talk', gid); st = qOf(d.id).state; }
-    if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); if (['ch7_chart_routes', 'ch10_three_trials', 'ch11_mend_unraveler', 'ch13_star_knots', 'ch14_lighthouse', 'ch15_drowned_spire', 'ch16_glass_abyss', 'ch17_thread_pillar', 'ch18_dawn_loom'].includes(d.id)) setFlag(`${d.chapter}_quest_claimed`); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
+    if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); if (['ch7_chart_routes', 'ch10_three_trials', 'ch11_mend_unraveler', 'ch13_star_knots', 'ch14_lighthouse', 'ch15_drowned_spire', 'ch16_glass_abyss', 'ch17_thread_pillar', 'ch18_dawn_loom', 'ch19_starfell', 'ch20_tangle_reeds', 'ch21_hush_bazaar', 'ch22_warp_wastes', 'ch23_cloth_canyon', 'ch24_tangle_heart'].includes(d.id)) setFlag(`${d.chapter}_quest_claimed`); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
     const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did, as: d.chapter === 'daily' ? d.giver : null }, null); healAll();
     if (st === 'none') fetch(`${import.meta.env.BASE_URL}data/dialogue/${did}.json`).then((r) => r.json()).then((dj) => { if (!(dj.nodes ?? []).some((x) => x.id === 'accept') && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } }).catch(() => {});
     return true; }

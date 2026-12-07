@@ -1,0 +1,46 @@
+{
+ "cw": 169,
+ "ch": 138,
+ "ax": 67.5,
+ "ay": 137,
+ "bodyH": 86,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 6,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 8,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 7,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "id": "s_cloth_horror",
+ "source": {
+  "pack": "LuizMelo Wizard Pack (hue-shifted derivative)",
+  "license": "CC0 1.0 (author's itch.io page states commercial use allowed)",
+  "url": "https://luizmelo.itch.io/wizard-pack",
+  "note": "base sheet from repo (assembled from original pack); not byte-compared with original zip"
+ }
+}

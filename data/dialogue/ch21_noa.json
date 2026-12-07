@@ -1,0 +1,46 @@
+{
+ "id": "ch21_noa",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "...스승은 세계가 풀리는 걸 견디지 못했어.",
+    "en": "...My master could not bear the world loosening."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그래서 얽었어. 전부, 영원히 묶이게.",
+    "en": "So he bound it. All of it, forever."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "나는 그 매듭을 짠 손이야. 그리고... 그 손이 부끄러워.",
+    "en": "These hands wove that knot. And these hands are ashamed."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "smile",
+   "text": {
+    "ko": "데려가 줘. 심장으로. 내가 풀 게, 내 매듭이야.",
+    "en": "Take me. To the Heart. My knot is mine to loosen."
+   }
+  }
+ ]
+}
