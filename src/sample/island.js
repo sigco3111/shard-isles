@@ -31,3 +31,19 @@ function tree(g, x, y, z, r) {
     setVox(g, x + dx, y + h - 1 + dy, z + dz, r() < 0.5 ? 0x3f7d3a : 0x4b8c42);
   }
 }
+
+// Small floating isle for the world map: round, grass top, rock cone below. kind tints it.
+export function makeIsle(R = 8, seed = 1, kind = 'town') {
+  const g = createGrid(R * 2 + 2, 14, R * 2 + 2), r = rng(seed * 977 + 13), c = R + 1;
+  const grass = kind === 'dungeon' ? [0x7a6a8a, 0x6a5a7a] : [0x6fa14e, 0x5d8f42];
+  const mix = (a, b, t) => { const f = (s) => [(s >> 16) & 255, (s >> 8) & 255, s & 255]; const A = f(a), B = f(b); return A.map((v, i) => Math.round(v + (B[i] - v) * t)).reduce((p, v) => (p << 8) | v, 0); };
+  for (let z = 0; z < g.Z; z++) for (let x = 0; x < g.X; x++) {
+    const d = Math.hypot(x - c, z - c) / R + (r() - 0.5) * 0.08; if (d > 1) continue;
+    const depth = Math.round((1 - d) * 7) + 2;
+    for (let y = 10; y > 10 - depth; y--) setVox(g, x, y, z, y === 10 ? mix(grass[0], grass[1], r()) : y > 8 ? mix(0x7a5a3a, 0x6a4c30, r()) : mix(0x6d6a72, 0x57545e, r()));
+  }
+  if (kind === 'town') for (const [dx, dz] of [[-2, -1], [2, 1], [0, 3]]) { // little houses
+    for (let y = 11; y < 14; y++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) setVox(g, c + dx + a, y, c + dz + b, y === 13 ? 0xb5523a : 0xe3d3b0);
+  } else { for (let y = 11; y < 14; y++) setVox(g, c, y, c, 0x4a4458); setVox(g, c, 14 > g.Y - 1 ? 13 : 13, c, 0xff7a3a); }
+  return g;
+}

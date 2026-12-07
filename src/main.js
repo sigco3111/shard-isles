@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { buildChunked, createSpriteActor, createOccluderMaterial } from 'diorama-engine';
-import { makeIsland, topAt } from './sample/island.js';
+import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker } from 'diorama-engine';
+import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
 const q = new URLSearchParams(location.search);
 const mode = q.get('scene') || 'field';
@@ -38,23 +38,55 @@ window.__orbit = orbit; window.__placeCam = placeCam;
 const VS = 0.25, grid = makeIsland();
 const occ = createOccluderMaterial();
 const island = buildChunked(grid, { material: occ.material, vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
-scene.add(island.group);
+if (mode !== 'world') scene.add(island.group);
 const topY = 15 * VS + 0.0; // approximate ground height near the path
 
+// ---- input: WASD/arrows + on-screen stick (bottom-left) ----
+const keys = new Set(); addEventListener('keydown', (e) => keys.add(e.key.toLowerCase())); addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+const stick = { x: 0, y: 0 };
+{ const base = document.createElement('div'), knob = document.createElement('div');
+  base.style.cssText = 'position:fixed;left:24px;bottom:28px;width:120px;height:120px;border-radius:50%;background:#ffffff22;border:2px solid #ffffff55;touch-action:none;display:' + (mode === 'field' ? 'block' : 'none');
+  knob.style.cssText = 'position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:#ffffffaa';
+  base.appendChild(knob); document.body.appendChild(base); let id = null;
+  const set = (e) => { const r = base.getBoundingClientRect(); let dx = (e.clientX - (r.left + 60)) / 60, dy = (e.clientY - (r.top + 60)) / 60; const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } stick.x = dx; stick.y = dy; knob.style.left = 40 + dx * 40 + 'px'; knob.style.top = 40 + dy * 40 + 'px'; };
+  base.addEventListener('pointerdown', (e) => { id = e.pointerId; base.setPointerCapture(id); set(e); });
+  base.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e); });
+  const end = (e) => { if (e.pointerId !== id) return; id = null; stick.x = stick.y = 0; knob.style.left = knob.style.top = '40px'; };
+  base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end); }
+function inputVec() {
+  let x = stick.x, y = stick.y;
+  if (keys.has('arrowleft') || keys.has('a')) x -= 1; if (keys.has('arrowright') || keys.has('d')) x += 1;
+  if (keys.has('arrowup') || keys.has('w')) y -= 1; if (keys.has('arrowdown') || keys.has('s')) y += 1;
+  return window.__inject ?? [x, y];
+}
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-const sprite = async (id, opts) => { const m = await (await fetch(`/data/sprites/${id}.json`)).json(); return createSpriteActor(m, await load(`/assets/sprites/${id}.png`), opts); };
+const sprite = async (id, opts) => { const m = await (await fetch(`${import.meta.env.BASE_URL}data/sprites/${id}.json`)).json(); return createSpriteActor(m, await load(`${import.meta.env.BASE_URL}assets/sprites/${id}.png`), opts); };
 const actors = [];
 // world x,z -> ground y (voxel grid is centred on the origin)
 const groundAt = (x = 0, z = 0) => (topAt(Math.round(x / VS + grid.X / 2), Math.round(z / VS + grid.Z / 2)) + 1) * VS;
 
 async function field() {
   const hero = await sprite('lm_mw2', { bodyWorldH: 1.15 });
-  hero.root.position.set(-2, groundAt(-2, 0.4), 0.4); hero.setAnim('run'); hero.setFacingWorld(1, 0); scene.add(hero.root);
+  const walker = createWalker(grid, { vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
+  hero.root.position.set(-2, groundAt(-2, 0.4), 0.4); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
   const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); wz.root.position.set(3.2, groundAt(3.2, 0.2), 0.2); wz.setFacingWorld(-1, 0); scene.add(wz.root);
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
   actors.push(hero, wz, hu);
-  let t = 0, dir = 1;
-  hero.tick = (dt) => { t += dt; hero.root.position.x += dir * dt * 1.4; hero.root.position.y = groundAt(hero.root.position.x, 0.4); if (hero.root.position.x > 2) { dir = -1; hero.setFacingWorld(-1, 0); } if (hero.root.position.x < -4) { dir = 1; hero.setFacingWorld(1, 0); } };
+  const SPEED = 2.4;
+  hero.tick = (dt) => {
+    const [sx, sy] = inputVec(); const len = Math.hypot(sx, sy);
+    if (len > 0.1) {
+      const az = orbit.az * Math.PI / 180, fx = -Math.cos(az), fz = -Math.sin(az); // camera forward on the ground plane
+      const wx = (-fz) * sx + fx * (-sy), wz = fx * sx + fz * (-sy); // screen right/up -> world
+      const k = SPEED * Math.min(1, len) * dt / len;
+      const p = hero.root.position, r = walker.move({ x: p.x, y: p.y, z: p.z }, wx * k, wz * k);
+      if (r.moved) { p.x = r.x; p.z = r.z; p.y += (r.y - p.y) * Math.min(1, dt * 14); }
+      hero.setFacingWorld(wx, wz); hero.setAnim(r.moved ? 'run' : 'idle');
+    } else hero.setAnim('idle');
+    const p = hero.root.position; orbit.target.x += (p.x - orbit.target.x) * Math.min(1, dt * 6); orbit.target.z += (p.z - orbit.target.z) * Math.min(1, dt * 6); orbit.target.y += (p.y + 0.5 - orbit.target.y) * Math.min(1, dt * 6);
+    placeCam();
+  };
+  window.__hero = hero;
   placeCam();
 }
 async function battle() {
@@ -66,9 +98,40 @@ async function battle() {
   placeCam();
   actors[0].tick = () => { if (actors[0].state.done) actors[0].setAnim('attack', { restart: true }); };
 }
+async function world() {
+  const data = await (await fetch(`${import.meta.env.BASE_URL}data/world/main.json`)).json();
+  const SC = 1.5, byId = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  const picks = [], hud = document.getElementById('t');
+  scene.background = new THREE.Color(0x8fb4d0); scene.fog = new THREE.FogExp2(0x8fb4d0, 0.008);
+  // sea plane
+  const sea = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x3f7fa8, roughness: 0.6 })); sea.rotation.x = -Math.PI / 2; sea.position.y = -1.2; sea.receiveShadow = true; scene.add(sea);
+  data.nodes.forEach((n, i) => {
+    const g = makeIsle(n.kind === 'town' ? 8 : 7, i + 1, n.kind), vs = 0.25;
+    const m = buildChunked(g, { material: occ.material, vs, origin: [-g.X * vs / 2, 0, -g.Z * vs / 2] }).group;
+    m.position.set(n.pos[0] * SC, n.pos[1] * 0.5, n.pos[2] * SC); scene.add(m);
+    n.world = new THREE.Vector3(n.pos[0] * SC, n.pos[1] * 0.5 + 11 * vs, n.pos[2] * SC);
+    const hit = new THREE.Mesh(new THREE.SphereGeometry(1.4), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(n.world); hit.userData.id = n.id; scene.add(hit); picks.push(hit);
+  });
+  // "이음" links: floating glowing blocks
+  const seen = new Set(), bmat = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x4fc8ff, emissiveIntensity: 1.2 });
+  for (const n of data.nodes) for (const l of n.links) { const k = [n.id, l].sort().join('>'); if (seen.has(k)) continue; seen.add(k);
+    const a = n.world, b = byId[l].world, cnt = 9;
+    for (let i = 1; i < cnt; i++) { const t = i / cnt, c = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), bmat); c.position.lerpVectors(a, b, t); c.position.y += Math.sin(t * Math.PI) * 0.4; c.userData.t = i; scene.add(c); (world.cubes ??= []).push(c); } }
+  const hero = await sprite('lm_mw2', { bodyWorldH: 1.0 }); scene.add(hero.root); actors.push(hero);
+  let cur = 'harbor', path = null, T = 0; hero.root.position.copy(byId[cur].world); hero.setAnim('idle');
+  const label = () => { const n = byId[cur]; hud.textContent = `${n.name.ko} (${n.name.en}) · 이동 가능: ${n.links.map((l) => byId[l].name.ko).join(', ')}`; };
+  const goTo = (id) => { if (path || !byId[cur].links.includes(id)) return; path = { a: byId[cur].world.clone(), b: byId[id].world.clone(), id }; T = 0; hero.setAnim('run'); hero.setFacingWorld(path.b.x - path.a.x, path.b.z - path.a.z); };
+  const ray = new THREE.Raycaster(), nd = new THREE.Vector2(); let down = null;
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; const r = canvas.getBoundingClientRect(); nd.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam); const h = ray.intersectObjects(picks)[0]; if (h) goTo(h.object.userData.id); });
+  window.__goTo = goTo; window.__cur = () => cur;
+  hero.tick = (dt) => { if (path) { T += dt / (path.a.distanceTo(path.b) / 3); const t = Math.min(1, T); hero.root.position.lerpVectors(path.a, path.b, t); hero.root.position.y += Math.sin(t * Math.PI) * 0.4; if (t >= 1) { cur = path.id; path = null; hero.setAnim('idle'); label(); } }
+    const f = hero.root.position; orbit.target.lerp(new THREE.Vector3(f.x, f.y, f.z), Math.min(1, dt * 3)); placeCam(); for (const c of world.cubes ?? []) c.position.y += Math.sin(performance.now() / 500 + c.userData.t) * 0.0012; };
+  orbit.dist = +(q.get('dist') ?? 17); orbit.el = +(q.get('el') ?? 38); label(); placeCam();
+}
 function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
-(mode === 'battle' ? battle() : field()).then(() => {
+(mode === 'battle' ? battle() : mode === 'world' ? world() : field()).then(() => {
   let last = performance.now(), frames = 0, acc = 0; const hud = document.getElementById('t');
   renderer.setAnimationLoop((now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frames++; acc += dt;
