@@ -1,0 +1,19 @@
+{
+ "id": "ch28_keeper_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "보빈은 벽 뒤 숨은 칸에 있어. 공방 장인의 버릇이지.",
+    "en": "Bobbins hide in walled nooks. A weaver's habit."
+   }
+  }
+ ]
+}

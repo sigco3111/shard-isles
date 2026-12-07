@@ -1,0 +1,28 @@
+{
+ "id": "ch29_keeper_pre",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 파수꾼은 닳은 솔기의 경계심이야.",
+    "en": "That keeper is the worn seam's wariness."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "힘으로 밀지 마. 결이 열리는 순간을 기다려.",
+    "en": "Don't force it. Wait for the grain to open."
+   }
+  }
+ ]
+}

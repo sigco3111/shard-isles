@@ -1,0 +1,21 @@
+{
+ "id": "double_seam_fray",
+ "skippable": true,
+ "note": "제안: double_seam 맵 이벤트 {\"id\":\"double_seam_fray\",\"anchor\":[심장의 방],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch30_quest_claimed\"]},\"script\":\"double_seam_fray\"}. 최종 보스: start_boss. 승리 시 호스트가 winFlag 설정 → double_seam_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch30_avatar_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_boss",
+   "data": {
+    "enemies": [
+     "fray_avatar"
+    ],
+    "winFlag": "avatar_unraveled"
+   }
+  }
+ ]
+}

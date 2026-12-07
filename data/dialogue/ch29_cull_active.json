@@ -1,0 +1,19 @@
+{
+ "id": "ch29_cull_active",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "날줄 임프는 안쪽에 몰려 있어.",
+    "en": "The warp imps cluster deeper in."
+   }
+  }
+ ]
+}

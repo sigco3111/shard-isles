@@ -1,0 +1,23 @@
+{
+ "id": "twin_atelier_enter",
+ "skippable": true,
+ "note": "제안: twin_atelier 맵 이벤트 {\"id\":\"twin_atelier_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"marsh_soothed\"]},\"script\":\"twin_atelier_enter\"}. 여기서만 twin_atelier_seen 설정. twin_atelier 노드 잠금 unlock.flags ['marsh_soothed'], links ['fray_marsh'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch28_atelier_enter"
+  },
+  {
+   "type": "set",
+   "flag": "twin_atelier_seen"
+  }
+ ]
+}

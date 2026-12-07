@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cull_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 마모 습지가 한결 나아.",
+    "en": "All cleared. The fray marsh breathes easier."
+   }
+  }
+ ]
+}

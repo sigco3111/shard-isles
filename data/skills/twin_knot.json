@@ -1,0 +1,8 @@
+{
+ "id": "twin_knot",
+ "name": "쌍실 매듭",
+ "kind": "magic",
+ "power": 3.0,
+ "mp": 0,
+ "target": "all"
+}

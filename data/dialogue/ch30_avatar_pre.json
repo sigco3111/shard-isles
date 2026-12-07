@@ -1,0 +1,37 @@
+{
+ "id": "ch30_avatar_pre",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 화신, 무서워하는 거야. 닳는 게 아니라 사라지는 걸.",
+    "en": "That avatar is afraid. Not of fraying — of vanishing."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "사라지지 않아. 솔기가 되는 거야.",
+    "en": "It won't vanish. It becomes the seam."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "가르쳐 주자. 우리 둘의 바늘로.",
+    "en": "Let's teach it. With our two needles."
+   }
+  }
+ ]
+}

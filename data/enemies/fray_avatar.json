@@ -1,0 +1,24 @@
+{
+ "id": "fray_avatar",
+ "since": 30,
+ "name": "마모의 화신",
+ "sprite": "s_fray_avatar",
+ "stats": {
+  "hp": 3396,
+  "atk": 58,
+  "def": 45,
+  "mag": 38,
+  "mdef": 41,
+  "spd": 8
+ },
+ "skills": [
+  "twin_knot",
+  "seam_rend",
+  "unspool",
+  "fray_howl",
+  "dawn_end"
+ ],
+ "exp": 1342,
+ "gil": 854,
+ "boss": true
+}

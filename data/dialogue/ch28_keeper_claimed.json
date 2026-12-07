@@ -1,0 +1,28 @@
+{
+ "id": "ch28_keeper_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "바틀 앞에 골렘이 서 있어. 실타래로 만들어진 파수꾼.",
+    "en": "A golem stands before the loom. A sentry made of spools."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그걸 풀어야 바틀이 열려.",
+    "en": "Unwind it, and the loom opens."
+   }
+  }
+ ]
+}

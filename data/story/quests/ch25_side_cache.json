@@ -1,0 +1,27 @@
+{
+ "id": "ch25_side_cache",
+ "chapter": "ch25",
+ "title": {
+  "ko": "마모 해변 수집",
+  "en": "The Fray Shore Cache"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch25_cache_offer",
+  "active": "ch25_cache_active",
+  "ready": "ch25_cache_ready",
+  "claimed": "ch25_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

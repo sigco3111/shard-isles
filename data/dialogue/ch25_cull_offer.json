@@ -1,0 +1,19 @@
+{
+ "id": "ch25_cull_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 해변에 마모 벌레 5마리. 부탁해.",
+    "en": "Fray mites in the fray shore, 5 of them. Please."
+   }
+  }
+ ]
+}

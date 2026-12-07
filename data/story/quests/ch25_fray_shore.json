@@ -1,0 +1,28 @@
+{
+ "id": "ch25_fray_shore",
+ "chapter": "ch25",
+ "title": {
+  "ko": "마모 해변",
+  "en": "Fray Shore"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "fray_fiber",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 420,
+  "exp": 360
+ },
+ "dialogue": {
+  "none": "ch25_gunner_offer",
+  "active": "ch25_gunner_active",
+  "ready": "ch25_gunner_ready",
+  "claimed": "ch25_gunner_claimed"
+ },
+ "note": "fray_fiber는 fray_shore 맵 전리품(맵 담당 배치). ready_when_flag fray_fiber_taken은 섬유 4개 수거 시 호스트 설정 제안. 수령 시 호스트가 ch25_quest_claimed 설정 → fray_shore_swatch.",
+ "ready_when_flag": "fray_fiber_taken"
+}

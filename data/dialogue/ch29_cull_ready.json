@@ -1,0 +1,19 @@
+{
+ "id": "ch29_cull_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 솔기 회랑가 한결 나아.",
+    "en": "All cleared. The seam arcade breathes easier."
+   }
+  }
+ ]
+}

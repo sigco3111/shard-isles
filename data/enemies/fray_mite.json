@@ -1,0 +1,25 @@
+{
+ "id": "fray_mite",
+ "since": 25,
+ "name": "마모 좀벌레",
+ "sprite": "s_fray_mite",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 231,
+  "atk": 62,
+  "def": 32,
+  "spd": 10,
+  "mag": 56,
+  "mdef": 35
+ },
+ "skills": [
+  "fray_dust",
+  "unspool"
+ ],
+ "exp": 120,
+ "gil": 77
+}

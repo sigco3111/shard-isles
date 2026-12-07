@@ -1,0 +1,27 @@
+{
+ "id": "ch28_side_cull",
+ "chapter": "ch28",
+ "title": {
+  "ko": "쌍둥이 공방 정리",
+  "en": "The Twin Atelier Cull"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch28_cull_offer",
+  "active": "ch28_cull_active",
+  "ready": "ch28_cull_ready",
+  "claimed": "ch28_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 fray_mite 정확 id만."
+}

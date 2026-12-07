@@ -4,7 +4,7 @@
   "ko": "오늘의 풀림",
   "en": "Today's Loosening"
  },
- "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등. 3부 확장: 아틀라스 노드 4종 템플릿 추가(노드 잠금 플래그로 후보 제한). 4부 확장: 얽힘 바다 노드 5종 템플릿 추가. kill 대상 정리: tangle_mote/loom_warden은 전투 전용, 반복 퀘스트는 tangle_wisp/loom_shred로 교체(통합 결정).",
+ "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등. 3부 확장: 아틀라스 노드 4종 템플릿 추가(노드 잠금 플래그로 후보 제한). 4부 확장: 얽힘 바다 노드 5종 템플릿 추가. kill 대상 정리: tangle_mote/loom_warden은 전투 전용, 반복 퀘스트는 tangle_wisp/loom_shred로 교체(통합 결정). 5부 확장: 옆 옷감 노드 5종 템플릿 추가.",
  "unlock_flag": "world_mended",
  "selection": {
   "per_day": 3,
@@ -414,6 +414,111 @@
    "title": {
     "ko": "협곡의 얽힘",
     "en": "Canyon Tangle"
+   }
+  },
+  {
+   "id": "shore_mites",
+   "node": "fray_shore",
+   "tier": 5,
+   "giver": "gunner",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "fray_mite",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 250,
+    "exp": 210
+   },
+   "title": {
+    "ko": "해변의 마모",
+    "en": "Shore Fray"
+   }
+  },
+  {
+   "id": "quay_threads",
+   "node": "mirror_quay",
+   "tier": 5,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 3
+    }
+   ],
+   "reward": {
+    "gil": 250,
+    "exp": 210
+   },
+   "title": {
+    "ko": "부두의 마모",
+    "en": "Quay Fray"
+   }
+  },
+  {
+   "id": "marsh_mites",
+   "node": "fray_marsh",
+   "tier": 6,
+   "giver": "wanderer",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "fray_mite",
+     "need": 7
+    }
+   ],
+   "reward": {
+    "gil": 270,
+    "exp": 230
+   },
+   "title": {
+    "ko": "습지의 마모",
+    "en": "Marsh Fray"
+   }
+  },
+  {
+   "id": "atelier_bobbins",
+   "node": "twin_atelier",
+   "tier": 6,
+   "giver": "keeper",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 4
+    }
+   ],
+   "reward": {
+    "gil": 280,
+    "exp": 240
+   },
+   "title": {
+    "ko": "공방의 마모",
+    "en": "Atelier Fray"
+   }
+  },
+  {
+   "id": "arcade_mites",
+   "node": "seam_arcade",
+   "tier": 6,
+   "giver": "knight",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "fray_mite",
+     "need": 7
+    }
+   ],
+   "reward": {
+    "gil": 290,
+    "exp": 250
+   },
+   "title": {
+    "ko": "회랑의 마모",
+    "en": "Arcade Fray"
    }
   }
  ]

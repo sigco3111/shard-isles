@@ -1,0 +1,19 @@
+{
+ "id": "ch25_cache_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 이거면 충분해.",
+    "en": "All gathered. This is plenty."
+   }
+  }
+ ]
+}

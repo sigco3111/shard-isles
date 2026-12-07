@@ -1,0 +1,32 @@
+{
+ "id": "ch27_fray_marsh",
+ "chapter": "ch27",
+ "title": {
+  "ko": "마모 습지",
+  "en": "Fray Marsh"
+ },
+ "giver": "rio",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 8
+  },
+  {
+   "type": "reach",
+   "target": "marsh_touchpoint",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 460,
+  "exp": 400
+ },
+ "dialogue": {
+  "none": "ch27_rio_offer",
+  "active": "ch27_rio_active",
+  "ready": "ch27_rio_ready",
+  "claimed": "ch27_rio_claimed"
+ },
+ "note": "marsh_touchpoint는 fray_marsh 맵 zone id 제안. giver rio는 NPC(초상화 임시 apprentice). 수령 시 호스트가 ch27_quest_claimed 설정 → fray_marsh_lump."
+}

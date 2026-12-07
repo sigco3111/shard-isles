@@ -1,0 +1,27 @@
+{
+ "id": "ch25_side_cull",
+ "chapter": "ch25",
+ "title": {
+  "ko": "마모 해변 정리",
+  "en": "The Fray Shore Cull"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch25_cull_offer",
+  "active": "ch25_cull_active",
+  "ready": "ch25_cull_ready",
+  "claimed": "ch25_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 fray_mite 정확 id만."
+}

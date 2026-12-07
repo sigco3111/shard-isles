@@ -1,0 +1,28 @@
+{
+ "id": "ch27_soothed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "덩어리가 풀렸어. 두 세계의 실이 각자 제자리로.",
+    "en": "The lump unwound. Both worlds' threads went home."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이제 공방이야. 쌍둥이 공방. 원래 하나였던 곳.",
+    "en": "Now the ateliers. The twins. Once a single one."
+   }
+  }
+ ]
+}

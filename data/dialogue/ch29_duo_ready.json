@@ -1,0 +1,37 @@
+{
+ "id": "ch29_duo_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "중점에 섰어. 이제 심장으로.",
+    "en": "We're at the midpoint. Now, the heart."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "두 바늘, 한 솔기. 같이 놓는 거야.",
+    "en": "Two needles, one seam. Sewn together."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "준비됐어. 가자.",
+    "en": "Ready. Let's go."
+   }
+  }
+ ]
+}

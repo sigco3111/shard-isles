@@ -1,0 +1,23 @@
+{
+ "id": "mirror_quay_enter",
+ "skippable": true,
+ "note": "제안: mirror_quay 맵 이벤트 {\"id\":\"mirror_quay_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"quay_sighted\"]},\"script\":\"mirror_quay_enter\"}. 여기서만 quay_seen 설정. mirror_quay 노드 잠금 unlock.flags ['quay_sighted'], links ['fray_shore'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch26_quay_enter"
+  },
+  {
+   "type": "set",
+   "flag": "quay_seen"
+  }
+ ]
+}

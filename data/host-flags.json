@@ -53,6 +53,18 @@
   "ch22_quest_claimed",
   "ch23_quest_claimed",
   "ch24_quest_claimed",
-  "heart_gate_open"
+  "heart_gate_open",
+  "mites_swept",
+  "fray_fiber_taken",
+  "lump_soothed",
+  "golem_unwound",
+  "keeper_passed",
+  "avatar_unraveled",
+  "ch25_quest_claimed",
+  "ch26_quest_claimed",
+  "ch27_quest_claimed",
+  "ch28_quest_claimed",
+  "ch29_quest_claimed",
+  "ch30_quest_claimed"
  ]
 }

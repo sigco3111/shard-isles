@@ -1,0 +1,27 @@
+{
+ "id": "spool_golem",
+ "since": 28,
+ "name": "실패 골렘",
+ "sprite": "s_spool_golem",
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 4692,
+  "atk": 61,
+  "def": 42,
+  "mag": 40,
+  "mdef": 38,
+  "spd": 6
+ },
+ "skills": [
+  "seam_rend",
+  "unspool",
+  "knot_bind"
+ ],
+ "exp": 1232,
+ "gil": 784,
+ "boss": true
+}

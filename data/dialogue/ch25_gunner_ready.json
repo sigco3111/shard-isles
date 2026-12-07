@@ -1,0 +1,28 @@
+{
+ "id": "ch25_gunner_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "네 가닥 다 찾았네. 겹쳐 보면...",
+    "en": "All four. Overlay them and..."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모가 솔기에서 와. 두 세계 사이의 솔기가 닳았어.",
+    "en": "The fray comes from the seam. The seam between worlds wore out."
+   }
+  }
+ ]
+}

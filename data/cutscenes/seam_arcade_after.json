@@ -1,0 +1,15 @@
+{
+ "id": "seam_arcade_after",
+ "skippable": true,
+ "note": "제안: seam_arcade 맵 이벤트 {\"id\":\"seam_arcade_after\",\"anchor\":[회랑 중점],\"trigger\":{\"type\":\"flag\",\"flag\":\"keeper_passed\",\"once\":true},\"script\":\"seam_arcade_after\"}. 여기서만 seam_duo_ready 설정 → double_seam 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch29_duo_ready"
+  },
+  {
+   "type": "set",
+   "flag": "seam_duo_ready"
+  }
+ ]
+}

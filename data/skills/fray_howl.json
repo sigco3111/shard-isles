@@ -1,0 +1,12 @@
+{
+ "id": "fray_howl",
+ "name": "마모의 포효",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "poison",
+  "turns": 4
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch25_gunner_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "해변에 마모 벌레가 들끓어. 먼저 쓸어내자.",
+    "en": "Fray mites swarm the shore. Sweep them first."
+   }
+  }
+ ]
+}

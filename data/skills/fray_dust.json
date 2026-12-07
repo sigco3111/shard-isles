@@ -1,0 +1,8 @@
+{
+ "id": "fray_dust",
+ "name": "마모 가루날림",
+ "kind": "magic",
+ "power": 2.4,
+ "mp": 0,
+ "target": "all"
+}

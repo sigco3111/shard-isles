@@ -1,0 +1,294 @@
+{
+ "id": "mirror_quay",
+ "node": "mirror_quay",
+ "kind": "town",
+ "schema": 2,
+ "name": {
+  "ko": "거울 부두",
+  "en": "Mirror Quay"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 283,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "mirror",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "dock",
+   "type": "path",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "road",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "quay_square",
+   "type": "safe",
+   "rect": [
+    14,
+    11,
+    28,
+    21
+   ]
+  },
+  {
+   "id": "reflect_flats",
+   "type": "explore",
+   "rect": [
+    16,
+    3,
+    28,
+    9
+   ],
+   "note": "mirror-image shallows; side cull mites only",
+   "encounterGroup": "quay_mites"
+  },
+  {
+   "id": "quay_end",
+   "type": "safe",
+   "rect": [
+    30,
+    12,
+    38,
+    20
+   ],
+   "note": "pier end, Rio"
+  },
+  {
+   "id": "far_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "quay_square",
+   "to": "reflect_flats",
+   "rect": [
+    20,
+    8,
+    23,
+    12
+   ]
+  },
+  {
+   "from": "quay_square",
+   "to": "quay_end",
+   "rect": [
+    28,
+    15,
+    30,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_fray_shore",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_fray_marsh",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "rio",
+   "sprite": null,
+   "portrait": "apprentice",
+   "pos": [
+    34,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "dialogue": "ch26_rio",
+   "role": "quest_giver",
+   "note": "NPC only until playable decision; temp apprentice portrait. Part 5 draft from pack open-dependencies."
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_fray_shore",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "fray_shore",
+   "toMap": "fray_shore",
+   "toSpawn": "from_mirror_quay"
+  },
+  {
+   "id": "to_fray_marsh",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "fray_marsh",
+   "toMap": "fray_marsh",
+   "toSpawn": "from_mirror_quay",
+   "requiresHint": {
+    "flag": "quay_contact"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "mirror_spool_1",
+   "type": "pickup",
+   "pos": [
+    18,
+    5
+   ],
+   "item": "mirror_spool",
+   "count": 1,
+   "flag": "mirror_spool_1"
+  },
+  {
+   "id": "mirror_spool_2",
+   "type": "pickup",
+   "pos": [
+    21,
+    7
+   ],
+   "item": "mirror_spool",
+   "count": 1,
+   "flag": "mirror_spool_2"
+  },
+  {
+   "id": "mirror_spool_3",
+   "type": "pickup",
+   "pos": [
+    25,
+    5
+   ],
+   "item": "mirror_spool",
+   "count": 1,
+   "flag": "mirror_spool_3"
+  },
+  {
+   "id": "beacon_mirror_quay",
+   "type": "save_point",
+   "pos": [
+    22,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "mirror_quay_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "quay_sighted"
+    ]
+   },
+   "script": "mirror_quay_enter"
+  },
+  {
+   "id": "mirror_quay_rio",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch26_quest_claimed"
+    ]
+   },
+   "script": "mirror_quay_rio"
+  },
+  {
+   "id": "mirror_quay_after",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "quay_contact",
+    "once": true
+   },
+   "script": "mirror_quay_after"
+  }
+ ],
+ "encounters": {
+  "quay_mites": {
+   "rate": 0.35,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "fray_mite",
+     "fray_mite"
+    ],
+    [
+     "fray_mite",
+     "fray_mite",
+     "fray_mite"
+    ]
+   ]
+  }
+ }
+}

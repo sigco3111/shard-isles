@@ -1,0 +1,37 @@
+{
+ "id": "ch30_seam_enter",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "솔기의 심장. 여기가 두 세계가 이어진 자리야.",
+    "en": "The seam's heart. Where the two worlds join."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "닳은 실이 뭉쳐서 화신이 됐어. 마모 그 자체.",
+    "en": "Worn thread wadded into an avatar. The fray itself."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "우리가 놓는 솔기가 이 화신을 가라앉혀. 두 바늘로, 하나로.",
+    "en": "Our seam will soothe it. Two needles, as one."
+   }
+  }
+ ]
+}

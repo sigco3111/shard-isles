@@ -1,0 +1,19 @@
+{
+ "id": "ch30_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀린 실 4개를 모아 줘. 이중 솔기에 있어.",
+    "en": "Gather 4 loose thread. They're in the double seam."
+   }
+  }
+ ]
+}

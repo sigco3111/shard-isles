@@ -1,0 +1,27 @@
+{
+ "id": "ch27_side_cull",
+ "chapter": "ch27",
+ "title": {
+  "ko": "마모 습지 정리",
+  "en": "The Fray Marsh Cull"
+ },
+ "giver": "rio",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch27_cull_offer",
+  "active": "ch27_cull_active",
+  "ready": "ch27_cull_ready",
+  "claimed": "ch27_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 fray_mite 정확 id만."
+}

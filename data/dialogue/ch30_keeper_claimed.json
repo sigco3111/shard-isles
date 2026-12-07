@@ -1,0 +1,19 @@
+{
+ "id": "ch30_keeper_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "화신이 끝나면... 이중 솔기를 놓아. 우리 손으로.",
+    "en": "When the avatar falls, we sew the double seam. With our own hands."
+   }
+  }
+ ]
+}

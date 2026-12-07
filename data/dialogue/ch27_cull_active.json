@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cull_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 벌레는 안쪽에 몰려 있어.",
+    "en": "The fray mites cluster deeper in."
+   }
+  }
+ ]
+}

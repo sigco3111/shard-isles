@@ -1,0 +1,19 @@
+{
+ "id": "ch25_cache_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀린 실 3개를 모아 줘. 마모 해변에 있어.",
+    "en": "Gather 3 loose thread. They're in the fray shore."
+   }
+  }
+ ]
+}

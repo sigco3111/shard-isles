@@ -1,0 +1,28 @@
+{
+ "id": "ch27_rio_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 쓸었네. 접점이 보여.",
+    "en": "All swept. The touchpoint shows."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "손을 대면... 반대편이 느껴져.",
+    "en": "Touch it, and you feel the other side."
+   }
+  }
+ ]
+}

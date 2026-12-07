@@ -127,6 +127,17 @@
     20
    ],
    "encounterGroup": "boss"
+  },
+  {
+   "id": "shore_stair",
+   "type": "path",
+   "rect": [
+    20,
+    1,
+    24,
+    4
+   ],
+   "note": "north stair to the fray shore"
   }
  ],
  "connectors": [
@@ -173,6 +184,17 @@
     -1,
     0
    ]
+  },
+  {
+   "id": "from_fray_shore",
+   "pos": [
+    22,
+    5
+   ],
+   "facing": [
+    0,
+    1
+   ]
   }
  ],
  "npcs": [],
@@ -200,6 +222,20 @@
    "toSpawn": "from_starfell_cliff",
    "requiresHint": {
     "flag": "reeds_marked"
+   }
+  },
+  {
+   "id": "to_fray_shore",
+   "pos": [
+    22,
+    2
+   ],
+   "radius": 1.5,
+   "toNode": "fray_shore",
+   "toMap": "fray_shore",
+   "toSpawn": "from_starfell_cliff",
+   "requiresHint": {
+    "flag": "tangle_unbound"
    }
   }
  ],

@@ -1,0 +1,37 @@
+{
+ "id": "ch29_arcade_enter",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 회랑은 두 세계의 사이. 벽의 결이 양쪽으로 반대야.",
+    "en": "This arcade lies between the worlds. The walls' grain runs both ways."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이중 솔기는 혼자 못 놓아. 양쪽 바늘이 동시에 들어가야 해.",
+    "en": "The double seam can't be sewn alone. Both needles must enter at once."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "리오와 네가 짝이야. 호흡을 맞춰.",
+    "en": "You and Rio are the pair. Match your breath."
+   }
+  }
+ ]
+}

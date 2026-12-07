@@ -1,0 +1,15 @@
+{
+ "id": "fray_shore_after",
+ "skippable": true,
+ "note": "제안: fray_shore 맵 이벤트 {\"id\":\"fray_shore_after\",\"anchor\":[마모 자리],\"trigger\":{\"type\":\"flag\",\"flag\":\"mites_swept\",\"once\":true},\"script\":\"fray_shore_after\"}. 여기서만 quay_sighted 설정 → mirror_quay 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch25_sighted"
+  },
+  {
+   "type": "set",
+   "flag": "quay_sighted"
+  }
+ ]
+}
