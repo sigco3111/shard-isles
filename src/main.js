@@ -103,16 +103,19 @@ async function field() {
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
   game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
+  game.quest ??= { id: 'goblin', state: 'none', have: 0, need: 4 }; // none -> active -> ready -> claimed (kills drive progress, no errands)
   const SAVE = 'shard-isles-save-v1';
-  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
-  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv })); } catch {} };
+  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest })); } catch {} };
   window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
-  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (extra ? '\n' + extra : ''); }; showHud();
+  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + (extra ? '\n' + extra : ''); }; showHud();
   const rst = document.createElement('button'); rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
+  function questTalk() { const Q = game.quest; if (Q.state === 'none') { Q.state = 'active'; showHud('퀘스트 수락: 고블린 4마리 처치'); setTimeout(() => showHud(), 3500); } else if (Q.state === 'ready') { Q.state = 'claimed'; game.gil += 150; game.exp += 60; levelUp(); showHud('퀘스트 완료! 골드 150, EXP 60'); setTimeout(() => showHud(), 3500); } }
+  window.__quest = () => game.quest; window.__questTalk = questTalk;
   async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
   async function encounter() {
@@ -124,7 +127,7 @@ async function field() {
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
-    if (res.result === 'victory') { game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
+    if (res.result === 'victory') { if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; }); rst.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
@@ -159,7 +162,7 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { dialogue.start(n.npc); healAll(); } } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else { dialogue.start(n.npc); healAll(); if (n.npc.id === 'gunner') questTalk(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }
