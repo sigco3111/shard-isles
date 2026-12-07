@@ -206,7 +206,8 @@ async function field() {
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
 
   // ---- map events and cutscenes (data/cutscenes, map.events) ----
-  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; if (!game.flags.spire_trials_done && ['spire_trial_1_won', 'spire_trial_2_won', 'spire_trial_3_won'].every((x) => game.flags[x])) game.flags.spire_trials_done = 1; save(); queueMicrotask(flagEvents); queueMicrotask(qAll); };
+  let mapReady = false;
+  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; if (!game.flags.spire_trials_done && ['spire_trial_1_won', 'spire_trial_2_won', 'spire_trial_3_won'].every((x) => game.flags[x])) game.flags.spire_trials_done = 1; save(); queueMicrotask(() => { if (mapReady) { flagEvents(); qAll(); } }); };
   const flagOn = (f) => !!game.flags[f];
   let csRun = null, csQueue = [];
   const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;left:10px;top:8px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
@@ -263,7 +264,6 @@ async function field() {
       if (!builtMaps?.includes(ex.toMap)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud('이 길은 아직 열리지 않았다'); setTimeout(() => showHud(), 2500); } return; }
       if (ex.requiresHint?.flag && !flagOn(ex.requiresHint.flag)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud(ex.lockedHint?.[LANG] ?? '아직 길이 이어지지 않았다.'); setTimeout(() => showHud(), 2500); } return; }
       save(); const u = new URL(location.href); u.searchParams.delete('fresh'); u.searchParams.set('map', ex.toMap); u.searchParams.set('spawn', ex.toSpawn); inBattle = true; location.href = u.toString(); return; } }
-  let mapReady = false;
   function eventTick() { if (!mapReady || csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz); propTick(cx, cz); zoneTick(cx, cz);
     for (const ev of MAP.events ?? []) if (ev.trigger.type === 'enter' && !evDone(ev) && reqOk(ev) && Math.hypot(cx - ev.anchor[0], cz - ev.anchor[1]) <= 2.5) { runCutscene(ev.script); return; } }
   function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || (ev.trigger.target === 'huntress' && game.quest.state !== 'none')) return false; qNote('talk', n.mapId); runCutscene(ev.script); return true; }
