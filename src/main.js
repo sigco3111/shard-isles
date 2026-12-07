@@ -99,6 +99,23 @@ async function field() {
   const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); wz.root.position.set(3.2, groundAt(3.2, 0.2), 0.2); wz.setFacingWorld(-1, 0); scene.add(wz.root);
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
   actors.push(hero, wz, hu);
+  const fdata = await loadData(); let inBattle = false, foe = null;
+  async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
+  await spawnFoe();
+  async function encounter() {
+    inBattle = true; route = []; pendingNpc = null; marker.visible = false;
+    const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
+    orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5; placeCam();
+    const hide = [hero, wz, hu, foe]; hide.forEach((a) => { a.root.visible = false; });
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0' });
+    window.__battleRun = battleRun;
+    await battleRun.done; battleRun.dispose(); battleRun = null; window.__battleRun = null;
+    hide.forEach((a) => { a.root.visible = true; });
+    Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
+    scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; inBattle = false;
+    setTimeout(spawnFoe, 20000);
+  }
+  window.__encounter = encounter;
   const SPEED = 2.4, npcs = [wz, hu];
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '포수 소녀', portrait: 'gunner' };
   let route = [], pendingNpc = null;
@@ -118,6 +135,8 @@ async function field() {
   };
   function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); dialogue.start(n.npc); } }
   hero.tick = (dt) => {
+    if (inBattle) return;
+    if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }
     const [sx, sy] = inputVec(); const len = Math.hypot(sx, sy); const p = hero.root.position; let moving = false;
     if (len > 0.1 && !dialogue.open) { // optional WASD / stick: cancels tap route
       route = []; pendingNpc = null; marker.visible = false;
