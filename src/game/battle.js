@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createBattle, mulberry32, autoStep } from 'diorama-engine';
 import { AUTO, saveAuto, openAutoPanel } from './autoui.js';
 import { createFxPlayer, FX_SETTINGS, loadFx } from './fx.js';
+import { sfx, SFX, setSfx } from './sfx.js';
 import { createGpuFx, QUALITY, QUALITY_NAME } from './fxgpu.js';
 
 const L = (o) => (typeof o === 'string' ? o : o?.ko ?? '');
@@ -46,8 +47,9 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   const ab = btn('', () => { AUTO.on = !AUTO.on; saveAuto(); ab.textContent = AUTO.on ? '위임 켬' : '위임 끔'; ab.style.borderColor = AUTO.on ? '#ffd77a' : '#c8a24a'; if (!AUTO.on) { shownFor = null; menu.textContent = ''; } }, 'position:absolute;right:8px;top:58px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.95');
   const ob = btn('위임 설정', () => openAutoPanel(ui, units.filter((u) => u.side === 'ally'), () => { shownFor = null; }), 'position:absolute;right:8px;top:86px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85');
   ab.textContent = AUTO.on ? '위임 켬' : '위임 끔'; if (AUTO.on) ab.style.borderColor = '#ffd77a'; window.__auto = AUTO;
+  const sb = btn('', () => { setSfx(!SFX.on); sb.textContent = SFX.on ? '소리 켬' : '소리 끔'; sfx('click'); }, 'position:absolute;right:8px;top:114px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85'); sb.textContent = SFX.on ? '소리 켬' : '소리 끔'; window.__sfx = SFX;
   let autoAcc = 0;
-  ui.append(fl, bars, menu, banner, tg, ab, ob);
+  ui.append(fl, bars, menu, banner, tg, ab, ob, sb);
   const rowOf = new Map();
   for (const u of b.units.filter((x) => x.side === 'ally')) {
     const mk = (c) => { const o = div('height:6px;background:#00000088;border-radius:2px;overflow:hidden'), i = div(`height:100%;width:100%;background:${c}`); o.appendChild(i); return [o, i]; };
@@ -111,6 +113,9 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     if (e.t === 'heal' && e.src) later(150, () => { gpu.burst('holy', at(e.tgt, 0.3)); fxp.play('feather-burst', at(e.tgt, 0.5), { k: 0.8 }); });
     if (e.t === 'status' && e.on) later(150, () => fxp.play('mana-burst', at(e.tgt, 0.5), { k: 0.8 }));
     if (e.t === 'dmg' && e.src) later(200, () => hitFx(e.src, e.tgt, e.crit));
+    if (e.t === 'dmg') later(210, () => sfx(e.crit ? 'crit' : (lastAct[e.src]?.type === 'skill' || lastAct[e.src]?.type === 'limit') ? 'magic' : 'hit'));
+    if (e.t === 'heal') later(150, () => sfx('heal'));
+    if (e.t === 'ko') later(260, () => sfx('ko'));
     if (e.t === 'dmg') later(220, () => { burst(e.tgt, e.crit ? 0xffd24a : (b.byId.get(e.tgt).side === 'ally' ? 0xff6a5a : 0xffe9b0), e.crit ? 26 : 14, !!e.crit); float(e.tgt, (e.crit ? '! ' : '') + e.amount, e.crit ? '#ffd24a' : '#ffffff'); if (b.byId.get(e.tgt).hp > 0) play(e.tgt, 'hit', 0.3); });
     if (e.t === 'heal') later(150, () => float(e.tgt, '+' + e.amount, '#7dff9b'));
     if (e.t === 'miss') later(100, () => float(e.src, e.reason === 'flee' ? '도망 실패' : '실패', '#aaa'));
@@ -120,6 +125,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     if (e.t === 'end') later(900, () => finish(e.result));
   });
   function finish(result) {
+    sfx(result === 'victory' ? 'win' : result === 'defeat' ? 'lose' : 'click');
     menu.textContent = ''; banner.style.display = 'block';
     const r = b.rewards();
     banner.textContent = result === 'victory' ? `승리!  EXP ${r.exp}  골드 ${r.gil}` : result === 'fled' ? '도망쳤다' : '전멸...';
