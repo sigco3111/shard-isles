@@ -4,6 +4,7 @@ import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
 import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used, SHOP_UNLOCK } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
+import { showTitle } from './game/title.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 import { buildMapGrid, zoneAt, cellToWorld, worldToCell } from './game/maploader.js';
 
@@ -58,6 +59,7 @@ const topY = 15 * VS + 0.0; // approximate ground height near the path
 // ---- input: WASD/arrows + on-screen stick (bottom-left) ----
 const LANG = (q.get('lang') ?? (() => { try { return localStorage.getItem('shard-isles-lang'); } catch { return null; } })() ?? (navigator.language || 'ko').slice(0, 2)) === 'ko' ? 'ko' : 'en';
 if (LANG === 'en') enableEnglish();
+if (!location.search && !(() => { try { return sessionStorage.getItem('si-title'); } catch { return 1; } })()) showTitle({ lang: LANG, saveKey: 'shard-isles-save-v1', lastMapKey: LASTMAP_KEY });
 const dialogue = (() => {
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#0a0b0fe6;color:#f3ead2;border:1px solid #c8a24a;border-radius:2px;padding:10px 14px;font:16px/1.5 Galmuri11,sans-serif;z-index:5;touch-action:manipulation';
@@ -75,9 +77,9 @@ const dialogue = (() => {
     nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
     (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
   }
-  api.close = () => { api.open = false; box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = ''; const eq2 = document.getElementById('eqbtn'); if (eq2) eq2.style.display = ''; };
+  api.close = () => { api.open = false; document.body.classList.remove('indlg'); box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = ''; const eq2 = document.getElementById('eqbtn'); if (eq2) eq2.style.display = ''; };
   box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
-  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (npc.as && DAILY_SPK[npc.as]) { d.speaker = DAILY_SPK[npc.as][0]; d.portrait = DAILY_SPK[npc.as][1]; } if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
+  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (npc.as && DAILY_SPK[npc.as]) { d.speaker = DAILY_SPK[npc.as][0]; d.portrait = DAILY_SPK[npc.as][1]; } if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; document.body.classList.add('indlg'); box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
   api.showRun = (data, run) => { api.data = data; api.run = run; api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
   api.box = box; window.__dialogue = api; return api;
 })();
@@ -290,7 +292,8 @@ async function field() {
   if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
   const DAILY_NODE = {};
   if (MAP) { try { const rp = await (await fetch(`${import.meta.env.BASE_URL}data/story/repeatables.json`)).json(); const dt = new Date(); const ds = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`; let sd = +ds; const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }; const pool = [...rp.templates]; for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
-    for (const t of pool.slice(0, rp.selection?.per_day ?? 3)) { const id = `daily_${ds}_${t.id}`; QDEFS[id] = { id, chapter: 'daily', title: { ko: `오늘의 풀림: ${t.title?.ko ?? t.id}`, en: `Today's Loosening: ${t.title?.en ?? t.id}` }, giver: t.giver, steps: t.steps.map((s) => ({ ...s, target: s.target === 'seam_depths' ? 'rift_depths' : s.target })), reward: t.reward, dialogue: rp.dialogue }; DAILY_NODE[id] = t.node; } } catch {} }
+    let wn = new Map(); try { wn = new Map((await (await fetch(`${import.meta.env.BASE_URL}data/world/main.json`)).json()).nodes.map((n) => [n.id, n])); } catch {} const open_ = (t) => { const n = wn.get(t.node); return !n?.unlock?.flags || n.unlock.flags.every((f) => game.flags[f]); };
+    for (const t of pool.filter(open_).slice(0, rp.selection?.per_day ?? 3)) { const id = `daily_${ds}_${t.id}`; QDEFS[id] = { id, chapter: 'daily', title: { ko: `오늘의 풀림: ${t.title?.ko ?? t.id}`, en: `Today's Loosening: ${t.title?.en ?? t.id}` }, giver: t.giver, steps: t.steps.map((s) => ({ ...s, target: s.target === 'seam_depths' ? 'rift_depths' : s.target })), reward: t.reward, dialogue: rp.dialogue }; DAILY_NODE[id] = t.node; } } catch {} }
   const qOf = (id) => (game.qs[id] ??= { state: 'none', prog: [] });
   const qTitle = (d) => d.title?.[LANG] ?? d.title?.ko ?? d.id;
   const qDone = (d) => d.steps.filter((st, i) => st.type === 'fetch' ? (game.inv[st.target] ?? 0) >= (st.need ?? 1) : (qOf(d.id).prog[i] ?? 0) >= (st.need ?? 1)).length;
