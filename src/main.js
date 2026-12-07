@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { buildChunked, createSpriteActor } from 'diorama-engine';
+import { buildChunked, createSpriteActor, createOccluderMaterial } from 'diorama-engine';
 import { makeIsland, topAt } from './sample/island.js';
 
 const q = new URLSearchParams(location.search);
@@ -36,7 +36,8 @@ const setDist = (d) => { orbit.dist = Math.max(5, Math.min(24, d)); placeCam(); 
 window.__orbit = orbit; window.__placeCam = placeCam;
 
 const VS = 0.25, grid = makeIsland();
-const island = buildChunked(grid, { vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
+const occ = createOccluderMaterial();
+const island = buildChunked(grid, { material: occ.material, vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
 scene.add(island.group);
 const topY = 15 * VS + 0.0; // approximate ground height near the path
 
@@ -72,6 +73,7 @@ addEventListener('resize', resize); resize();
   renderer.setAnimationLoop((now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frames++; acc += dt;
     for (const a of actors) { a.tick?.(dt); a.update(dt, cam); }
+    occ.update(cam, actors.map((a) => a.root.position.clone().setY(a.root.position.y + 0.6)));
     renderer.render(scene, cam);
     if (acc > 1) { hud.textContent = `샤드 아일즈 · stage 1 sample (${mode}) · ${Math.round(frames / acc)}fps · draw ${renderer.info.render.calls} · tri ${renderer.info.render.triangles}`; frames = 0; acc = 0; }
   });
