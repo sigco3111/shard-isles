@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { createBattle, mulberry32, autoStep } from 'diorama-engine';
+import { createBattle, mulberry32, autoStep, withGear } from 'diorama-engine';
+import { GEAR } from './gear.js';
 import { AUTO, saveAuto, openAutoPanel } from './autoui.js';
 import { createFxPlayer, FX_SETTINGS, loadFx } from './fx.js';
 import { sfx, SFX, setSfx } from './sfx.js';
@@ -14,10 +15,10 @@ const btn = (txt, on, s = '') => { const b = css(document.createElement('button'
  * Sets up a battle in the current three scene. ctx: { scene, cam, canvas, sprite(id,opts), groundAt(x,z), actors:[], data, seed? }
  * Returns { battle, ui, done: Promise<result>, dispose() }
  */
-export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true, state = null, inv = null }) {
+export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true, state = null, inv = null, equipped = null }) {
   const { data, scene, cam } = ctx;
   const units = [];
-  party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: { ...c.stats }, skills: c.skills, limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
+  party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: withGear(c.stats, equipped?.[id], GEAR), skills: c.skills, limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
   foes.forEach((id, i) => { const e = data.enemies[id]; units.push({ id: `${id}${i}`, side: 'foe', name: e.name, stats: { ...e.stats }, elem: e.elem, skills: e.skills, exp: e.exp, gil: e.gil, sprite: e.sprite }); });
   if (state) for (const u of units) { const st = state[u.id]; if (st && u.side === 'ally' && st.lv > 1) { const k = 1 + 0.12 * (st.lv - 1); for (const key of ['hp', 'mp', 'atk', 'def', 'mag', 'mdef']) if (u.stats[key]) u.stats[key] = Math.round(u.stats[key] * k); } }
   const items = JSON.parse(JSON.stringify(data.items));

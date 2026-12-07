@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
 import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
+import { GEAR, SLOT_NAME, SLOTS, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
@@ -105,10 +106,11 @@ async function field() {
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
   game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
+  game.gear ??= initGear();
   game.quest ??= { id: 'goblin', state: 'none', have: 0, need: 4 }; // none -> active -> ready -> claimed (kills drive progress, no errands)
   const SAVE = 'shard-isles-save-v1';
-  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
-  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest })); } catch {} };
+  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; if (sv.gear) game.gear = sv.gear; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest, gear: game.gear })); } catch {} };
   window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
@@ -128,25 +130,50 @@ async function field() {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5 * Math.max(1, Math.min(3, 1.6 / (innerWidth / innerHeight))); placeCam();
-    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none';
-    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv });
+    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none'; eqb.style.display = 'none';
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
     if (res.result === 'victory') { if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
-    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = '';
+    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
     scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; inBattle = false;
     setTimeout(spawnFoe, 20000);
   }
   window.__encounter = encounter;
+  const partyUnits = () => ['apprentice', 'gunner', 'wanderer'].map((id) => ({ id, ...fdata.characters[id].stats, name: fdata.characters[id].name }));
+  const refreshParty = () => { for (const [id, u] of Object.entries(game.party)) { const c = fdata.characters[id]; if (!c) continue; const b = { hp: 0, mp: 0 }; for (const gid of Object.values(game.gear.equipped[id] ?? {})) { const g = GEAR[gid]; if (g) { b.hp += g.bonus.hp ?? 0; b.mp += g.bonus.mp ?? 0; } } const k = 1 + 0.12 * ((u.lv ?? game.lv) - 1); u.maxHp = Math.round((c.stats.hp + b.hp) * k); u.maxMp = Math.round(((c.stats.mp ?? 0) + b.mp) * k); u.hp = Math.min(u.hp, u.maxHp); u.mp = Math.min(u.mp, u.maxMp); } showHud(); };
+  let eqEl = null, eqGoal = 'balanced';
+  function openEquip() {
+    if (eqEl) { eqEl.remove(); eqEl = null; return; }
+    eqEl = document.createElement('div');
+    eqEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fee;border:1px solid #c8a24a;border-radius:2px;padding:12px;color:#fff;font:700 14px Galmuri11,sans-serif;width:min(92vw,420px);max-height:88vh;overflow:auto;z-index:20';
+    const draw = () => { eqEl.textContent = ''; const t = document.createElement('div'); t.textContent = '장비'; t.style.marginBottom = '6px'; eqEl.appendChild(t);
+      const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap';
+      const sel = document.createElement('select'); sel.style.cssText = 'background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit;padding:6px'; for (const [k, n] of [['balanced', '균형'], ['attack', '공격 중심'], ['defense', '방어 중심']]) { const o = document.createElement('option'); o.value = k; o.textContent = n; o.selected = k === eqGoal; sel.appendChild(o); } sel.onchange = () => { eqGoal = sel.value; };
+      const opt = document.createElement('button'); opt.textContent = '추천 장비로 한 번에'; opt.style.cssText = 'flex:1;padding:8px;border:1px solid #ffd77a;background:#2a2210;color:#fff;font:inherit;border-radius:2px'; opt.onclick = () => { autoEquip(game.gear, partyUnits(), eqGoal); refreshParty(); draw(); };
+      row.append(sel, opt); eqEl.appendChild(row);
+      for (const u of partyUnits()) { const box = document.createElement('div'); box.style.cssText = 'border:1px solid #c8a24a55;padding:6px;margin:6px 0'; const nm = document.createElement('div'); nm.textContent = u.name; box.appendChild(nm);
+        for (const slot of SLOTS) { const r = document.createElement('div'); r.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:13px'; const lb = document.createElement('span'); lb.textContent = SLOT_NAME[slot]; const s = document.createElement('select'); s.style.cssText = 'background:#1c1810;color:#fff;border:1px solid #fff4;font:inherit;font-size:13px;padding:5px;max-width:65%';
+          const cur = game.gear.equipped[u.id]?.[slot] ?? ''; const u2 = used(game.gear, u.id); const none = document.createElement('option'); none.value = ''; none.textContent = '없음'; s.appendChild(none);
+          for (const [gid, g] of Object.entries(GEAR)) { if (g.slot !== slot) continue; if ((game.gear.owned[gid] ?? 0) - (u2[gid] ?? 0) <= 0 && gid !== cur) continue; const o = document.createElement('option'); o.value = gid; o.textContent = `${g.name} ${describe(g)}`; o.selected = gid === cur; s.appendChild(o); }
+          s.onchange = () => { setSlot(game.gear, u.id, slot, s.value); refreshParty(); draw(); }; r.append(lb, s); box.appendChild(r); }
+        eqEl.appendChild(box); }
+      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { eqEl.remove(); eqEl = null; }; eqEl.appendChild(c); };
+    draw(); document.body.appendChild(eqEl);
+  }
+  window.__equip = { open: openEquip, auto: (g) => { autoEquip(game.gear, partyUnits(), g); refreshParty(); }, state: () => game.gear };
+  const eqb = document.createElement('button'); eqb.id = 'eqbtn'; eqb.textContent = '장비'; eqb.style.cssText = rst.style.cssText.replace(/bottom:\s*10px/, 'bottom: 86px'); eqb.onclick = openEquip; document.body.appendChild(eqb);
   let shopEl = null;
   function openShop() {
     if (shopEl) return; shopEl = document.createElement('div');
-    shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;z-index:20';
+    shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:20';
     const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
       for (const [id, it] of Object.entries(fdata.items)) { const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      const gt = document.createElement('div'); gt.textContent = '장비'; gt.style.cssText = 'margin:10px 0 2px;opacity:.8;font-size:13px'; shopEl.appendChild(gt);
+      for (const [id, g] of Object.entries(GEAR)) { const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
     draw(); document.body.appendChild(shopEl);
   }

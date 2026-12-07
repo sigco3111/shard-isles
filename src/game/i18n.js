@@ -9,6 +9,8 @@ const D = {
   '효과 높음': 'FX High', '효과 낮음': 'FX Low', '효과 끔': 'FX Off', '탭하여 계속': 'Tap to continue', '도망 실패': 'Escape failed', '도망쳤다': 'Escaped', '전멸...': 'Defeated...', '승리!': 'Victory!',
   '한계돌파: ': 'Limit: ', '한계돌파': 'Limit Break', '약점 우선': 'Weakness first', 'HP 낮은 적': 'Lowest HP foe', '낮은 적': 'Lowest HP foe', '높은 적': 'Highest HP foe', '위급할 때만': 'Emergency only', '위기일 때만': 'Emergency only', '필요할 때': 'When needed', '찰 때마다': 'When ready',
   '아껴 쓰기': 'Conserve', '쓰지 않기': 'Never', '마음껏': 'Free', '밀릴 때': 'When losing', '안 함': 'Never', '무작위': 'Random', '보통': 'Normal',
+  '수선 바늘': 'Sewing Needle', '황동 지팡이': 'Brass Staff', '덧댄 조끼': 'Patched Vest', '안개 망토': 'Mist Cloak', '바람 부적': 'Wind Charm', '샤드 부적': 'Shard Charm',
+  '추천 장비로 한 번에': 'Auto-equip best gear', '공격 중심': 'Attack focus', '방어 중심': 'Defense focus', '방어구': 'Armor', '무기': 'Weapon', '부적': 'Charm', '없음': 'None', '장비': 'Equipment', '공격+': 'ATK+', '마력+': 'MAG+', '방어+': 'DEF+', '마방+': 'MDEF+', '속도+': 'SPD+',
   '골드': 'Gold', '행상인': 'Merchant', '보유': 'Owned', '새 게임': 'New Game', '닫기': 'Close', '뒤로': 'Back', '공격': 'Attack', '기술': 'Skills', '아이템': 'Items', '방어': 'Defend', '도망': 'Flee', '대상': 'Target',
   '균형': 'Balanced', '절약': 'Frugal', '총력': 'All-out', '안전': 'Safe', '둔화': 'Slow', '가속': 'Haste', '해제:': 'End:', '실패': 'Failed', '독': 'Poison', '낮음': 'Low', '높음': 'High', 'MP 사용': 'MP use', '사용': 'Use', '효과': 'FX', '위임': 'Auto', '이음': 'Link', '이동 가능': 'Walkable',
 };
