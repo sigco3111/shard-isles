@@ -68,12 +68,16 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     if (u.limit >= 100) menu.appendChild(btn(`한계돌파: ${u.limitSkill?.name ?? ''}`, () => b.command({ type: 'limit' }), 'background:#6a2a6a;border-color:#ffb0f0'));
     menu.appendChild(btn('도망', () => { b.command({ type: 'flee' }); }, 'background:#3a2a2a'));
   };
+  // ---- hit sparks (own implementation; effect ideas from pixelfx/elements demos) ----
+  const sparks = [];
+  const burst = (id, color, n = 16, crit = false) => { const a = vis.get(id); if (!a) return; const pos = new Float32Array(n * 3), vel = []; const g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { pos.set([a.root.position.x, a.root.position.y + 0.6, a.root.position.z], i * 3); const th = Math.random() * Math.PI * 2, sp = (crit ? 3.2 : 2.2) * (0.5 + Math.random()); vel.push([Math.cos(th) * sp, 1.2 + Math.random() * 2.2, Math.sin(th) * sp]); } g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const m = new THREE.PointsMaterial({ color, size: crit ? 0.2 : 0.14, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); const pts = new THREE.Points(g, m); pts.frustumCulled = false; root.add(pts); sparks.push({ pts, vel, t: 0 }); };
+  const tickSparks = (dt) => { for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t += dt; const p = s.pts.geometry.attributes.position; for (let j = 0; j < s.vel.length; j++) { s.vel[j][1] -= 9 * dt; p.setXYZ(j, p.getX(j) + s.vel[j][0] * dt, p.getY(j) + s.vel[j][1] * dt, p.getZ(j) + s.vel[j][2] * dt); } p.needsUpdate = true; s.pts.material.opacity = Math.max(0, 1 - s.t / 0.7); if (s.t > 0.7) { root.remove(s.pts); s.pts.geometry.dispose(); s.pts.material.dispose(); sparks.splice(i, 1); } } };
   // ---- float text ----
   const float = (id, text, color) => { const a = vis.get(id); if (!a) return; floaters.push({ id, el: fl.appendChild(div(`position:absolute;font-weight:800;font-size:22px;color:${color};text-shadow:0 2px 4px #000;white-space:nowrap`, text)), t0: performance.now() }); };
   let resolveDone; const done = new Promise((r) => { resolveDone = r; });
   b.on((e) => {
     if (e.t === 'act') { const a = b.byId.get(e.src); const tgt = e.action.target; if (e.action.type === 'attack' || e.action.type === 'skill' || e.action.type === 'limit') { lunge(e.src, tgt ?? [...vis.keys()].find((k) => b.byId.get(k).side !== a.side)); play(e.src, 'attack', 0.55); } }
-    if (e.t === 'dmg') later(220, () => { float(e.tgt, (e.crit ? '! ' : '') + e.amount, e.crit ? '#ffd24a' : '#ffffff'); if (b.byId.get(e.tgt).hp > 0) play(e.tgt, 'hit', 0.3); });
+    if (e.t === 'dmg') later(220, () => { burst(e.tgt, e.crit ? 0xffd24a : (b.byId.get(e.tgt).side === 'ally' ? 0xff6a5a : 0xffe9b0), e.crit ? 26 : 14, !!e.crit); float(e.tgt, (e.crit ? '! ' : '') + e.amount, e.crit ? '#ffd24a' : '#ffffff'); if (b.byId.get(e.tgt).hp > 0) play(e.tgt, 'hit', 0.3); });
     if (e.t === 'heal') later(150, () => float(e.tgt, '+' + e.amount, '#7dff9b'));
     if (e.t === 'miss') later(100, () => float(e.src, e.reason === 'flee' ? '도망 실패' : '실패', '#aaa'));
     if (e.t === 'status') later(150, () => float(e.tgt, (e.on ? '' : '해제:') + ({ slow: '둔화', haste: '가속', poison: '독' }[e.status] ?? e.status), '#c0a0ff'));
@@ -91,6 +95,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   // ---- per-frame ----
   const v = new THREE.Vector3();
   function update(dt) {
+    tickSparks(dt);
     const now = performance.now(); b.tick(dt);
     for (let i = timers.length - 1; i >= 0; i--) if (now >= timers[i].at) { const t = timers.splice(i, 1)[0]; t.fn(); }
     for (const [id, a] of vis) {
