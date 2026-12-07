@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
 import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
+import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
 const q = new URLSearchParams(location.search);
@@ -47,6 +48,7 @@ const topY = 15 * VS + 0.0; // approximate ground height near the path
 
 // ---- input: WASD/arrows + on-screen stick (bottom-left) ----
 const LANG = (q.get('lang') ?? (() => { try { return localStorage.getItem('shard-isles-lang'); } catch { return null; } })() ?? (navigator.language || 'ko').slice(0, 2)) === 'ko' ? 'ko' : 'en';
+if (LANG === 'en') enableEnglish();
 const dialogue = (() => {
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#0a0b0fe6;color:#f3ead2;border:1px solid #c8a24a;border-radius:2px;padding:10px 14px;font:16px/1.5 Galmuri11,sans-serif;z-index:5;touch-action:manipulation';
@@ -112,7 +114,7 @@ async function field() {
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
   const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + (extra ? '\n' + extra : ''); }; showHud();
-  const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst); const lgb = document.createElement('button'); lgb.id = 'lgbtn'; lgb.textContent = LANG === 'ko' ? 'EN' : '한국어'; lgb.style.cssText = rst.style.cssText.replace('bottom:10px', 'bottom:48px'); lgb.onclick = () => { try { localStorage.setItem('shard-isles-lang', LANG === 'ko' ? 'en' : 'ko'); } catch {} location.href = location.pathname; }; document.body.appendChild(lgb);
+  const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst); const lgb = document.createElement('button'); lgb.id = 'lgbtn'; lgb.textContent = LANG === 'ko' ? 'EN' : '한국어'; lgb.style.cssText = rst.style.cssText.replace(/bottom:\s*10px/, 'bottom: 48px'); lgb.onclick = () => { try { localStorage.setItem('shard-isles-lang', LANG === 'ko' ? 'en' : 'ko'); } catch {} location.href = location.pathname; }; document.body.appendChild(lgb);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
   function questTalk() { const Q = game.quest;
     if (Q.state === 'none') { Q.state = 'active'; showHud(); return [['고블린이 길목을 막고 있어. 네 마리만 처치해 줘.', 'Goblins are blocking the road. Take down four.'], ['돌아오면 보상을 줄게.', 'Come back and I will reward you.']]; }
@@ -126,14 +128,14 @@ async function field() {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5 * Math.max(1, Math.min(3, 1.6 / (innerWidth / innerHeight))); placeCam();
-    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none';
+    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none';
     battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv });
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
     if (res.result === 'victory') { if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
-    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = '';
+    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
     scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; inBattle = false;
     setTimeout(spawnFoe, 20000);
