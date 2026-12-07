@@ -136,7 +136,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     const r = b.rewards();
     banner.textContent = result === 'victory' ? `승리!  EXP ${r.exp}  골드 ${r.gil}` : result === 'fled' ? '도망쳤다' : '전멸...';
     const sub = div('font-size:16px;font-weight:400;margin-top:8px;opacity:.8', '탭하여 계속'); banner.appendChild(sub);
-    banner.onclick = () => { banner.onclick = null; resolveDone({ result, rewards: r, party: b.units.filter((u) => u.side === 'ally').map((u) => ({ id: u.id, hp: u.hp, mp: u.mp })) }); };
+    const doneFn = () => { banner.onclick = null; ctx.canvas.removeEventListener('pointerup', doneFn); document.removeEventListener('pointerup', doneFn); resolveDone({ result, rewards: r, party: b.units.filter((u) => u.side === 'ally').map((u) => ({ id: u.id, hp: u.hp, mp: u.mp })) }); }; banner.onclick = doneFn; setTimeout(() => document.addEventListener('pointerup', doneFn), 400);
   }
   // ---- per-frame ----
   const v = new THREE.Vector3();

@@ -8,6 +8,10 @@ import { showTitle } from './game/title.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 import { buildMapGrid, zoneAt, cellToWorld, worldToCell } from './game/maploader.js';
 
+const TEST_KEYS = ['map', 'spawn', 'wait', 'seed', 'debug', 'scene', 'legacy', 'az', 'el', 'dist', 'stick', 'lang'];
+if (location.search && ![...new URLSearchParams(location.search).keys()].some((k) => TEST_KEYS.includes(k))) { location.replace(location.pathname); } // unknown/tracking params (fbclid, fresh, utm_*) -> clean URL with the title
+const BUILD = typeof __BUILD__ === 'string' ? __BUILD__ : 'dev';
+(async () => { try { const v = await (await fetch(`${import.meta.env.BASE_URL}version.json?t=${Date.now()}`, { cache: 'no-store' })).json(); if (v.build && v.build !== BUILD && BUILD !== 'dev' && sessionStorage.getItem('si-bv') !== v.build) { sessionStorage.setItem('si-bv', v.build); try { await fetch(location.pathname, { cache: 'reload' }); } catch {} location.reload(); } } catch {} })();
 const q = new URLSearchParams(location.search);
 const mode = q.get('scene') || 'field';
 const canvas = document.getElementById('cv');
@@ -22,7 +26,7 @@ sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16
 scene.add(sun);
 const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
 // free orbit: drag = azimuth/elevation, wheel/pinch = zoom (limits follow od-defense: el 15-70 deg)
-const orbit = { az: +(q.get('az') ?? 90), el: +(q.get('el') ?? (mode === 'battle' ? 24 : 30)), dist: +(q.get('dist') ?? (mode === 'battle' ? 10.5 : 13)), target: new THREE.Vector3(0, 3.6, 0) };
+const orbit = { az: +(q.get('az') ?? 90), el: +(q.get('el') ?? (mode === 'battle' ? 24 : 30)), dist: +(q.get('dist') ?? (mode === 'battle' ? 10.5 : (innerHeight > innerWidth ? 17 : 13))), target: new THREE.Vector3(0, 3.6, 0) };
 function placeCam() {
   const a = orbit.az * Math.PI / 180, e = orbit.el * Math.PI / 180;
   cam.position.set(orbit.target.x + Math.cos(a) * Math.cos(e) * orbit.dist, orbit.target.y + Math.sin(e) * orbit.dist, orbit.target.z + Math.sin(a) * Math.cos(e) * orbit.dist);
@@ -59,7 +63,7 @@ const topY = 15 * VS + 0.0; // approximate ground height near the path
 // ---- input: WASD/arrows + on-screen stick (bottom-left) ----
 const LANG = (q.get('lang') ?? (() => { try { return localStorage.getItem('shard-isles-lang'); } catch { return null; } })() ?? (navigator.language || 'ko').slice(0, 2)) === 'ko' ? 'ko' : 'en';
 if (LANG === 'en') enableEnglish();
-if (!location.search && !(() => { try { return sessionStorage.getItem('si-title'); } catch { return 1; } })()) showTitle({ lang: LANG, saveKey: 'shard-isles-save-v1', lastMapKey: LASTMAP_KEY });
+if (!location.search && !(() => { try { return sessionStorage.getItem('si-title'); } catch { return 1; } })()) showTitle({ lang: LANG, saveKey: 'shard-isles-save-v1', lastMapKey: LASTMAP_KEY, base: import.meta.env.BASE_URL, build: BUILD });
 const dialogue = (() => {
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:10px;display:none;gap:12px;align-items:flex-end;background:#0a0b0fe6;color:#f3ead2;border:1px solid #c8a24a;border-radius:2px;padding:10px 14px;font:16px/1.5 Galmuri11,sans-serif;z-index:5;touch-action:manipulation';
@@ -126,10 +130,10 @@ async function field() {
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre-line;max-width:calc(100vw - 20px)'; document.body.appendChild(hudG);
-  let qHud = () => '';
-  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + qHud() + (extra ? '\n' + extra : ''); }; showHud();
-  window.__showHud = () => showHud();
-  const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst); const lgb = document.createElement('button'); lgb.id = 'lgbtn'; lgb.textContent = LANG === 'ko' ? 'EN' : '한국어'; lgb.style.cssText = rst.style.cssText.replace(/bottom:\s*10px/, 'bottom: 48px'); lgb.onclick = () => { try { localStorage.setItem('shard-isles-lang', LANG === 'ko' ? 'en' : 'ko'); } catch {} location.href = location.pathname; }; document.body.appendChild(lgb);
+  let qHud = () => ''; let navHint = () => '';
+  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + qHud() + navHint() + (extra ? '\n' + extra : ''); }; showHud();
+  window.__showHud = () => showHud(); { const vb = document.createElement('div'); vb.id = 'verbadge'; vb.textContent = 'v' + BUILD; vb.style.cssText = 'position:fixed;left:6px;bottom:2px;font:10px Galmuri11,sans-serif;opacity:.45;color:#e8dcc0;z-index:4;pointer-events:none'; document.body.appendChild(vb); }
+  const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname; } }; document.body.appendChild(rst); const lgb = document.createElement('button'); lgb.id = 'lgbtn'; lgb.textContent = LANG === 'ko' ? 'EN' : '한국어'; lgb.style.cssText = rst.style.cssText.replace(/bottom:\s*10px/, 'bottom: 48px'); lgb.onclick = () => { try { localStorage.setItem('shard-isles-lang', LANG === 'ko' ? 'en' : 'ko'); } catch {} location.href = location.pathname; }; document.body.appendChild(lgb);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
   function questTalk() { const Q = game.quest;
     if (Q.state === 'none') { Q.state = 'active'; showHud(); return [['고블린이 길목을 막고 있어. 네 마리만 처치해 줘.', 'Goblins are blocking the road. Take down four.'], ['돌아오면 보상을 줄게.', 'Come back and I will reward you.']]; }
@@ -184,11 +188,12 @@ async function field() {
   function openShop() {
     if (shopEl) return; shopEl = document.createElement('div');
     shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:20';
-    const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
+    const closeShop = () => { shopEl?.remove(); shopEl = null; document.getElementById('shopbd')?.remove(); }; { const bd = document.createElement('div'); bd.id = 'shopbd'; bd.style.cssText = 'position:fixed;inset:0;z-index:19;background:#0006'; bd.onclick = closeShop; document.body.appendChild(bd); }
+    const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.cssText = 'margin-bottom:8px;position:sticky;top:-14px;background:#0a0b0f;padding:6px 0;z-index:1;display:flex;justify-content:space-between;align-items:center'; const xb = document.createElement('button'); xb.textContent = '✕ 닫기'; xb.style.cssText = 'padding:8px 12px;border:1px solid #c8a24a;background:#2a2210;color:#fff;font:inherit;border-radius:2px'; xb.onclick = closeShop; t.appendChild(xb); shopEl.appendChild(t);
       for (const [id, it] of Object.entries(fdata.items)) { if (!it.price || (SHOP_UNLOCK[id] && !game.flags[SHOP_UNLOCK[id]])) continue; const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const gt = document.createElement('div'); gt.textContent = '장비'; gt.style.cssText = 'margin:10px 0 2px;opacity:.8;font-size:13px'; shopEl.appendChild(gt);
       for (const [id, g] of Object.entries(GEAR)) { if (!g.price || (SHOP_UNLOCK[id] && !game.flags[SHOP_UNLOCK[id]])) continue; const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
-      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
+      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = closeShop; shopEl.appendChild(c); };
     draw(); document.body.appendChild(shopEl);
   }
   window.__shopOpen = () => !!shopEl;
@@ -279,7 +284,7 @@ async function field() {
     if (dialogue.open || shopEl || csRun) return;
     const r = canvas.getBoundingClientRect(); nd.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, cam);
     const nHit = ray.intersectObjects(npcs.map((n) => n.body), false)[0];
-    if (nHit) { const n = npcs.find((a) => a.body === nHit.object); pendingNpc = n; plan(n.root.position); marker.visible = false; if (!route.length) arrive(); return; }
+    const gHit0 = ray.intersectObjects(island.group.children, false)[0]; if (nHit && gHit0 && Math.hypot(gHit0.point.x - nHit.object.getWorldPosition(new THREE.Vector3()).x, gHit0.point.z - nHit.object.getWorldPosition(new THREE.Vector3()).z) > 1.0 && nHit.distance > gHit0.distance + 0.5) { /* ground tap in front of NPC wins */ } else if (nHit) { const n = npcs.find((a) => a.body === nHit.object); pendingNpc = n; plan(n.root.position); marker.visible = false; if (!route.length) arrive(); return; }
     pendingNpc = null;
     const gHit = ray.intersectObjects(island.group.children, false)[0]; if (!gHit) return;
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
@@ -300,6 +305,18 @@ async function field() {
   function qCheck(d) { const s = qOf(d.id); if (s.state !== 'active') return; if (qDone(d) === d.steps.length && (!d.ready_when_flag || flagOn(d.ready_when_flag))) { s.state = 'ready'; showHud(`퀘스트 완료: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); } }
   function qAll() { for (const d of Object.values(QDEFS)) qCheck(d); }
   function qNote(type, target, n = 1) { for (const d of Object.values(QDEFS)) { const s = qOf(d.id); if (s.state !== 'active') continue; d.steps.forEach((st, i) => { if (st.type === type && (st.target === target || (type === 'kill' && target.startsWith(st.target)))) s.prog[i] = (s.prog[i] ?? 0) + n; }); qCheck(d); } }
+  // ---- navigation hint: where to go for the current objective (HUD line + glowing exit beam)
+  let WG = null; try { WG = Object.fromEntries((await (await fetch(`${import.meta.env.BASE_URL}data/world/main.json`)).json()).nodes.map((n) => [n.id, { name: n.name, links: n.links.map((l) => (typeof l === 'string' ? l : l.to)) }])); } catch {}
+  const mapName = (id) => WG?.[id]?.name?.[LANG] ?? WG?.[id]?.name?.ko ?? id;
+  const beams = new Map(); if (MAP) for (const ex of MAP.exits ?? []) { const [x, z] = cellToWorld(MAP, ex.pos); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 2.2, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); m.position.set(x, groundAt(x, z) + 1.1, z); m.visible = false; scene.add(m); beams.set(ex.toMap, [...(beams.get(ex.toMap) ?? []), { m, ex }]); }
+  const objective = () => { // [destMapId, label] of the first open main objective
+    const Qg = game.quest; if (Qg.state === 'none' && !game.flags.mine_gate_seen) return null; if (Qg.state === 'active') return ['mine', '고블린 처치']; if (Qg.state === 'ready') return ['harbor', '사냥꾼 소녀에게 보고'];
+    const list = Object.values(QDEFS).filter((d) => ['active', 'ready'].includes(qOf(d.id).state) && !d._side); list.sort((a, b) => (/_side_|daily_/.test(a.id) ? 1 : 0) - (/_side_|daily_/.test(b.id) ? 1 : 0));
+    const d = list[0]; if (!d) return null; const dest = DAILY_NODE[d.id] ?? QMAPQ[d.id] ?? QMAP[d.chapter]; return dest ? [dest, qTitle(d)] : null; };
+  const nextHop = (from, to) => { if (!WG || from === to) return null; const prev = { [from]: null }; const qd = [from]; while (qd.length) { const c = qd.shift(); if (c === to) break; for (const n of WG[c]?.links ?? []) if (!(n in prev)) { prev[n] = c; qd.push(n); } } if (!(to in prev)) return null; let c = to; while (prev[c] !== from && prev[c] != null) c = prev[c]; return c; };
+  const dirName = (dx, dz) => (Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? '동쪽' : '서쪽') : (dz > 0 ? '남쪽' : '북쪽'));
+  navHint = () => { const o = objective(); for (const arr of beams.values()) for (const b of arr) b.m.visible = false; if (!o || !MAP) return ''; const [dest] = o; if (dest === MAP.id) return `\n→ 이 섬에서 진행: ${o[1]}`; const hop = nextHop(MAP.id, dest); if (!hop) return ''; const b = beams.get(hop)?.[0]; if (!b) return ''; b.m.visible = true; const c = worldToCell(MAP, hero.root.position.x, hero.root.position.z); return `\n→ ${mapName(dest)}: ${o[1]} (${dirName(b.ex.pos[0] - c[0], b.ex.pos[1] - c[1])} 출구${hop !== dest ? ' 경유 ' + mapName(hop) : ''})`; };
+  setInterval(() => { for (const arr of beams.values()) for (const b of arr) if (b.m.visible) b.m.material.opacity = 0.35 + 0.25 * Math.sin(performance.now() / 300); }, 100); setInterval(() => { if (!inBattle && !csRun) showHud(); }, 1500);
   qHud = () => Object.values(QDEFS).filter((d) => ['active', 'ready'].includes(qOf(d.id).state)).map((d) => `\n퀘스트 ${qTitle(d)} ${qOf(d.id).state === 'ready' ? '(보고)' : qDone(d) + '/' + d.steps.length}`).join('');
   let pendingQuest = null;
   dialogue.onNode = (nid) => { const d = pendingQuest; if (nid === 'accept' && d && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } };
@@ -370,7 +387,7 @@ async function field() {
     orbit.target.x += (p.x - orbit.target.x) * Math.min(1, dt * 6); orbit.target.z += (p.z - orbit.target.z) * Math.min(1, dt * 6); orbit.target.y += (p.y + 0.5 - orbit.target.y) * Math.min(1, dt * 6);
     placeCam();
   };
-  window.__hero = hero; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length; window.__plan = (x, z) => { plan({ x, y: groundAt(x, z), z }); return route.map((r) => [+r.x.toFixed(2), +r.z.toFixed(2)]); };
+  window.__hero = hero; window.__w2s = (x, z) => { const v = new THREE.Vector3(x, groundAt(x, z), z).project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length; window.__plan = (x, z) => { plan({ x, y: groundAt(x, z), z }); return route.map((r) => [+r.x.toFixed(2), +r.z.toFixed(2)]); };
   placeCam();
 }
 let battleRun = null;

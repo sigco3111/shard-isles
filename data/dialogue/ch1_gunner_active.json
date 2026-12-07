@@ -3,6 +3,6 @@
   "speaker": { "ko": "사냥꾼 소녀", "en": "Huntress Girl" },
   "start": "a",
   "nodes": [
-    { "id": "a", "expr": "neutral", "text": { "ko": "아직이야? 4마리, 잊지 마. 항구 주변에서 어슬렁거려.", "en": "Not yet? Four, remember. They skulk around the harbor." } }
+    { "id": "a", "expr": "neutral", "text": { "ko": "아직이야? 4마리, 잊지 마. 항구 길 동쪽 끝에서 북쪽 출구로 나가면 광맥 섬이야. 거기 고블린이 있어.", "en": "Not yet? Four, remember. Follow the harbor road east, then the north exit to the Lode Isle. They are in there." } }
   ]
 }
