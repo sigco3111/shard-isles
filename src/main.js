@@ -138,14 +138,14 @@ async function field() {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5 * Math.max(1, Math.min(3, 1.6 / (innerWidth / innerHeight))); placeCam();
-    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none'; eqb.style.display = 'none';
+    const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none'; eqb.style.display = 'none'; { const pb = document.getElementById('partybtn'); if (pb) pb.style.display = 'none'; }
     battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: game.active, foes: opts.foes ?? ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
     if (res.result === 'victory') { for (const f of opts.foes ?? []) qNote('kill', f); if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += (opts.foes ?? ['goblin', 'skeleton', 'goblin']).filter((f) => /^goblin/.test(f)).length; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
-    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
+    hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; { const pb = document.getElementById('partybtn'); if (pb) pb.style.display = ''; } lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
     if (foe) { scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; } inBattle = false;
     setTimeout(spawnFoe, 20000);
