@@ -1,0 +1,28 @@
+{
+ "id": "ch28_open",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "바틀이 돌아. 양쪽이 함께.",
+    "en": "The loom turns. Both sides, together."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이중 솔기의 바늘이 나왔어. 이걸 들고 회랑으로.",
+    "en": "The double-seam needle is forged. Carry it to the arcade."
+   }
+  }
+ ]
+}

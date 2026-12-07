@@ -1,0 +1,19 @@
+{
+ "id": "ch26_cache_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "거울 스풀 1개를 모아 줘. 거울 부두에 있어.",
+    "en": "Gather 1 mirror spool. They're in the mirror quay."
+   }
+  }
+ ]
+}

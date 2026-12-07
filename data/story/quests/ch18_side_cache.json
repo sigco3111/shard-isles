@@ -1,0 +1,27 @@
+{
+ "id": "ch18_side_cache",
+ "chapter": "ch18",
+ "title": {
+  "ko": "직조틀 수집",
+  "en": "The Loom Cache"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch18_cache_offer",
+  "active": "ch18_cache_active",
+  "ready": "ch18_cache_ready",
+  "claimed": "ch18_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

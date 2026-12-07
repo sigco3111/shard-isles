@@ -1,0 +1,21 @@
+{
+ "id": "twin_atelier_forge",
+ "skippable": true,
+ "note": "제안: twin_atelier 맵 이벤트 {\"id\":\"twin_atelier_forge\",\"anchor\":[바틀 앞],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch28_quest_claimed\"]},\"script\":\"twin_atelier_forge\"}. 승리 시 호스트가 winFlag 설정 → twin_atelier_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch28_golem_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "spool_golem"
+    ],
+    "winFlag": "golem_unwound"
+   }
+  }
+ ]
+}

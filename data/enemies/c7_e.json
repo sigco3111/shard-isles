@@ -1,0 +1,25 @@
+{
+ "id": "c7_e",
+ "since": 7,
+ "name": "갈매기 정령",
+ "sprite": "e_goblin_c7",
+ "stats": {
+  "hp": 82,
+  "atk": 24,
+  "def": 11,
+  "spd": 8,
+  "mag": 18,
+  "mdef": 11
+ },
+ "exp": 38,
+ "gil": 25,
+ "skills": [
+  "anchor_drop",
+  "squall"
+ ],
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ }
+}

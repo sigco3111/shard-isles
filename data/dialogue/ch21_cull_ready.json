@@ -1,0 +1,19 @@
+{
+ "id": "ch21_cull_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 침묵 시장가 한결 나아.",
+    "en": "All cleared. The hush bazaar breathes easier."
+   }
+  }
+ ]
+}

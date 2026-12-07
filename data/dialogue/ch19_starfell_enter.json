@@ -1,0 +1,37 @@
+{
+ "id": "ch19_starfell_enter",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "별이 떨어졌어! 벼랑에 박혔다고.",
+    "en": "A star fell! It's lodged in the cliff."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그런데 주변을 봐. 풀리는 게 아니라... 얽히고 있어.",
+    "en": "But look around. Not loosening... tangling."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "실들이 서로를 옭아매. 이런 건 처음이야.",
+    "en": "Threads strangle each other. Never seen this."
+   }
+  }
+ ]
+}

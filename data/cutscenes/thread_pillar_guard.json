@@ -1,0 +1,21 @@
+{
+ "id": "thread_pillar_guard",
+ "skippable": true,
+ "note": "제안: thread_pillar 맵 이벤트 {\"id\":\"thread_pillar_guard\",\"anchor\":[기둥 꼭대기],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch17_quest_claimed\"]},\"script\":\"thread_pillar_guard\"}. 승리 시 호스트가 winFlag 설정 → thread_pillar_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch17_guard_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "pillar_guard"
+    ],
+    "winFlag": "pillar_guard_down"
+   }
+  }
+ ]
+}

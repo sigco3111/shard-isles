@@ -1,0 +1,12 @@
+{
+ "id": "bone_rattle",
+ "name": "뼈 흔들기",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 3
+ }
+}

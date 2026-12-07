@@ -1,0 +1,27 @@
+{
+ "id": "ch29_side_cache",
+ "chapter": "ch29",
+ "title": {
+  "ko": "솔기 회랑 수집",
+  "en": "The Seam Arcade Cache"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "seam_chalk",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch29_cache_offer",
+  "active": "ch29_cache_active",
+  "ready": "ch29_cache_ready",
+  "claimed": "ch29_cache_claimed"
+ },
+ "note": "사이드: seam_chalk는 맵 전리품(맵 담당 배치)."
+}

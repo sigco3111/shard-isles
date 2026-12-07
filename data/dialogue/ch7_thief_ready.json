@@ -1,0 +1,28 @@
+{
+ "id": "ch7_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "셋 다 찍었어! 항로가 열렸어.",
+    "en": "All three logged! The route is open."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "자, 네 몫. 최고의 항해사에게 배운 거라고.",
+    "en": "Your share. Say you learned from the best navigator."
+   }
+  }
+ ]
+}

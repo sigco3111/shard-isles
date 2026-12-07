@@ -1,0 +1,32 @@
+{
+ "id": "ch29_seam_arcade",
+ "chapter": "ch29",
+ "title": {
+  "ko": "솔기 회랑",
+  "en": "Seam Arcade"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 8
+  },
+  {
+   "type": "reach",
+   "target": "arcade_midpoint",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 500,
+  "exp": 440
+ },
+ "dialogue": {
+  "none": "ch29_knight_offer",
+  "active": "ch29_knight_active",
+  "ready": "ch29_knight_ready",
+  "claimed": "ch29_knight_claimed"
+ },
+ "note": "arcade_midpoint는 seam_arcade 맵 zone id 제안. 수령 시 호스트가 ch29_quest_claimed 설정 → seam_arcade_guard."
+}

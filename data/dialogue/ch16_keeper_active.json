@@ -1,0 +1,19 @@
+{
+ "id": "ch16_keeper_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "파편은 어두운 층에 있어. 빛이 닿지 않는 곳일수록 많아.",
+    "en": "Shards lie in the dark layers. The less light, the more."
+   }
+  }
+ ]
+}

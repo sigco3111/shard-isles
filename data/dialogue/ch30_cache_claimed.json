@@ -1,0 +1,19 @@
+{
+ "id": "ch30_cache_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 잘 쓸게.",
+    "en": "Thank you. I'll put it to use."
+   }
+  }
+ ]
+}

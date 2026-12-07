@@ -1,0 +1,19 @@
+{
+ "id": "ch10_knight_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "직조 조각 넷. 시련 층에 부스러기가 떠다녀.",
+    "en": "Four loom shreds. Scraps drift about the trial floors."
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "warp_wastes_after",
+ "skippable": true,
+ "note": "제안: warp_wastes 맵 이벤트 {\"id\":\"warp_wastes_after\",\"anchor\":[황야 건너편 언덕],\"trigger\":{\"type\":\"flag\",\"flag\":\"storm_cut\",\"once\":true},\"script\":\"warp_wastes_after\"}. 여기서만 warp_crossed 설정 → cloth_canyon 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch22_crossed"
+  },
+  {
+   "type": "set",
+   "flag": "warp_crossed"
+  }
+ ]
+}

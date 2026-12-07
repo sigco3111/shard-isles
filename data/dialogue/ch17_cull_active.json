@@ -1,0 +1,19 @@
+{
+ "id": "ch17_cull_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀림의 새끼는 안쪽에 몰려 있어.",
+    "en": "The unravel spawn cluster deeper in."
+   }
+  }
+ ]
+}

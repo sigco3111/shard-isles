@@ -1,0 +1,19 @@
+{
+ "id": "ch16_cull_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "수정 껍데기는 안쪽에 몰려 있어.",
+    "en": "The crystal husks cluster deeper in."
+   }
+  }
+ ]
+}

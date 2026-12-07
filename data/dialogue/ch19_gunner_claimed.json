@@ -1,0 +1,19 @@
+{
+ "id": "ch19_gunner_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "조각 주변에 얽힘 알갱이들이 몰려. 먼저 정리하자.",
+    "en": "Tangle motes swarm the fragments. Clear them first."
+   }
+  }
+ ]
+}

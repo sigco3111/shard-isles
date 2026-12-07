@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cache_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "습지 솜는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Marsh down are easy to spot. They glint."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "seam_rend",
+ "name": "솔기 찢기",
+ "kind": "phys",
+ "power": 2.2,
+ "mp": 0,
+ "target": "all"
+}

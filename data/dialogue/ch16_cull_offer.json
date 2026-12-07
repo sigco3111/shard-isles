@@ -1,0 +1,19 @@
+{
+ "id": "ch16_cull_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "유리 심연에 수정 껍데기 5마리. 부탁해.",
+    "en": "Crystal husks in the glass abyss, 5 of them. Please."
+   }
+  }
+ ]
+}

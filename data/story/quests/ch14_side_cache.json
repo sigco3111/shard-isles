@@ -1,0 +1,27 @@
+{
+ "id": "ch14_side_cache",
+ "chapter": "ch14",
+ "title": {
+  "ko": "등대 곶 수집",
+  "en": "The Cape Cache"
+ },
+ "giver": "keeper_atlas",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "knot_glass",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch14_cache_offer",
+  "active": "ch14_cache_active",
+  "ready": "ch14_cache_ready",
+  "claimed": "ch14_cache_claimed"
+ },
+ "note": "사이드: knot_glass는 맵 전리품(맵 담당 배치)."
+}

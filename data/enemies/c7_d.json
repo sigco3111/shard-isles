@@ -1,0 +1,28 @@
+{
+ "id": "c7_d",
+ "since": 7,
+ "name": "닻 해골병",
+ "sprite": "e_skeleton_c7",
+ "stats": {
+  "hp": 106,
+  "atk": 22,
+  "def": 14,
+  "spd": 7,
+  "mag": 18,
+  "mdef": 11
+ },
+ "exp": 38,
+ "gil": 25,
+ "skills": [
+  "gale_slash",
+  "anchor_drop"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch22_noa_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 끊었네. 길이 보여.",
+    "en": "All cut. The path shows."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "건너편 언덕까지 가면, 협곡의 입구가 열려.",
+    "en": "Reach the far ridge and the canyon's mouth opens."
+   }
+  }
+ ]
+}

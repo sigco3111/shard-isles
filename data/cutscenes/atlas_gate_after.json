@@ -1,0 +1,15 @@
+{
+ "id": "atlas_gate_after",
+ "skippable": true,
+ "note": "제안: atlas_gate 맵 이벤트 {\"id\":\"atlas_gate_after\",\"anchor\":[등대 꼭대기],\"trigger\":{\"type\":\"flag\",\"flag\":\"reef_warden_down\",\"once\":true},\"script\":\"atlas_gate_after\"}. 여기서만 atlas_route_open 설정 → drowned_spire 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch14_route_open"
+  },
+  {
+   "type": "set",
+   "flag": "atlas_route_open"
+  }
+ ]
+}

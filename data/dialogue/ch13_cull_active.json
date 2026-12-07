@@ -1,0 +1,19 @@
+{
+ "id": "ch13_cull_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 스프라이트는 안쪽에 몰려 있어.",
+    "en": "The knot sprites cluster deeper in."
+   }
+  }
+ ]
+}

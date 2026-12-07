@@ -1,0 +1,432 @@
+{
+  "id": "sunken",
+  "node": "sunken",
+  "kind": "dungeon",
+  "schema": 2,
+  "name": {
+    "ko": "가라앉은 섬",
+    "en": "Sunken Isle"
+  },
+  "grid": {
+    "X": 48,
+    "Y": 24,
+    "Z": 32,
+    "vs": 0.25
+  },
+  "generator": {
+    "type": "isle",
+    "seed": 139,
+    "edge": 0.96,
+    "heightBase": 14,
+    "heightAmp": [
+      1.4,
+      1
+    ],
+    "palette": "deep",
+    "trees": {
+      "density": 0
+    },
+    "rockWalls": [
+      [
+        14,
+        6,
+        15,
+        9
+      ]
+    ],
+    "wallHeight": 2
+  },
+  "zones": [
+    {
+      "id": "entry",
+      "type": "safe",
+      "rect": [
+        2,
+        14,
+        9,
+        18
+      ]
+    },
+    {
+      "id": "shore",
+      "type": "path",
+      "rect": [
+        9,
+        15,
+        14,
+        17
+      ]
+    },
+    {
+      "id": "drowned_field",
+      "type": "combat",
+      "rect": [
+        14,
+        10,
+        26,
+        22
+      ],
+      "encounterGroup": "drowned"
+    },
+    {
+      "id": "nook_n",
+      "type": "explore",
+      "rect": [
+        16,
+        4,
+        26,
+        9
+      ],
+      "note": "memory fragment 1"
+    },
+    {
+      "id": "nook_s",
+      "type": "explore",
+      "rect": [
+        16,
+        23,
+        26,
+        27
+      ],
+      "note": "memory fragment 2"
+    },
+    {
+      "id": "path_b",
+      "type": "path",
+      "rect": [
+        26,
+        15,
+        31,
+        17
+      ]
+    },
+    {
+      "id": "drowned_ridge",
+      "type": "combat",
+      "rect": [
+        31,
+        11,
+        36,
+        21
+      ],
+      "encounterGroup": "drowned_2"
+    },
+    {
+      "id": "deep_hall",
+      "type": "explore",
+      "rect": [
+        36,
+        12,
+        44,
+        20
+      ],
+      "note": "memory fragment 3, no encounters"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "drowned_field",
+      "to": "nook_n",
+      "rect": [
+        19,
+        9,
+        22,
+        11
+      ]
+    },
+    {
+      "from": "drowned_field",
+      "to": "nook_s",
+      "rect": [
+        19,
+        22,
+        22,
+        24
+      ]
+    },
+    {
+      "from": "drowned_ridge",
+      "to": "deep_hall",
+      "rect": [
+        35,
+        15,
+        37,
+        17
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "id": "from_glassbloom",
+      "pos": [
+        6,
+        16
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "from_spire",
+      "pos": [
+        40,
+        19
+      ],
+      "facing": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "npcs": [],
+  "exits": [
+    {
+      "id": "to_glassbloom",
+      "pos": [
+        3,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "glassbloom",
+      "toMap": "glassbloom",
+      "toSpawn": "from_sunken"
+    },
+    {
+      "id": "to_spire",
+      "pos": [
+        44,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "spire",
+      "toMap": "spire",
+      "toSpawn": "from_sunken",
+      "requiresHint": {
+        "flag": "memory_recovered"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "memory_fragment_1",
+      "type": "fragment",
+      "pos": [
+        20,
+        6
+      ],
+      "item": "memory_fragment",
+      "count": 1,
+      "flag": "memory_fragment_1"
+    },
+    {
+      "id": "memory_fragment_2",
+      "type": "fragment",
+      "pos": [
+        20,
+        25
+      ],
+      "item": "memory_fragment",
+      "count": 1,
+      "flag": "memory_fragment_2"
+    },
+    {
+      "id": "memory_fragment_3",
+      "type": "fragment",
+      "pos": [
+        40,
+        16
+      ],
+      "item": "memory_fragment",
+      "count": 1,
+      "flag": "memory_fragment_3"
+    },
+    {
+      "id": "sunken_relic_1",
+      "type": "pickup",
+      "pos": [
+        18,
+        7
+      ],
+      "item": "sunken_relic",
+      "count": 1,
+      "flag": "sunken_relic_1"
+    },
+    {
+      "id": "sunken_relic_2",
+      "type": "pickup",
+      "pos": [
+        34,
+        13
+      ],
+      "item": "sunken_relic",
+      "count": 1,
+      "flag": "sunken_relic_2"
+    },
+    {
+      "id": "sunken_relic_3",
+      "type": "pickup",
+      "pos": [
+        34,
+        19
+      ],
+      "item": "sunken_relic",
+      "count": 1,
+      "flag": "sunken_relic_3"
+    },
+    {
+      "id": "sunken_relic_4",
+      "type": "pickup",
+      "pos": [
+        23,
+        25
+      ],
+      "item": "sunken_relic",
+      "count": 1,
+      "flag": "sunken_relic_4"
+    },
+    {
+      "id": "beacon_sunken",
+      "type": "save_point",
+      "pos": [
+        28,
+        16
+      ]
+    },
+    {
+      "id": "loose_1",
+      "type": "pickup",
+      "pos": [
+        14,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    },
+    {
+      "id": "loose_2",
+      "type": "pickup",
+      "pos": [
+        22,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    },
+    {
+      "id": "loose_3",
+      "type": "pickup",
+      "pos": [
+        30,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "sunken_enter",
+      "anchor": [
+        6,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true
+      },
+      "script": "sunken_enter"
+    },
+    {
+      "id": "sunken_echo_1",
+      "anchor": [
+        20,
+        6
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "sunken_enter_seen"
+        ]
+      },
+      "script": "sunken_echo_1"
+    },
+    {
+      "id": "sunken_echo_2",
+      "anchor": [
+        20,
+        25
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "sunken_enter_seen"
+        ]
+      },
+      "script": "sunken_echo_2"
+    },
+    {
+      "id": "sunken_echo_3",
+      "anchor": [
+        40,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "sunken_enter_seen"
+        ]
+      },
+      "script": "sunken_echo_3"
+    },
+    {
+      "id": "sunken_clear",
+      "anchor": [
+        6,
+        16
+      ],
+      "trigger": {
+        "type": "flag",
+        "flag": "memory_recovered"
+      },
+      "script": "sunken_clear"
+    }
+  ],
+  "encounters": {
+    "drowned": {
+      "rate": 0.4,
+      "steps": [
+        8,
+        16
+      ],
+      "groups": [
+        [
+          "drowned_void",
+          "drowned_void"
+        ],
+        [
+          "drowned_void",
+          "drowned_void",
+          "drowned_void"
+        ]
+      ]
+    },
+    "drowned_2": {
+      "rate": 0.45,
+      "steps": [
+        6,
+        12
+      ],
+      "groups": [
+        [
+          "drowned_void",
+          "drowned_void",
+          "drowned_void"
+        ]
+      ]
+    }
+  }
+}

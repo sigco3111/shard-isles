@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cull_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "공허 갈매기는 안쪽에 몰려 있어.",
+    "en": "The void gulls cluster deeper in."
+   }
+  }
+ ]
+}

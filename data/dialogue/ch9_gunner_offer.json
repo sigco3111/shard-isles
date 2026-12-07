@@ -1,0 +1,60 @@
+{
+ "id": "ch9_gunner_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "물에 잠긴 공백 여섯. 늪지에 숨어 있어.",
+    "en": "Six drowned voids. Hiding in the mire."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "정리해 줄래?",
+    "en": "Will you clear them?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "맡겨 주세요.",
+      "en": "Leave it to me."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "좋아. 물속 사냥은 처음이네.",
+    "en": "Good. First hunt in the water."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "늪은 기다리는 사이에도 넓어져.",
+    "en": "Mires spread while you wait."
+   }
+  }
+ ]
+}

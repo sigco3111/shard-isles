@@ -1,0 +1,19 @@
+{
+ "id": "ch11_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "세 번의 대화. 천천히.",
+    "en": "Three conversations. Slowly."
+   }
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "crystal_warden",
+ "since": 8,
+ "name": "결정 파수",
+ "sprite": "lm_mw_boss8",
+ "stats": {
+  "hp": 925,
+  "atk": 35,
+  "def": 15,
+  "mag": 25,
+  "mdef": 14,
+  "spd": 7
+ },
+ "elem": {
+  "weak": [
+   "lightning"
+  ],
+  "resist": [
+   "fire"
+  ]
+ },
+ "skills": [
+  "page_cut",
+  "dust_storm",
+  "ink_blot",
+  "void_pulse"
+ ],
+ "exp": 374,
+ "gil": 238,
+ "boss": true
+}

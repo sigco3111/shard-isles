@@ -1,0 +1,27 @@
+{
+ "id": "ch4_side_cache",
+ "chapter": "ch4",
+ "title": {
+  "ko": "봉인서고 수집",
+  "en": "The Seal Archive Cache"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "seal_thread",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch4_cache_offer",
+  "active": "ch4_cache_active",
+  "ready": "ch4_cache_ready",
+  "claimed": "ch4_cache_claimed"
+ },
+ "note": "사이드: seal_thread는 맵 전리품(맵 담당 배치)."
+}

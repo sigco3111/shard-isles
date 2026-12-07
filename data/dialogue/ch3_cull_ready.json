@@ -1,0 +1,19 @@
+{
+ "id": "ch3_cull_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 요새가 한결 나아.",
+    "en": "All cleared. The fort breathes easier."
+   }
+  }
+ ]
+}

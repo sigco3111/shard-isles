@@ -1,0 +1,8 @@
+{
+ "id": "prism_beam",
+ "name": "프리즘 광선",
+ "kind": "magic",
+ "power": 2.8,
+ "mp": 0,
+ "target": "one"
+}

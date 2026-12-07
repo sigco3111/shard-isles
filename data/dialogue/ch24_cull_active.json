@@ -1,0 +1,19 @@
+{
+ "id": "ch24_cull_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "날줄 임프는 안쪽에 몰려 있어.",
+    "en": "The warp imps cluster deeper in."
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch15_cull_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "물에 잠긴 자는 안쪽에 몰려 있어.",
+    "en": "The drowned ones cluster deeper in."
+   }
+  }
+ ]
+}

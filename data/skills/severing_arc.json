@@ -1,0 +1,8 @@
+{
+ "id": "severing_arc",
+ "name": "절단 호",
+ "kind": "phys",
+ "power": 2.4,
+ "mp": 0,
+ "target": "all"
+}

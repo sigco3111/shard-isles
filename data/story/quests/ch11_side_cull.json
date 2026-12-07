@@ -1,0 +1,27 @@
+{
+ "id": "ch11_side_cull",
+ "chapter": "ch11",
+ "title": {
+  "ko": "피난처 정리",
+  "en": "The Refuge Cull"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "unravel_spawn",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch11_cull_offer",
+  "active": "ch11_cull_active",
+  "ready": "ch11_cull_ready",
+  "claimed": "ch11_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 unravel_spawn 정확 id만."
+}

@@ -1,0 +1,23 @@
+{
+ "id": "c8_boss",
+ "since": 8,
+ "name": "봉인 서고지기",
+ "sprite": "lm_mw_boss8",
+ "stats": {
+  "hp": 973,
+  "atk": 35,
+  "def": 15,
+  "mag": 25,
+  "mdef": 14,
+  "spd": 7
+ },
+ "exp": 374,
+ "gil": 238,
+ "skills": [
+  "ink_blot",
+  "page_cut",
+  "dust_storm",
+  "void_pulse"
+ ],
+ "boss": true
+}

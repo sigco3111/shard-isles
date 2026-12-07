@@ -1,0 +1,19 @@
+{
+ "id": "goblin_chief",
+ "since": 2,
+ "name": "고블린 두목",
+ "sprite": "e_goblin",
+ "stats": {
+  "hp": 110,
+  "atk": 10,
+  "def": 5,
+  "spd": 6
+ },
+ "skills": [
+  "war_cry_smash",
+  "rock_throw"
+ ],
+ "exp": 90,
+ "gil": 80,
+ "boss": true
+}

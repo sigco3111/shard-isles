@@ -1,0 +1,27 @@
+{
+ "id": "ch30_side_cache",
+ "chapter": "ch30",
+ "title": {
+  "ko": "이중 솔기 수집",
+  "en": "The Double Seam Cache"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch30_cache_offer",
+  "active": "ch30_cache_active",
+  "ready": "ch30_cache_ready",
+  "claimed": "ch30_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

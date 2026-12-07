@@ -1,0 +1,28 @@
+{
+ "id": "ch12_loomdeep_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "옷감 아래. 모든 이음이 시작된 곳.",
+    "en": "Beneath the Garment. Where every seam began."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "최초의 이음이 저 아래 있어. 지금껏 본 어떤 풀림보다 깊이 풀려 있어.",
+    "en": "The First Seam lies below. Loosened deeper than anything we have seen."
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "ch15_drowned_spire",
+ "chapter": "ch15",
+ "title": {
+  "ko": "익사한 봉우리",
+  "en": "The Drowned Spire"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "drowned_void",
+   "need": 6
+  },
+  {
+   "type": "reach",
+   "target": "spire_choir",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 260,
+  "exp": 200
+ },
+ "dialogue": {
+  "none": "ch15_wanderer_offer",
+  "active": "ch15_wanderer_active",
+  "ready": "ch15_wanderer_ready",
+  "claimed": "ch15_wanderer_claimed"
+ },
+ "note": "spire_choir는 drowned_spire 맵 zone id 제안. 수령 시 호스트가 ch15_quest_claimed 설정 → drowned_spire_bell."
+}

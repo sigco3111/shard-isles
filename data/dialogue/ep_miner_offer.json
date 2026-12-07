@@ -1,0 +1,60 @@
+{
+ "id": "ep_miner_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "광맥은 울지만, 잔뼈들이 남았어. 다섯 마리만 정리하자.",
+    "en": "The lode hums, but leftover bones remain. Let us clear five."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "같이 갈 거지?",
+    "en": "With me?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "같이 가요.",
+      "en": "Together."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "내 방패가 앞을 막을게. 예전처럼.",
+    "en": "My shield holds the front. Like old times."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "갱도는 어두워. 준비하고 와.",
+    "en": "Shafts are dark. Prepare first."
+   }
+  }
+ ]
+}

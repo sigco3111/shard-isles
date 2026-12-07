@@ -1,0 +1,306 @@
+{
+ "id": "hush_bazaar",
+ "node": "hush_bazaar",
+ "kind": "town",
+ "schema": 2,
+ "name": {
+  "ko": "침묵 벼룩시장",
+  "en": "Hush Bazaar"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 257,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "bazaar",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "dock",
+   "type": "path",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "road",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "bazaar_square",
+   "type": "safe",
+   "rect": [
+    14,
+    11,
+    28,
+    21
+   ]
+  },
+  {
+   "id": "stall_row",
+   "type": "explore",
+   "rect": [
+    16,
+    3,
+    28,
+    9
+   ],
+   "note": "gesture-trade stalls, token relay",
+   "encounterGroup": "stall_wisps"
+  },
+  {
+   "id": "noa_corner",
+   "type": "safe",
+   "rect": [
+    30,
+    12,
+    38,
+    20
+   ],
+   "note": "knotwright Noa's workshop"
+  },
+  {
+   "id": "warp_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "bazaar_square",
+   "to": "stall_row",
+   "rect": [
+    20,
+    8,
+    23,
+    12
+   ]
+  },
+  {
+   "from": "bazaar_square",
+   "to": "noa_corner",
+   "rect": [
+    28,
+    15,
+    30,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_tangle_reeds",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_warp_wastes",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "knotwright_noa",
+   "sprite": null,
+   "portrait": "gunner",
+   "pos": [
+    24,
+    6
+   ],
+   "facing": [
+    -1,
+    0
+   ],
+   "dialogue": "ch21_noa",
+   "role": "quest_giver",
+   "note": "NPC only until playable decision; temp gunner portrait"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_tangle_reeds",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "tangle_reeds",
+   "toMap": "tangle_reeds",
+   "toSpawn": "from_hush_bazaar"
+  },
+  {
+   "id": "to_warp_wastes",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "warp_wastes",
+   "toMap": "warp_wastes",
+   "toSpawn": "from_hush_bazaar",
+   "requiresHint": {
+    "flag": "bazaar_open"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "hush_token_1",
+   "type": "pickup",
+   "pos": [
+    18,
+    5
+   ],
+   "item": "hush_token",
+   "count": 1,
+   "flag": "hush_token_1"
+  },
+  {
+   "id": "hush_token_2",
+   "type": "pickup",
+   "pos": [
+    25,
+    6
+   ],
+   "item": "hush_token",
+   "count": 1,
+   "flag": "hush_token_2"
+  },
+  {
+   "id": "knot_charm_1",
+   "type": "pickup",
+   "pos": [
+    22,
+    7
+   ],
+   "item": "knot_charm",
+   "count": 1,
+   "flag": "knot_charm_1"
+  },
+  {
+   "id": "knot_charm_2",
+   "type": "pickup",
+   "pos": [
+    21,
+    4
+   ],
+   "item": "knot_charm",
+   "count": 1,
+   "flag": "knot_charm_2"
+  },
+  {
+   "id": "beacon_hush_bazaar",
+   "type": "save_point",
+   "pos": [
+    22,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "hush_bazaar_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "reeds_loosened"
+    ]
+   },
+   "script": "hush_bazaar_enter"
+  },
+  {
+   "id": "hush_bazaar_noa",
+   "anchor": [
+    22,
+    6
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch21_quest_claimed"
+    ]
+   },
+   "script": "hush_bazaar_noa",
+   "note": "anchor = inner stall alley"
+  },
+  {
+   "id": "hush_bazaar_after",
+   "anchor": [
+    22,
+    6
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "bazaar_open",
+    "once": true
+   },
+   "script": "hush_bazaar_after"
+  }
+ ],
+ "encounters": {
+  "stall_wisps": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "tangle_wisp",
+     "tangle_wisp"
+    ],
+    [
+     "tangle_wisp",
+     "tangle_wisp",
+     "tangle_wisp"
+    ]
+   ]
+  }
+ }
+}

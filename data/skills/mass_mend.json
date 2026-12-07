@@ -1,0 +1,8 @@
+{
+ "id": "mass_mend",
+ "name": "합창 수선",
+ "kind": "heal",
+ "power": 2.2,
+ "mp": 14,
+ "target": "allies"
+}

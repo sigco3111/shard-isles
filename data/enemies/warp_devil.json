@@ -1,0 +1,27 @@
+{
+ "id": "warp_devil",
+ "since": 22,
+ "name": "날줄 악귀",
+ "sprite": "s_warp_devil",
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 3160,
+  "atk": 55,
+  "def": 35,
+  "mag": 36,
+  "mdef": 32,
+  "spd": 8
+ },
+ "skills": [
+  "strand_snap",
+  "warp_gust",
+  "knot_bind"
+ ],
+ "exp": 1012,
+ "gil": 644,
+ "boss": true
+}

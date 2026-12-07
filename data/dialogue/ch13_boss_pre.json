@@ -1,0 +1,28 @@
+{
+ "id": "ch13_boss_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "빛이 묶인 채로 떠 있어. 저건... 풀리지 못한 밤이야.",
+    "en": "Light floats, bound. That is... a night that never loosened."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "조심해. 매듭은 자르기 전까지 풀 수 없어.",
+    "en": "Careful. A knot won't loosen until it's cut."
+   }
+  }
+ ]
+}

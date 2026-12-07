@@ -1,0 +1,19 @@
+{
+ "id": "ch8_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "꽃잎 다섯. 부서지기 쉬우니 조심.",
+    "en": "Five petals. Handle with care."
+   }
+  }
+ ]
+}

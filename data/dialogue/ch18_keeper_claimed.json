@@ -1,0 +1,19 @@
+{
+ "id": "ch18_keeper_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "전투가 끝나면, 참바늘로 그를 이어 줘. 세계에.",
+    "en": "When the battle ends, mend him into the world. With the True Needle."
+   }
+  }
+ ]
+}

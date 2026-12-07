@@ -1,0 +1,19 @@
+{
+ "id": "ch12_gunner_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "여섯 마리. 심층 가는 길이야.",
+    "en": "Six. On the road down."
+   }
+  }
+ ]
+}

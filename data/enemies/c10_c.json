@@ -1,0 +1,26 @@
+{
+ "id": "c10_c",
+ "since": 10,
+ "name": "해체자의 사도",
+ "sprite": "e_skeleton_c10",
+ "stats": {
+  "hp": 272,
+  "atk": 30,
+  "def": 23,
+  "spd": 4
+ },
+ "exp": 58,
+ "gil": 38,
+ "skills": [
+  "cold_snip",
+  "severing_arc"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

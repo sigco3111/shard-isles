@@ -1,0 +1,37 @@
+{
+ "id": "ch24_noa_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심장의 방으로 가야 해. 문은 스승의 매듭으로 닫혀 있어.",
+    "en": "We must reach the heart's chamber. Its door is shut with my master's knot."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "내가 풀 수 있어. 내가 짰던 매듭이니까.",
+    "en": "I can loosen it. It is my knot, after all."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "함께 가 줘. 혼자서는... 손이 떨려.",
+    "en": "Come with me. Alone, my hands would shake."
+   }
+  }
+ ]
+}

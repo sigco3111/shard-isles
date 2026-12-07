@@ -1,0 +1,28 @@
+{
+ "id": "ch23_apprentice_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기억 옷감 네 폭을 모아 주세요. 협곡 곳곳에 있어요.",
+    "en": "Gather four memory swaths. They lie across the canyon."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고 협곡 바닥까지. 가장 오래된 옷감이 있어요.",
+    "en": "And down to the canyon floor. The oldest cloth lies there."
+   }
+  }
+ ]
+}

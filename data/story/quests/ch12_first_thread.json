@@ -1,0 +1,27 @@
+{
+ "id": "ch12_first_thread",
+ "chapter": "ch12",
+ "title": {
+  "ko": "최초의 실 조각",
+  "en": "Scraps of the First Thread"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "first_thread_scrap",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch12_thief_offer",
+  "active": "ch12_thief_active",
+  "ready": "ch12_thief_ready",
+  "claimed": "ch12_thief_claimed"
+ },
+ "note": "first_thread_scrap은 신규 아이템 제안."
+}

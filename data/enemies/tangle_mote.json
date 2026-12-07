@@ -1,0 +1,26 @@
+{
+ "id": "tangle_mote",
+ "since": 19,
+ "name": "얽힘 티끌",
+ "sprite": "s_tangle_mote",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 567,
+  "atk": 52,
+  "def": 27,
+  "spd": 9,
+  "mag": 52,
+  "mdef": 30
+ },
+ "skills": [
+  "tangle_squeeze",
+  "warp_gust"
+ ],
+ "exp": 200,
+ "gil": 128,
+ "boss": true
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch22_cache_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "날줄 가닥 2개를 모아 줘. 날줄 황야에 있어.",
+    "en": "Gather 2 warp strands. They're in the warp wastes."
+   }
+  }
+ ]
+}

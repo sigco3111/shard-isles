@@ -1,0 +1,19 @@
+{
+ "id": "ch4_cache_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "봉인 실는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Seal thread are easy to spot. They glint."
+   }
+  }
+ ]
+}

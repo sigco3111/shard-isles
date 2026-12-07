@@ -1,0 +1,19 @@
+{
+ "id": "ch10_weaver_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "참바늘을 들고 가게. 그리고... 사람을 기우는 일을 두려워 말게.",
+    "en": "Take the True Needle. And... do not fear mending people."
+   }
+  }
+ ]
+}

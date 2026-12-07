@@ -1,0 +1,19 @@
+{
+ "id": "ch5_keeper_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "공방 지킴이",
+  "en": "Atelier Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "세 올이 모였군. 이제 벼리는 일만 남았어.",
+    "en": "All three strands. Only the forging remains."
+   }
+  }
+ ]
+}

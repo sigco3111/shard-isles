@@ -1,0 +1,27 @@
+{
+ "id": "ch2_side_cull",
+ "chapter": "ch2",
+ "title": {
+  "ko": "광맥 정리",
+  "en": "The Mine Cull"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "skeleton",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch2_cull_offer",
+  "active": "ch2_cull_active",
+  "ready": "ch2_cull_ready",
+  "claimed": "ch2_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 skeleton 정확 id만."
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch11_miner_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "잔해 다섯 개. 가장자리 쪽이야.",
+    "en": "Five pieces. Along the edges."
+   }
+  }
+ ]
+}

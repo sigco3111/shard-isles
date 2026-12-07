@@ -1,0 +1,19 @@
+{
+ "id": "ch11_wanderer_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "네가 오늘 배운 게 진짜 수선이야.",
+    "en": "What you learned today is true mending."
+   }
+  }
+ ]
+}

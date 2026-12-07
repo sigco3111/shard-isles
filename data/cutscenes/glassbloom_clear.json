@@ -1,0 +1,23 @@
+{
+ "id": "glassbloom_clear",
+ "skippable": true,
+ "note": "제안: glassbloom 맵 이벤트 {\"id\":\"glassbloom_clear\",\"anchor\":[결정 광맥],\"trigger\":{\"type\":\"flag\",\"flag\":\"glass_warden_defeated\"},\"script\":\"glassbloom_clear\"}. glass_thread_taken은 sunken 해금 플래그.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch8_glassbloom_clear"
+  },
+  {
+   "type": "emit",
+   "name": "give_item",
+   "data": {
+    "item": "crystal_thread",
+    "count": 1
+   }
+  },
+  {
+   "type": "set",
+   "flag": "glass_thread_taken"
+  }
+ ]
+}

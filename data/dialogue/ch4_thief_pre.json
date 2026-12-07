@@ -1,0 +1,10 @@
+{
+  "id": "ch4_thief_pre", "portrait": "thief",
+  "speaker": { "ko": "항구 도적", "en": "Harbor Thief" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "smile", "text": { "ko": "어머, 손님? 여긴 풀린 것만 가져가는 게 예의야.", "en": "Oh, guests? Manners here: you only take what is already loose." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "봉인 실은 이미 풀려 있었다고. 난 그저 줍는 것뿐이야. ...라고 믿고 싶었어.", "en": "The seal-thread was already loose. I only pick things up. ...That is what I wanted to believe." }, "next": "c" },
+    { "id": "c", "expr": "surprised", "text": { "ko": "잠깐, 봉인의 파수들이... 너희가 아니라 나를 노리는 것 같아?!", "en": "Wait, the seal's wardens... they are after me, not you?!" } }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch12_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "풀림이 멈췄어... 이제 바늘만 남았어.",
+    "en": "The unraveling stopped... only the needle remains."
+   }
+  }
+ ]
+}

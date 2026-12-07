@@ -1,0 +1,28 @@
+{
+ "id": "ch16_keeper_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "유리 심연의 파편 다섯 조각을 가져와.",
+    "en": "Bring me five abyss shards from the glass deep."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "쪼개진 빛이 박힌 조각이야.",
+    "en": "Shards where the split light lodged."
+   }
+  }
+ ]
+}

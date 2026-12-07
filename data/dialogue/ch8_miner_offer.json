@@ -1,0 +1,60 @@
+{
+ "id": "ch8_miner_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "결정 광맥까지 길을 내자. 광부의 코가 실 냄새를 맡았어.",
+    "en": "Let us carve a path to the crystal vein. A miner's nose caught the thread's scent."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "같이 갈 거지?",
+    "en": "You are with me?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "같이 가요.",
+      "en": "Let's go."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "준비하고요.",
+      "en": "Let me prepare."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "내 방패가 길을 열게.",
+    "en": "My shield will open the way."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "광맥은 기다려도 결정은 자라. 서두르자.",
+    "en": "Lodes wait; crystals grow. Hurry."
+   }
+  }
+ ]
+}

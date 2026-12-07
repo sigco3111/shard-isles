@@ -1,0 +1,19 @@
+{
+ "id": "ch21_cache_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 부적 2개를 모아 줘. 침묵 시장에 있어.",
+    "en": "Gather 2 knot charms. They're in the hush bazaar."
+   }
+  }
+ ]
+}

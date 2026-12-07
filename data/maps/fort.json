@@ -1,0 +1,351 @@
+{
+ "id": "fort",
+ "node": "fort",
+ "kind": "town",
+ "schema": 2,
+ "name": {
+  "ko": "요새 섬",
+  "en": "Bastion Isle"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 41,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "stone",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "dock",
+   "type": "path",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "road",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    17,
+    17
+   ]
+  },
+  {
+   "id": "courtyard",
+   "type": "safe",
+   "rect": [
+    17,
+    11,
+    29,
+    21
+   ]
+  },
+  {
+   "id": "keep",
+   "type": "safe",
+   "rect": [
+    19,
+    5,
+    27,
+    10
+   ],
+   "note": "commander's keep"
+  },
+  {
+   "id": "barracks",
+   "type": "explore",
+   "rect": [
+    8,
+    20,
+    16,
+    25
+   ],
+   "note": "optional corner: thread + chest",
+   "encounterGroup": "barracks_goblins"
+  },
+  {
+   "id": "gate",
+   "type": "path",
+   "rect": [
+    29,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "fort_wall_inner",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    38,
+    21
+   ],
+   "encounterGroup": "incursion",
+   "note": "inner wall, void incursion arena (quest reach target)"
+  },
+  {
+   "id": "seal_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "courtyard",
+   "to": "keep",
+   "rect": [
+    22,
+    10,
+    24,
+    12
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_harbor",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_seal",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "commander",
+   "sprite": null,
+   "portrait": "commander",
+   "pos": [
+    23,
+    7
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "dialogue": "ch3_commander",
+   "role": "story",
+   "note": "no sprite/portrait yet; temp knight portrait"
+  },
+  {
+   "id": "knight",
+   "sprite": null,
+   "portrait": "knight",
+   "pos": [
+    21,
+    15
+   ],
+   "facing": [
+    1,
+    0
+   ],
+   "dialogue": "ch3_knight_offer",
+   "role": "quest_giver"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_harbor",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "harbor",
+   "toMap": "harbor",
+   "toSpawn": "from_fort"
+  },
+  {
+   "id": "to_seal",
+   "pos": [
+    43,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "seal",
+   "toMap": "seal",
+   "toSpawn": "from_fort",
+   "requiresHint": {
+    "flag": "seal_route_open"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "thread_fort",
+   "type": "thread",
+   "pos": [
+    12,
+    23
+   ],
+   "flag": "thread_fort"
+  },
+  {
+   "id": "chest_barracks",
+   "type": "chest",
+   "pos": [
+    10,
+    22
+   ],
+   "loot": {
+    "item": "potion",
+    "count": 2
+   },
+   "flag": "chest_fort_barracks"
+  },
+  {
+   "id": "supply_crate_1",
+   "type": "pickup",
+   "pos": [
+    13,
+    21
+   ],
+   "item": "supply_crate",
+   "count": 1,
+   "flag": "supply_crate_1"
+  },
+  {
+   "id": "supply_crate_2",
+   "type": "pickup",
+   "pos": [
+    15,
+    21
+   ],
+   "item": "supply_crate",
+   "count": 1,
+   "flag": "supply_crate_2"
+  },
+  {
+   "id": "beacon_fort",
+   "type": "save_point",
+   "pos": [
+    23,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "fort_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "fort_enter"
+  },
+  {
+   "id": "fort_commander",
+   "anchor": [
+    23,
+    7
+   ],
+   "trigger": {
+    "type": "talk",
+    "target": "commander"
+   },
+   "script": "fort_commander"
+  },
+  {
+   "id": "fort_incursion",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "commander_refused"
+    ]
+   },
+   "script": "fort_incursion"
+  },
+  {
+   "id": "fort_incursion_after",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "fort_incursion_won"
+   },
+   "script": "fort_incursion_after"
+  }
+ ],
+ "encounters": {
+  "incursion": {
+   "rate": 0,
+   "fixed": [
+    [
+     "void_sprite",
+     "void_sprite",
+     "skeleton"
+    ]
+   ],
+   "note": "scripted via emit start_battle; placeholder group"
+  },
+  "barracks_goblins": {
+   "rate": 0.35,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "goblin",
+     "goblin"
+    ],
+    [
+     "goblin",
+     "goblin",
+     "goblin"
+    ]
+   ]
+  }
+ }
+}

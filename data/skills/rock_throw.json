@@ -1,0 +1,8 @@
+{
+ "id": "rock_throw",
+ "name": "돌팔매",
+ "kind": "phys",
+ "power": 1.6,
+ "mp": 0,
+ "target": "one"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "ch7_gunner_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "공백새들이 돛을 쪼아. 여섯 마리만 떨궈줘.",
+    "en": "Void gulls are pecking the sail. Bring down six."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "사냥, 같이 할래?",
+    "en": "Care to hunt?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "맡겨 주세요.",
+      "en": "Leave it to me."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "역시! 돛은 소중하니까.",
+    "en": "Knew it! The sail is precious."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "돛이 찢기면 우리 다 헤엄이야... 하늘에서.",
+    "en": "If the sail tears, we all swim... in the sky."
+   }
+  }
+ ]
+}

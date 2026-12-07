@@ -1,0 +1,8 @@
+{
+ "id": "great_needle",
+ "name": "대바늘",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "핵심 아이템, 판매 불가. great_needle_forged 이후 지급. 장비 효과는 gear 제안(data/PROPOSALS-ch3-6.md) 참조."
+}

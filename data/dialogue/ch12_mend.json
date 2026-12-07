@@ -1,0 +1,55 @@
+{
+ "id": "ch12_mend",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "수선공 견습생",
+  "en": "Apprentice Repairer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "최초의 이음... 모든 올이 여기서 시작됐어.",
+    "en": "The First Seam... every thread started here."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "무섭지 않아. 바늘도, 실도, 손도, 모두 여기까지 함께 왔으니까.",
+    "en": "I am not afraid. Needle, thread, hands, all came this far together."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "천천히. 억지로 당기지 않고. 대지의 호흡에 맞춰서.",
+    "en": "Slowly. Without forcing. To the Land's breath."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "smile",
+   "text": {
+    "ko": "...기워졌어. 처음의 이음이, 다시 처음이 됐어.",
+    "en": "...It is mended. The First Seam is first once more."
+   },
+   "next": "e"
+  },
+  {
+   "id": "e",
+   "expr": "neutral",
+   "text": {
+    "ko": "이제 대지는 혼자 기워져 있지 않아. 기우는 사람들이 있어. 우리가 있어.",
+    "en": "Now the Land does not hang by one mending alone. There are menders. There is us."
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "id": "pillar_slam",
+ "name": "기둥 내려치기",
+ "kind": "phys",
+ "power": 2.7,
+ "mp": 0,
+ "target": "one"
+}

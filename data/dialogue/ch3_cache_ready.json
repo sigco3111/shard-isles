@@ -1,0 +1,19 @@
+{
+ "id": "ch3_cache_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 이거면 충분해.",
+    "en": "All gathered. This is plenty."
+   }
+  }
+ ]
+}

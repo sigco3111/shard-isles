@@ -1,0 +1,8 @@
+{
+  "id": "ch2_miner_claimed", "portrait": "miner",
+  "speaker": { "ko": "광부 방패수", "en": "Miner Shieldbearer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "이음석은 잘 챙겼지? 바늘 단련은 공방에서 해야 해. 옛 수선공들의 공방이 아직 어딘가에 떠 있대.", "en": "You kept the seamstone safe? Needle tempering needs the atelier. The old repairers' atelier still floats somewhere, they say." } }
+  ]
+}

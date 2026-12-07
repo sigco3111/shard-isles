@@ -1,0 +1,8 @@
+{
+  "id": "ch3_knight_active", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "지휘관은 회의실 쪽이야. 성벽 순찰은 안쪽 둘레를 따라가면 돼.", "en": "The commander is by the war room. For the wall patrol, follow the inner ring." } }
+  ]
+}

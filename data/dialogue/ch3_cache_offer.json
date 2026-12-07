@@ -1,0 +1,19 @@
+{
+ "id": "ch3_cache_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "보급 상자 2개를 모아 줘. 요새에 있어.",
+    "en": "Gather 2 supply crates. They're in the fort."
+   }
+  }
+ ]
+}

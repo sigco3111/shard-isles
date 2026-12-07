@@ -1,0 +1,19 @@
+{
+ "id": "ch17_cache_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기둥 실 2개를 모아 줘. 실 기둥에 있어.",
+    "en": "Gather 2 pillar thread. They're in the thread pillar."
+   }
+  }
+ ]
+}

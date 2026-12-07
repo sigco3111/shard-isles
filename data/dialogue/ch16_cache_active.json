@@ -1,0 +1,19 @@
+{
+ "id": "ch16_cache_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심연 파편는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Abyss shards are easy to spot. They glint."
+   }
+  }
+ ]
+}

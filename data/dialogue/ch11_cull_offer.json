@@ -1,0 +1,19 @@
+{
+ "id": "ch11_cull_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "피난처에 풀림의 새끼 4마리. 부탁해.",
+    "en": "Unravel spawn in the refuge, 4 of them. Please."
+   }
+  }
+ ]
+}

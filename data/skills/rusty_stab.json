@@ -1,0 +1,13 @@
+{
+ "id": "rusty_stab",
+ "name": "녹슨 칼날",
+ "kind": "phys",
+ "power": 1.4,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "poison",
+  "turns": 3,
+  "chance": 0.35
+ }
+}

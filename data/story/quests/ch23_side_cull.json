@@ -1,0 +1,27 @@
+{
+ "id": "ch23_side_cull",
+ "chapter": "ch23",
+ "title": {
+  "ko": "옷감 협곡 정리",
+  "en": "The Cloth Canyon Cull"
+ },
+ "giver": "apprentice",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "tangle_wisp",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch23_cull_offer",
+  "active": "ch23_cull_active",
+  "ready": "ch23_cull_ready",
+  "claimed": "ch23_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 tangle_wisp 정확 id만."
+}

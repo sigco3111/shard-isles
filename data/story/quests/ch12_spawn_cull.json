@@ -1,0 +1,27 @@
+{
+ "id": "ch12_spawn_cull",
+ "chapter": "ch12",
+ "title": {
+  "ko": "풀림의 그릇",
+  "en": "Spawn of the Unraveling"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "unravel_spawn",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch12_gunner_offer",
+  "active": "ch12_gunner_active",
+  "ready": "ch12_gunner_ready",
+  "claimed": "ch12_gunner_claimed"
+ },
+ "note": "unravel_spawn은 신규 적 제안. kill은 정확 id만."
+}

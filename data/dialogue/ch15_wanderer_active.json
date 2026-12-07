@@ -1,0 +1,19 @@
+{
+ "id": "ch15_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "물이 깊은 층일수록 노래가 가까워.",
+    "en": "The deeper the floor, the closer the song."
+   }
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ch17_settled",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기둥이 안정됐어. 하늘과 바다가 한 올로 이어졌어.",
+    "en": "The pillar is settled. Sky and sea joined in one strand."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "이제 남은 건... 직조틀뿐이야.",
+    "en": "All that's left is the Loom."
+   }
+  }
+ ]
+}

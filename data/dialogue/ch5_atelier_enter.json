@@ -1,0 +1,28 @@
+{
+ "id": "ch5_atelier_enter",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "공방 지킴이",
+  "en": "Atelier Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "오랜만의 손님이군. 공방의 불이 아직 꺼지지 않은 걸 보면, 대지도 아직 살고 싶은 모양이야.",
+    "en": "Guests, after so long. The atelier's fire still burns, so the Land must still wish to live."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "대바늘을 벼리러 왔다고? ...그래, 때가 됐군.",
+    "en": "Come to forge the Great Needle? ...So the time has come."
+   }
+  }
+ ]
+}

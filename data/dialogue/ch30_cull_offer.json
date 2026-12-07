@@ -1,0 +1,19 @@
+{
+ "id": "ch30_cull_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이중 솔기에 마모 벌레 6마리. 부탁해.",
+    "en": "Fray mites in the double seam, 6 of them. Please."
+   }
+  }
+ ]
+}

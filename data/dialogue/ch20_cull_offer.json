@@ -1,0 +1,19 @@
+{
+ "id": "ch20_cull_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "갈대밭에 얽힘 위습 6마리. 부탁해.",
+    "en": "Tangle wisps in the reeds, 6 of them. Please."
+   }
+  }
+ ]
+}

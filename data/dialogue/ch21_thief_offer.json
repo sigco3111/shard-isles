@@ -1,0 +1,28 @@
+{
+ "id": "ch21_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "침묵 토큰 두 개. 시장 상인들이 주는 신표야.",
+    "en": "Two hush tokens. Signs the market hands out."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그리고... 매듭장이를 찾아. 얽힘을 읽는 자래.",
+    "en": "And find the knotwright. One who reads the tangle."
+   }
+  }
+ ]
+}

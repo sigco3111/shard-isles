@@ -1,0 +1,19 @@
+{
+ "id": "ch18_keeper_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "직조틀은 나쁜 게 아니야. 오래됐을 뿐.",
+    "en": "The Loom is not wicked. Only old."
+   }
+  }
+ ]
+}

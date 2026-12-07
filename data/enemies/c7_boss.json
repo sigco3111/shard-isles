@@ -1,0 +1,23 @@
+{
+ "id": "c7_boss",
+ "since": 7,
+ "name": "폭풍 선장",
+ "sprite": "lm_mw_boss7",
+ "stats": {
+  "hp": 826,
+  "atk": 29,
+  "def": 13,
+  "mag": 21,
+  "mdef": 12,
+  "spd": 7
+ },
+ "exp": 308,
+ "gil": 196,
+ "skills": [
+  "gale_slash",
+  "anchor_drop",
+  "squall",
+  "void_pulse"
+ ],
+ "boss": true
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch19_cache_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 파편 3개를 모아 줘. 별 벼랑에 있어.",
+    "en": "Gather 3 star shards. They're in the starfell cliff."
+   }
+  }
+ ]
+}

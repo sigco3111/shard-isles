@@ -1,0 +1,28 @@
+{
+ "id": "ch18_dawn_loom",
+ "chapter": "ch18",
+ "title": {
+  "ko": "새벽 직조틀",
+  "en": "The Dawn Loom"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "loom_heart",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 400,
+  "exp": 350
+ },
+ "dialogue": {
+  "none": "ch18_keeper_offer",
+  "active": "ch18_keeper_active",
+  "ready": "ch18_keeper_ready",
+  "claimed": "ch18_keeper_claimed"
+ },
+ "note": "loom_heart는 dawn_loom 맵 zone id 제안. ready_when_flag loom_heart_open은 dawn_loom_enter 컷신에서 설정. 수령 시 호스트가 ch18_quest_claimed 설정 → dawn_loom_echo.",
+ "ready_when_flag": "loom_heart_open"
+}

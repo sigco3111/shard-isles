@@ -1,0 +1,28 @@
+{
+ "id": "ch12_first_seam",
+ "chapter": "ch12",
+ "title": {
+  "ko": "최초의 이음",
+  "en": "The First Seam"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "seam_depths",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 300,
+  "exp": 250
+ },
+ "dialogue": {
+  "none": "ch12_wanderer_offer",
+  "active": "ch12_wanderer_active",
+  "ready": "ch12_wanderer_ready",
+  "claimed": "ch12_wanderer_claimed"
+ },
+ "note": "seam_depths는 loomdeep 맵 zone id 제안. 보스 이후 ready.",
+ "ready_when_flag": "loomdeep_boss_defeated"
+}

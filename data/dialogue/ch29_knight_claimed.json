@@ -1,0 +1,19 @@
+{
+ "id": "ch29_knight_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "파수꾼을 지나야 해. 죽이는 게 아니라, 지나는 거야.",
+    "en": "We must pass the keeper. Not kill it. Pass it."
+   }
+  }
+ ]
+}

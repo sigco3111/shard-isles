@@ -1,0 +1,19 @@
+{
+ "id": "ch3_cache_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 잘 쓸게.",
+    "en": "Thank you. I'll put it to use."
+   }
+  }
+ ]
+}

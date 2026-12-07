@@ -1,0 +1,19 @@
+{
+ "id": "refuge_mend",
+ "skippable": true,
+ "note": "제안: refuge 맵 이벤트 {\"id\":\"refuge_mend\",\"anchor\":[해체자 위치],\"trigger\":{\"type\":\"flag\",\"flag\":\"ch11_quest_claimed\"},\"script\":\"refuge_mend\"}. 여기서만 unraveler_mended 설정. refuge 노드 잠금이 true_needle_forged이므로 이 시점에 둘 다 충족 → 결합 플래그 true_needle_ready도 함께 설정(통합 결정: 노드 잠금은 단일 flag만 지원).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch11_mend"
+  },
+  {
+   "type": "set",
+   "flag": "unraveler_mended"
+  },
+  {
+   "type": "set",
+   "flag": "true_needle_ready"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch11_mend_unraveler",
+ "chapter": "ch11",
+ "title": {
+  "ko": "사람을 기우는 일",
+  "en": "Mending a Person"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "talk",
+   "target": "unraveler",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 150
+ },
+ "dialogue": {
+  "none": "ch11_wanderer_offer",
+  "active": "ch11_wanderer_active",
+  "ready": "ch11_wanderer_ready",
+  "claimed": "ch11_wanderer_claimed"
+ },
+ "note": "talk 3회는 refuge_confession 이후의 반복 대화로 집계 제안. 수령 시 호스트가 ch11_quest_claimed 설정 → refuge_mend."
+}

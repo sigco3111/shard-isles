@@ -1,0 +1,28 @@
+{
+ "id": "ch9_echo_3",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "'기워진 것들이 다시 풀리는 걸 보라. 전부 거짓 이음이다.'",
+    "en": "'Watch the mended things loosen again. They are all false seams.'"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "여기서 해체자가 시작됐어. ...미움이 아니라 외로움으로.",
+    "en": "Here the Unraveler began. ...Not from hatred. From loneliness."
+   }
+  }
+ ]
+}

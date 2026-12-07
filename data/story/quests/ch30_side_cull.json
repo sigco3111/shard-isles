@@ -1,0 +1,27 @@
+{
+ "id": "ch30_side_cull",
+ "chapter": "ch30",
+ "title": {
+  "ko": "이중 솔기 정리",
+  "en": "The Double Seam Cull"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "fray_mite",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 170,
+  "exp": 130
+ },
+ "dialogue": {
+  "none": "ch30_cull_offer",
+  "active": "ch30_cull_active",
+  "ready": "ch30_cull_ready",
+  "claimed": "ch30_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 fray_mite 정확 id만."
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch26_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "말 걸어 봐. 우리가 솔기로 간다고.",
+    "en": "Talk to them. Tell them we go to the seam."
+   }
+  }
+ ]
+}

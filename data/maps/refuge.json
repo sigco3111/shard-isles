@@ -1,0 +1,320 @@
+{
+ "id": "refuge",
+ "node": "refuge",
+ "kind": "town",
+ "schema": 2,
+ "name": {
+  "ko": "해체자의 이음",
+  "en": "Unraveler's Seam"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 163,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "dusk",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "dock",
+   "type": "path",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "road",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "square",
+   "type": "safe",
+   "rect": [
+    14,
+    11,
+    28,
+    21
+   ]
+  },
+  {
+   "id": "rubble",
+   "type": "explore",
+   "rect": [
+    8,
+    20,
+    18,
+    26
+   ],
+   "note": "shard debris to clear, no combat",
+   "encounterGroup": "rubble_spawn"
+  },
+  {
+   "id": "hut",
+   "type": "safe",
+   "rect": [
+    30,
+    12,
+    38,
+    20
+   ]
+  },
+  {
+   "id": "seam_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "square",
+   "to": "hut",
+   "rect": [
+    28,
+    15,
+    30,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_spire",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_loomdeep",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "unraveler",
+   "sprite": null,
+   "portrait": "wanderer",
+   "pos": [
+    21,
+    13
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "dialogue": "ch11_confession",
+   "role": "story",
+   "note": "temp wanderer portrait"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_spire",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "spire",
+   "toMap": "spire",
+   "toSpawn": "from_refuge"
+  },
+  {
+   "id": "to_loomdeep",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "loomdeep",
+   "toMap": "loomdeep",
+   "toSpawn": "from_refuge",
+   "requiresHint": {
+    "flag": "true_needle_ready"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "shard_debris_1",
+   "type": "pickup",
+   "pos": [
+    10,
+    22
+   ],
+   "item": "shard_debris",
+   "count": 1,
+   "flag": "shard_debris_1"
+  },
+  {
+   "id": "shard_debris_2",
+   "type": "pickup",
+   "pos": [
+    12,
+    24
+   ],
+   "item": "shard_debris",
+   "count": 1,
+   "flag": "shard_debris_2"
+  },
+  {
+   "id": "shard_debris_3",
+   "type": "pickup",
+   "pos": [
+    14,
+    22
+   ],
+   "item": "shard_debris",
+   "count": 1,
+   "flag": "shard_debris_3"
+  },
+  {
+   "id": "shard_debris_4",
+   "type": "pickup",
+   "pos": [
+    16,
+    24
+   ],
+   "item": "shard_debris",
+   "count": 1,
+   "flag": "shard_debris_4"
+  },
+  {
+   "id": "shard_debris_5",
+   "type": "pickup",
+   "pos": [
+    16,
+    21
+   ],
+   "item": "shard_debris",
+   "count": 1,
+   "flag": "shard_debris_5"
+  },
+  {
+   "id": "loose_thread_1",
+   "type": "pickup",
+   "pos": [
+    12,
+    21
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_1"
+  },
+  {
+   "id": "loose_thread_2",
+   "type": "pickup",
+   "pos": [
+    9,
+    24
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_2"
+  },
+  {
+   "id": "beacon_refuge",
+   "type": "save_point",
+   "pos": [
+    24,
+    18
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "refuge_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "refuge_enter"
+  },
+  {
+   "id": "refuge_confession",
+   "anchor": [
+    21,
+    13
+   ],
+   "trigger": {
+    "type": "talk",
+    "target": "unraveler"
+   },
+   "script": "refuge_confession"
+  },
+  {
+   "id": "refuge_mend",
+   "anchor": [
+    21,
+    13
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "ch11_quest_claimed"
+   },
+   "script": "refuge_mend"
+  }
+ ],
+ "encounters": {
+  "rubble_spawn": {
+   "rate": 0.35,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "unravel_spawn",
+     "unravel_spawn"
+    ],
+    [
+     "unravel_spawn",
+     "unravel_spawn",
+     "unravel_spawn"
+    ]
+   ]
+  }
+ }
+}

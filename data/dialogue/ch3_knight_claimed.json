@@ -1,0 +1,8 @@
+{
+  "id": "ch3_knight_claimed", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "다음은 봉인 섬이야. 하늘길은... 그 '항구 도적'이 알 거야. 소문으로는.", "en": "Next, the seal isle. The sky route... the 'harbor thief' would know it. So the rumors say." } }
+  ]
+}

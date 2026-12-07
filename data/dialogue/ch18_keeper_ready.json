@@ -1,0 +1,28 @@
+{
+ "id": "ch18_keeper_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "심장이 열렸어. 잔영이 우릴 기다리고 있어.",
+    "en": "The heart is open. The Echo is waiting."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "바늘을 준비해. 마지막 솔기야.",
+    "en": "Ready your needle. The last seam."
+   }
+  }
+ ]
+}

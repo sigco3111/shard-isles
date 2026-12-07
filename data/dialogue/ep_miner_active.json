@@ -1,0 +1,19 @@
+{
+ "id": "ep_miner_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "남은 해골 다섯. 갱도 안쪽이야.",
+    "en": "Five skeletons left. Deep in the shafts."
+   }
+  }
+ ]
+}

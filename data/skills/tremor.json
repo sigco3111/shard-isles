@@ -1,0 +1,13 @@
+{
+ "id": "tremor",
+ "name": "진동",
+ "kind": "phys",
+ "power": 1.2,
+ "mp": 6,
+ "target": "all",
+ "status": {
+  "id": "slow",
+  "turns": 2,
+  "chance": 0.4
+ }
+}

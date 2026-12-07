@@ -1,0 +1,8 @@
+{
+ "id": "sunken_relic",
+ "name": "침몰 유품",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "ch9 사이드 fetch 재료. 판매 불가."
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch18_finale",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "직조틀의 잔영",
+  "en": "Echo of the Loom"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "...고맙다. 나는 이제, 옷감이 된다.",
+    "en": "...Thank you. I become the cloth now."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "하늘의 매듭이 풀린다. 저것들은... 별이 될 것이다.",
+    "en": "The sky's knots loosen. They will become stars."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "잇는 자들이여, 바다가 기억할 것이다.",
+    "en": "Menders, the sea will remember you."
+   }
+  }
+ ]
+}

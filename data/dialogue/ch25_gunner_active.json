@@ -1,0 +1,19 @@
+{
+ "id": "ch25_gunner_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "섬유는 파도가 밀어올린 자리에 있어.",
+    "en": "The fibers lie where the waves pushed in."
+   }
+  }
+ ]
+}

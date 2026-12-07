@@ -1,0 +1,19 @@
+{
+ "id": "ch13_cull_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 암초가 한결 나아.",
+    "en": "All cleared. The reef breathes easier."
+   }
+  }
+ ]
+}

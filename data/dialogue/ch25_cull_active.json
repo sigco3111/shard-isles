@@ -1,0 +1,19 @@
+{
+ "id": "ch25_cull_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모 벌레는 안쪽에 몰려 있어.",
+    "en": "The fray mites cluster deeper in."
+   }
+  }
+ ]
+}

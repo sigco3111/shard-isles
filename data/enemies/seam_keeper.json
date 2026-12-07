@@ -1,0 +1,22 @@
+{
+ "id": "seam_keeper",
+ "since": 29,
+ "name": "솔기지기",
+ "sprite": "s_seam_keeper",
+ "stats": {
+  "hp": 3131,
+  "atk": 60,
+  "def": 43,
+  "mag": 39,
+  "mdef": 39,
+  "spd": 8
+ },
+ "skills": [
+  "seam_rend",
+  "twin_knot",
+  "fray_howl"
+ ],
+ "exp": 1276,
+ "gil": 812,
+ "boss": true
+}

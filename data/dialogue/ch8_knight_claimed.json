@@ -1,0 +1,19 @@
+{
+ "id": "ch8_knight_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "허물은 정리됐어. 섬이 한결 가벼워 보여.",
+    "en": "Husks cleared. The isle looks lighter."
+   }
+  }
+ ]
+}

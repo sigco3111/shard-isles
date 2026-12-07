@@ -1,0 +1,27 @@
+{
+ "id": "ch3_side_cache",
+ "chapter": "ch3",
+ "title": {
+  "ko": "요새 수집",
+  "en": "The Fort Cache"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "supply_crate",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch3_cache_offer",
+  "active": "ch3_cache_active",
+  "ready": "ch3_cache_ready",
+  "claimed": "ch3_cache_claimed"
+ },
+ "note": "사이드: supply_crate는 맵 전리품(맵 담당 배치)."
+}

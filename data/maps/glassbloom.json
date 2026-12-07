@@ -1,0 +1,361 @@
+{
+ "id": "glassbloom",
+ "node": "glassbloom",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "유리 꽃밭 섬",
+  "en": "Glassbloom Isle"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 127,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "glass",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "husk_field",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "husks"
+  },
+  {
+   "id": "petal_meadow",
+   "type": "explore",
+   "rect": [
+    16,
+    3,
+    26,
+    8
+   ],
+   "note": "glass petals"
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "husk_ridge",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "husks_2"
+  },
+  {
+   "id": "crystal_vein",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss",
+   "note": "crystal vein: warden fight (quest reach target)"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "husk_field",
+   "to": "petal_meadow",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "husk_ridge",
+   "to": "crystal_vein",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_routes",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_sunken",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_routes",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "routes",
+   "toMap": "routes",
+   "toSpawn": "from_glassbloom"
+  },
+  {
+   "id": "to_sunken",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "sunken",
+   "toMap": "sunken",
+   "toSpawn": "from_glassbloom",
+   "requiresHint": {
+    "flag": "glass_thread_taken"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "glass_petal_1",
+   "type": "pickup",
+   "pos": [
+    18,
+    5
+   ],
+   "item": "glass_petal",
+   "count": 1,
+   "flag": "glass_petal_1"
+  },
+  {
+   "id": "glass_petal_2",
+   "type": "pickup",
+   "pos": [
+    20,
+    6
+   ],
+   "item": "glass_petal",
+   "count": 1,
+   "flag": "glass_petal_2"
+  },
+  {
+   "id": "glass_petal_3",
+   "type": "pickup",
+   "pos": [
+    22,
+    5
+   ],
+   "item": "glass_petal",
+   "count": 1,
+   "flag": "glass_petal_3"
+  },
+  {
+   "id": "glass_petal_4",
+   "type": "pickup",
+   "pos": [
+    24,
+    6
+   ],
+   "item": "glass_petal",
+   "count": 1,
+   "flag": "glass_petal_4"
+  },
+  {
+   "id": "glass_petal_5",
+   "type": "pickup",
+   "pos": [
+    25,
+    4
+   ],
+   "item": "glass_petal",
+   "count": 1,
+   "flag": "glass_petal_5"
+  },
+  {
+   "id": "chest_petals",
+   "type": "chest",
+   "pos": [
+    17,
+    7
+   ],
+   "loot": {
+    "item": "potion",
+    "count": 3
+   },
+   "flag": "chest_glass_petals"
+  },
+  {
+   "id": "beacon_glass",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "glassbloom_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "glassbloom_enter"
+  },
+  {
+   "id": "glassbloom_warden",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "glassbloom_enter_seen"
+    ]
+   },
+   "script": "glassbloom_warden"
+  },
+  {
+   "id": "glassbloom_clear",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "glass_warden_defeated"
+   },
+   "script": "glassbloom_clear"
+  }
+ ],
+ "encounters": {
+  "husks": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "crystal_husk",
+     "crystal_husk"
+    ],
+    [
+     "crystal_husk",
+     "crystal_husk",
+     "crystal_husk"
+    ]
+   ]
+  },
+  "husks_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "crystal_husk",
+     "crystal_husk",
+     "crystal_husk"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "crystal_husk",
+     "crystal_husk",
+     "void_sprite"
+    ]
+   ],
+   "winFlag": "glass_warden_defeated",
+   "note": "placeholder; boss id from content owner"
+  }
+ }
+}

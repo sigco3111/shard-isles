@@ -1,0 +1,8 @@
+{
+ "id": "shard_debris",
+ "name": "샤드 잔해",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "ch11 사이드 fetch 재료(무전투 챕터). 판매 불가."
+}

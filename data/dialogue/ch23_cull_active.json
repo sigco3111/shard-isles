@@ -1,0 +1,19 @@
+{
+ "id": "ch23_cull_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "얽힘 위습는 안쪽에 몰려 있어.",
+    "en": "The tangle wisps cluster deeper in."
+   }
+  }
+ ]
+}

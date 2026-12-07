@@ -1,0 +1,37 @@
+{
+ "id": "ch7_chart_routes",
+ "chapter": "ch7",
+ "title": {
+  "ko": "항로 측량",
+  "en": "Charting the Route"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "waypoint_a",
+   "need": 1
+  },
+  {
+   "type": "reach",
+   "target": "waypoint_b",
+   "need": 1
+  },
+  {
+   "type": "reach",
+   "target": "waypoint_c",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch7_thief_offer",
+  "active": "ch7_thief_active",
+  "ready": "ch7_thief_ready",
+  "claimed": "ch7_thief_claimed"
+ },
+ "note": "waypoint_a/b/c는 routes 맵 zone/앵커 id 제안. 수령 시 호스트가 ch7_quest_claimed 설정 → routes_charted 컷신."
+}

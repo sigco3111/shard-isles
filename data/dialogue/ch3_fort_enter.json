@@ -1,0 +1,9 @@
+{
+  "id": "ch3_fort_enter", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "요새 섬. 대지의 이음을 힘으로 지키겠다는 사람들의 섬이야.", "en": "Bastion Isle. Home of those who would guard the Land's seams by force." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "공기가 팽팽해. 이음보다 사람 쪽이 더 잡아당겨져 있어.", "en": "The air is taut. The people pull tighter than the seams here." } }
+  ]
+}

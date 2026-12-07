@@ -1,0 +1,28 @@
+{
+ "id": "ch22_storm_pre",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 폭풍은 실의 소용돌이야. 얽힘이 걷는 모습.",
+    "en": "That storm is a vortex of thread. The tangle walking."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "가운데를 꿰뚫어. 소용돌이의 눈은 비어 있어.",
+    "en": "Pierce its middle. The vortex's eye is hollow."
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch5_side_cull",
+ "chapter": "ch5",
+ "title": {
+  "ko": "공방 정리",
+  "en": "The Atelier Cull"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_sprite",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch5_cull_offer",
+  "active": "ch5_cull_active",
+  "ready": "ch5_cull_ready",
+  "claimed": "ch5_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 void_sprite 정확 id만."
+}

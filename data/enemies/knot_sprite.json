@@ -1,0 +1,25 @@
+{
+ "id": "knot_sprite",
+ "since": 13,
+ "name": "매듭 정령",
+ "sprite": "s_knot_sprite",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 100,
+  "atk": 19,
+  "def": 19,
+  "spd": 9,
+  "mag": 19,
+  "mdef": 21
+ },
+ "skills": [
+  "star_flare",
+  "knot_pull"
+ ],
+ "exp": 71,
+ "gil": 46
+}

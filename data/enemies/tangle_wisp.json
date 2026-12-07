@@ -1,0 +1,25 @@
+{
+ "id": "tangle_wisp",
+ "since": 20,
+ "name": "얽힘 실먼지",
+ "sprite": "s_tangle_wisp",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 150,
+  "atk": 28,
+  "def": 20,
+  "spd": 9,
+  "mag": 26,
+  "mdef": 22
+ },
+ "skills": [
+  "tangle_squeeze",
+  "warp_gust"
+ ],
+ "exp": 60,
+ "gil": 40
+}

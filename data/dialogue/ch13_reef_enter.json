@@ -1,0 +1,46 @@
+{
+ "id": "ch13_reef_enter",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "저기, 하늘. 별들이... 실로 묶여 있어.",
+    "en": "There, the sky. The stars are... knotted with thread."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "밤마다 하나씩 늘어. 이건 며칠째 세고 있었어.",
+    "en": "One more every night. I've been counting for days."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "옛 해도에 이런 문장이 있었지. '하늘이 매듭지으면, 바다 너머가 부른다.'",
+    "en": "The old charts had a line. 'When the sky knots, the beyond calls.'"
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "smile",
+   "text": {
+    "ko": "암초에 매듭 유리가 박혀 있어. 주워 오면 해독해 줄게.",
+    "en": "Knot glass is lodged in the reef. Bring some and I'll decipher it."
+   }
+  }
+ ]
+}

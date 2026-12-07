@@ -1,0 +1,12 @@
+{
+ "id": "hollow_touch",
+ "name": "공허의 손길",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "poison",
+  "turns": 4
+ }
+}

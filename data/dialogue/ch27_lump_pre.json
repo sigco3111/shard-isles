@@ -1,0 +1,28 @@
+{
+ "id": "ch27_lump_pre",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 덩어리, 두 세계의 실이 뒤엉킨 거야.",
+    "en": "That lump is both worlds' thread, tangled crosswise."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "부드럽게. 무섭게 하면 더 뭉쳐.",
+    "en": "Gently. Frighten it and it wads tighter."
+   }
+  }
+ ]
+}

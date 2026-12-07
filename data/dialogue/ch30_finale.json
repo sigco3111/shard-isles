@@ -1,0 +1,37 @@
+{
+ "id": "ch30_finale",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "놓았다. 이중 솔기.",
+    "en": "It's sewn. The double seam."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "두 세계는 이제 스쳐도 닳지 않아.",
+    "en": "The two worlds may brush and never fray."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "smile",
+   "text": {
+    "ko": "잇는 자들이여, 두 세계가 기억할 거야.",
+    "en": "Menders, two worlds will remember you."
+   }
+  }
+ ]
+}

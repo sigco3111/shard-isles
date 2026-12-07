@@ -1,0 +1,8 @@
+{
+ "id": "rift_surge",
+ "name": "균열 쇄도",
+ "kind": "magic",
+ "power": 2.0,
+ "mp": 0,
+ "target": "all"
+}

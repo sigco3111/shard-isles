@@ -1,0 +1,19 @@
+{
+ "id": "ch22_noa_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "임프들은 실이 팽팽한 곳에 몰려. 느슨한 곳은 버려.",
+    "en": "Imps gather where thread runs taut. They leave the slack alone."
+   }
+  }
+ ]
+}

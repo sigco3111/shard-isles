@@ -1,0 +1,8 @@
+{
+ "id": "glass_petal",
+ "name": "유리 꽃잎",
+ "target": "none",
+ "count": 0,
+ "key": true,
+ "note": "ch8 사이드 fetch 재료. 판매 불가."
+}

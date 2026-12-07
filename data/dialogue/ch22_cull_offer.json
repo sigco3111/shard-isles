@@ -1,0 +1,19 @@
+{
+ "id": "ch22_cull_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "날줄 황야에 날줄 임프 6마리. 부탁해.",
+    "en": "Warp imps in the warp wastes, 6 of them. Please."
+   }
+  }
+ ]
+}

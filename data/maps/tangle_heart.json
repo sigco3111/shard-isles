@@ -1,0 +1,368 @@
+{
+  "id": "tangle_heart",
+  "node": "tangle_heart",
+  "kind": "dungeon",
+  "schema": 2,
+  "name": {
+    "ko": "얽힘의 심장",
+    "en": "Tangle Heart"
+  },
+  "grid": {
+    "X": 48,
+    "Y": 24,
+    "Z": 32,
+    "vs": 0.25
+  },
+  "generator": {
+    "type": "isle",
+    "seed": 277,
+    "edge": 0.96,
+    "heightBase": 14,
+    "heightAmp": [
+      1.4,
+      1
+    ],
+    "palette": "tangle",
+    "trees": {
+      "density": 0
+    },
+    "rockWalls": [
+      [
+        14,
+        6,
+        15,
+        9
+      ],
+      [
+        14,
+        23,
+        15,
+        26
+      ],
+      [
+        26,
+        6,
+        27,
+        12
+      ],
+      [
+        26,
+        20,
+        27,
+        26
+      ]
+    ],
+    "wallHeight": 3
+  },
+  "zones": [
+    {
+      "id": "entry",
+      "type": "safe",
+      "rect": [
+        2,
+        14,
+        9,
+        18
+      ]
+    },
+    {
+      "id": "path_a",
+      "type": "path",
+      "rect": [
+        9,
+        15,
+        14,
+        17
+      ]
+    },
+    {
+      "id": "knot_field",
+      "type": "combat",
+      "rect": [
+        14,
+        10,
+        26,
+        22
+      ],
+      "encounterGroup": "heart_motes"
+    },
+    {
+      "id": "thread_nook",
+      "type": "explore",
+      "rect": [
+        16,
+        4,
+        26,
+        9
+      ]
+    },
+    {
+      "id": "path_b",
+      "type": "path",
+      "rect": [
+        26,
+        15,
+        31,
+        17
+      ]
+    },
+    {
+      "id": "heart_stair",
+      "type": "combat",
+      "rect": [
+        31,
+        11,
+        36,
+        21
+      ],
+      "encounterGroup": "heart_motes_2"
+    },
+    {
+      "id": "heart_chamber",
+      "type": "boss",
+      "rect": [
+        36,
+        12,
+        44,
+        20
+      ],
+      "encounterGroup": "boss"
+    }
+  ],
+  "connectors": [
+    {
+      "from": "knot_field",
+      "to": "thread_nook",
+      "rect": [
+        19,
+        8,
+        22,
+        10
+      ]
+    },
+    {
+      "from": "heart_stair",
+      "to": "heart_chamber",
+      "rect": [
+        35,
+        15,
+        37,
+        17
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "id": "from_cloth_canyon",
+      "pos": [
+        6,
+        16
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    }
+  ],
+  "npcs": [],
+  "exits": [
+    {
+      "id": "to_cloth_canyon",
+      "pos": [
+        3,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "cloth_canyon",
+      "toMap": "cloth_canyon",
+      "toSpawn": "from_tangle_heart"
+    }
+  ],
+  "props": [
+    {
+      "id": "knot_needle",
+      "type": "loot",
+      "pos": [
+        19,
+        6
+      ],
+      "item": "knot_needle",
+      "count": 1,
+      "flag": "knot_needle_taken"
+    },
+    {
+      "id": "chest_heart",
+      "type": "chest",
+      "pos": [
+        21,
+        6
+      ],
+      "loot": {
+        "item": "phoenix",
+        "count": 2
+      },
+      "flag": "chest_tangle_heart"
+    },
+    {
+      "id": "loose_thread_1",
+      "type": "pickup",
+      "pos": [
+        17,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_1"
+    },
+    {
+      "id": "loose_thread_2",
+      "type": "pickup",
+      "pos": [
+        23,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_2"
+    },
+    {
+      "id": "loose_thread_3",
+      "type": "pickup",
+      "pos": [
+        25,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_3"
+    },
+    {
+      "id": "beacon_tangle_heart",
+      "type": "save_point",
+      "pos": [
+        28,
+        16
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "tangle_heart_enter",
+      "anchor": [
+        6,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "canyon_mended"
+        ]
+      },
+      "script": "tangle_heart_enter"
+    },
+    {
+      "id": "tangle_heart_knotter",
+      "anchor": [
+        40,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true,
+        "requires_flags": [
+          "ch24_quest_claimed"
+        ]
+      },
+      "script": "tangle_heart_knotter",
+      "note": "anchor = heart chamber; start_boss knotter_heart"
+    },
+    {
+      "id": "tangle_heart_after",
+      "anchor": [
+        40,
+        16
+      ],
+      "trigger": {
+        "type": "flag",
+        "flag": "heart_unbound",
+        "once": true
+      },
+      "script": "tangle_heart_after"
+    },
+    {
+      "id": "heart_gate_open",
+      "anchor": [
+        34,
+        16
+      ],
+      "trigger": {
+        "type": "flag",
+        "flag": "knot_needle_taken",
+        "once": true
+      },
+      "setFlags": [
+        "heart_gate_open"
+      ],
+      "note": "Noa unpicks the gate; host sets heart_gate_open (quest ready flag). No new script id; scenario may attach one later."
+    }
+  ],
+  "encounters": {
+    "heart_motes": {
+      "rate": 0.4,
+      "steps": [
+        8,
+        16
+      ],
+      "groups": [
+        [
+          "tangle_wisp",
+          "tangle_wisp",
+          "tangle_wisp"
+        ],
+        [
+          "tangle_wisp",
+          "tangle_wisp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp",
+          "warp_imp"
+        ]
+      ]
+    },
+    "heart_motes_2": {
+      "rate": 0.45,
+      "steps": [
+        6,
+        12
+      ],
+      "groups": [
+        [
+          "tangle_wisp",
+          "tangle_wisp",
+          "tangle_wisp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp",
+          "warp_imp"
+        ]
+      ]
+    },
+    "boss": {
+      "rate": 0,
+      "fixed": [
+        [
+          "knotter_heart"
+        ]
+      ],
+      "winFlag": "heart_unbound",
+      "note": "scripted via emit; placeholder group, ids from content owner"
+    }
+  }
+}

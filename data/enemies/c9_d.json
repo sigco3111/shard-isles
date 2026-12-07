@@ -1,0 +1,20 @@
+{
+ "id": "c9_d",
+ "since": 9,
+ "name": "틈새 약탈자",
+ "sprite": "e_goblin_c9",
+ "stats": {
+  "hp": 144,
+  "atk": 30,
+  "def": 21,
+  "spd": 7,
+  "mag": 23,
+  "mdef": 16
+ },
+ "exp": 52,
+ "gil": 34,
+ "skills": [
+  "rift_bite",
+  "rift_surge"
+ ]
+}

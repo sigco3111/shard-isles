@@ -1,0 +1,19 @@
+{
+ "id": "ch27_rio_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "벌레는 마모 냄새를 따라와. 덩어리가 가까울수록 많아.",
+    "en": "Mites follow the fray's smell. More near the lump."
+   }
+  }
+ ]
+}

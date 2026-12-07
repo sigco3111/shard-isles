@@ -1,0 +1,19 @@
+{
+ "id": "ep_commander_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "요새가 빚을 졌소, 수선공 님.",
+    "en": "The bastion owes you, repairer."
+   }
+  }
+ ]
+}

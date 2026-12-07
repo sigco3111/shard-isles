@@ -1,0 +1,28 @@
+{
+ "id": "ch24_noa_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "문이 열렸어. 심장의 방이야.",
+    "en": "The door is open. The heart's chamber."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "준비해. 스승의 마지막 매듭이 기다려.",
+    "en": "Ready yourself. My master's last knot waits."
+   }
+  }
+ ]
+}

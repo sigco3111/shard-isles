@@ -1,0 +1,30 @@
+{
+ "id": "pillar_guard",
+ "since": 17,
+ "name": "기둥 수호병",
+ "sprite": "s_pillar_guard",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 1750,
+  "atk": 51,
+  "def": 29,
+  "mag": 33,
+  "mdef": 27,
+  "spd": 6
+ },
+ "skills": [
+  "pillar_slam",
+  "severing_arc",
+  "shard_rain"
+ ],
+ "exp": 814,
+ "gil": 518,
+ "boss": true
+}

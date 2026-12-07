@@ -1,0 +1,19 @@
+{
+ "id": "ch12_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "항구에 전시하자. 우리 이야기랑 같이.",
+    "en": "Let us display them at the harbor. With our story."
+   }
+  }
+ ]
+}

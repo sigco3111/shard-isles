@@ -1,0 +1,37 @@
+{
+ "id": "ch18_echo_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "직조틀의 잔영",
+  "en": "Echo of the Loom"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "왔는가, 잇는 자들이여.",
+    "en": "So you came, menders."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "나를 이기고, 내 실을 가져가라.",
+    "en": "Defeat me, and take my thread."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "그 실로 — 나를, 이 세계에 짜 넣어 다오.",
+    "en": "With that thread — weave me into this world."
+   }
+  }
+ ]
+}

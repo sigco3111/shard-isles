@@ -1,0 +1,28 @@
+{
+ "id": "ch20_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "위습은 다 정리했네. 샘이 가까워.",
+    "en": "Wisps cleared. The spring is near."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "올가미가 기다려. 묶인 게 아니라, 묶는 놈이야.",
+    "en": "The snare waits. Not the bound — the binder."
+   }
+  }
+ ]
+}

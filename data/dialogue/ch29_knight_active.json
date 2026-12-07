@@ -1,0 +1,19 @@
+{
+ "id": "ch29_knight_active",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "벌레는 기둥 그림자에 붙어 있어.",
+    "en": "The mites cling to the pillars' shadows."
+   }
+  }
+ ]
+}

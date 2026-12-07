@@ -1,0 +1,19 @@
+{
+ "id": "ch24_cull_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이걸로 충분해.",
+    "en": "Thank you. This is enough."
+   }
+  }
+ ]
+}

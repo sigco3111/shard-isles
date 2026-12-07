@@ -1,0 +1,15 @@
+{
+ "id": "sunken_clear",
+ "skippable": true,
+ "note": "제안: sunken 맵 이벤트 {\"id\":\"sunken_clear\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"flag\",\"flag\":\"memory_recovered\"},\"script\":\"sunken_clear\"}.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch9_sunken_clear"
+  },
+  {
+   "type": "set",
+   "flag": "sunken_clear_seen"
+  }
+ ]
+}

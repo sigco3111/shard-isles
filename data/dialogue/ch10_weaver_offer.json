@@ -1,0 +1,60 @@
+{
+ "id": "ch10_weaver_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "세 시련을 통과하게. 탑의 세 층에 있네.",
+    "en": "Pass three trials. They wait on the tower's three floors."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "시작하겠는가.",
+    "en": "Will you begin."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "시작할게요.",
+      "en": "I will begin."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "준비하고요.",
+      "en": "Let me prepare."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "neutral",
+   "text": {
+    "ko": "좋네. 천천히, 그러나 멈추지 말게.",
+    "en": "Good. Slowly, but do not stop."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "탑은 기다리네. 대지는... 아직은.",
+    "en": "The tower waits. The Land... for now."
+   }
+  }
+ ]
+}

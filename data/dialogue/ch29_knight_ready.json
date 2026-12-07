@@ -1,0 +1,28 @@
+{
+ "id": "ch29_knight_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 쓸었어. 중점이 열려.",
+    "en": "All swept. The midpoint is open."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "그런데 중점에 파수꾼이 있어. 솔기를 지키는 자.",
+    "en": "But a keeper stands there. One who guards the seam."
+   }
+  }
+ ]
+}

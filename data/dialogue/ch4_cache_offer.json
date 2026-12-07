@@ -1,0 +1,19 @@
+{
+ "id": "ch4_cache_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "봉인 실 2개를 모아 줘. 봉인서고에 있어.",
+    "en": "Gather 2 seal thread. They're in the seal archive."
+   }
+  }
+ ]
+}

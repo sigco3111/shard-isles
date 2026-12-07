@@ -1,0 +1,30 @@
+{
+ "id": "abyss_prism",
+ "since": 16,
+ "name": "심연 프리즘",
+ "sprite": "s_abyss_prism",
+ "elem": {
+  "weak": [
+   "lightning"
+  ],
+  "resist": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 1900,
+  "atk": 48,
+  "def": 28,
+  "mag": 32,
+  "mdef": 25,
+  "spd": 8
+ },
+ "skills": [
+  "prism_beam",
+  "shard_rain",
+  "bell_toll"
+ ],
+ "exp": 770,
+ "gil": 490,
+ "boss": true
+}

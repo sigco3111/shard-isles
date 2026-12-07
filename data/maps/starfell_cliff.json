@@ -1,0 +1,409 @@
+{
+ "id": "starfell_cliff",
+ "node": "starfell_cliff",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "별이 떨어진 벼랑",
+  "en": "Starfell Cliff"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 241,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "starfall",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 3
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "path_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "cliff_field",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "tangle_motes"
+  },
+  {
+   "id": "star_ledge",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ]
+  },
+  {
+   "id": "path_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "shard_slope",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "tangle_motes_2"
+  },
+  {
+   "id": "fragment_ledge",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss"
+  },
+  {
+   "id": "shore_stair",
+   "type": "path",
+   "rect": [
+    20,
+    1,
+    24,
+    4
+   ],
+   "note": "north stair to the fray shore"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cliff_field",
+   "to": "star_ledge",
+   "rect": [
+    19,
+    8,
+    22,
+    10
+   ]
+  },
+  {
+   "from": "shard_slope",
+   "to": "fragment_ledge",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_harbor",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_tangle_reeds",
+   "pos": [
+    40,
+    19
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  },
+  {
+   "id": "from_fray_shore",
+   "pos": [
+    22,
+    5
+   ],
+   "facing": [
+    0,
+    1
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_harbor",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "harbor",
+   "toMap": "harbor",
+   "toSpawn": "from_starfell_cliff"
+  },
+  {
+   "id": "to_tangle_reeds",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "tangle_reeds",
+   "toMap": "tangle_reeds",
+   "toSpawn": "from_starfell_cliff",
+   "requiresHint": {
+    "flag": "reeds_marked"
+   }
+  },
+  {
+   "id": "to_fray_shore",
+   "pos": [
+    22,
+    2
+   ],
+   "radius": 1.5,
+   "toNode": "fray_shore",
+   "toMap": "fray_shore",
+   "toSpawn": "from_starfell_cliff",
+   "requiresHint": {
+    "flag": "tangle_unbound"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "star_fragment_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "star_fragment",
+   "count": 1,
+   "flag": "star_fragment_1"
+  },
+  {
+   "id": "star_fragment_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    7
+   ],
+   "item": "star_fragment",
+   "count": 1,
+   "flag": "star_fragment_2"
+  },
+  {
+   "id": "star_fragment_3",
+   "type": "loot",
+   "pos": [
+    23,
+    8
+   ],
+   "item": "star_fragment",
+   "count": 1,
+   "flag": "star_fragment_taken"
+  },
+  {
+   "id": "star_shard_1",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_1"
+  },
+  {
+   "id": "star_shard_2",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_2"
+  },
+  {
+   "id": "star_shard_3",
+   "type": "pickup",
+   "pos": [
+    23,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_3"
+  },
+  {
+   "id": "beacon_starfell_cliff",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "starfell_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "dawn_loom_mended"
+    ]
+   },
+   "script": "starfell_enter"
+  },
+  {
+   "id": "starfell_fragment",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch19_quest_claimed"
+    ]
+   },
+   "script": "starfell_fragment",
+   "note": "anchor = star fragment spot"
+  },
+  {
+   "id": "starfell_after",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "fragment_quelled",
+    "once": true
+   },
+   "script": "starfell_after"
+  }
+ ],
+ "encounters": {
+  "tangle_motes": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "tangle_wisp",
+     "tangle_wisp"
+    ],
+    [
+     "tangle_wisp",
+     "tangle_wisp",
+     "tangle_wisp"
+    ]
+   ]
+  },
+  "tangle_motes_2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "tangle_wisp",
+     "tangle_wisp",
+     "tangle_wisp"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "tangle_mote",
+     "tangle_mote"
+    ]
+   ],
+   "winFlag": "fragment_quelled",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  }
+ }
+}

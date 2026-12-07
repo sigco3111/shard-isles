@@ -1,0 +1,11 @@
+{
+  "id": "ch3_incursion_post", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "고마워. 너희가 아니었다면 성벽 안이 무너졌을 거야.", "en": "Thank you. Without you, the inside of the walls would have fallen." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "그리고... 이걸 봐. 벽 안쪽의 이음이 잘려 있어. 바깥이 아니라 안에서.", "en": "And... look at this. The seam inside the wall is cut. From within, not without." }, "next": "c" },
+    { "id": "c", "expr": "neutral", "text": { "ko": "이 손자국... 선임들 사이에 '해체자'라는 소문이 있었어. 이음을 끊고 다니는 자.", "en": "This signature... my seniors whispered of the Unraveler. One who goes around cutting seams." }, "next": "d" },
+    { "id": "d", "expr": "neutral", "text": { "ko": "나는 너희와 가겠어. 이 일은 요새만의 문제가 아니야.", "en": "I will go with you. This is no longer the bastion's problem alone." } }
+  ]
+}

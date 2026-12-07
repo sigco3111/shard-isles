@@ -1,0 +1,27 @@
+{
+ "id": "ep_harbor_supplies",
+ "chapter": "epilogue",
+ "title": {
+  "ko": "보급품 나르기",
+  "en": "Hauling Supplies"
+ },
+ "giver": "merchant",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "supply_crate",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 60
+ },
+ "dialogue": {
+  "none": "ep_merchant_offer",
+  "active": "ep_merchant_active",
+  "ready": "ep_merchant_ready",
+  "claimed": "ep_merchant_claimed"
+ },
+ "note": "supply_crate는 신규 아이템 제안. 선행 플래그 world_mended(통합 게이팅 제안)."
+}

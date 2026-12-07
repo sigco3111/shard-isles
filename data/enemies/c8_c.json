@@ -1,0 +1,23 @@
+{
+ "id": "c8_c",
+ "since": 8,
+ "name": "잉크 고블린",
+ "sprite": "e_goblin_c8",
+ "stats": {
+  "hp": 208,
+  "atk": 23,
+  "def": 16,
+  "spd": 4
+ },
+ "exp": 45,
+ "gil": 29,
+ "skills": [
+  "dust_storm",
+  "ink_blot"
+ ],
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ }
+}

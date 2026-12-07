@@ -1,0 +1,8 @@
+{
+ "id": "cloth_wave",
+ "name": "옷감 파도",
+ "kind": "magic",
+ "power": 2.4,
+ "mp": 0,
+ "target": "all"
+}

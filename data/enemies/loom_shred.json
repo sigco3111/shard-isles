@@ -1,0 +1,25 @@
+{
+ "id": "loom_shred",
+ "since": 10,
+ "name": "직조틀 파편",
+ "sprite": "s_loom_shred",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 75,
+  "atk": 13,
+  "def": 20,
+  "spd": 8,
+  "mag": 12,
+  "mdef": 22
+ },
+ "skills": [
+  "rift_bite",
+  "hollow_touch"
+ ],
+ "exp": 50,
+ "gil": 34
+}

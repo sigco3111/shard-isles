@@ -1,0 +1,28 @@
+{
+ "id": "ch10_spire_enter",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "방직공의 탑. 최초의 수선공들이 대지를 기운 곳.",
+    "en": "The Weaver's Spire. Where the first repairers mended the Land."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "대바늘을 들고 온 자는 오랜만이군. 배울 준비가 됐는가.",
+    "en": "Long since one came bearing the Great Needle. Are you ready to learn."
+   }
+  }
+ ]
+}

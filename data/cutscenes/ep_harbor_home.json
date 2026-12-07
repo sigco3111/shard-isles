@@ -1,0 +1,15 @@
+{
+ "id": "ep_harbor_home",
+ "skippable": true,
+ "note": "제안: harbor 맵 이벤트 {\"id\":\"ep_harbor_home\",\"anchor\":[상인 위치],\"trigger\":{\"type\":\"talk\",\"target\":\"merchant\",\"once\":true,\"requires_flags\":[\"world_mended\"]},\"script\":\"ep_harbor_home\"}. 1회 재생 후 상점 개방(호스트 순서).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ep_harbor_home"
+  },
+  {
+   "type": "set",
+   "flag": "ep_harbor_seen"
+  }
+ ]
+}

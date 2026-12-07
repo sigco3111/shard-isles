@@ -1,0 +1,28 @@
+{
+ "id": "drowned_void",
+ "since": 9,
+ "name": "물에 잠긴 공백",
+ "sprite": "e_goblin_c9",
+ "stats": {
+  "hp": 144,
+  "atk": 30,
+  "def": 21,
+  "spd": 7,
+  "mag": 27,
+  "mdef": 23
+ },
+ "elem": {
+  "weak": [
+   "lightning"
+  ],
+  "resist": [
+   "fire"
+  ]
+ },
+ "skills": [
+  "rift_bite",
+  "hollow_touch"
+ ],
+ "exp": 52,
+ "gil": 34
+}

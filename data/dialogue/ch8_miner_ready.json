@@ -1,0 +1,19 @@
+{
+ "id": "ch8_miner_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "파수를 넘었어... 이 결, 틀림없어. 결정 실이야.",
+    "en": "Past the warden... this grain, no doubt. Crystal thread."
+   }
+  }
+ ]
+}

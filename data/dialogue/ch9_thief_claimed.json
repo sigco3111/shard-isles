@@ -1,0 +1,19 @@
+{
+ "id": "ch9_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "유품은 그에게 돌려주자. 우리가 만나면.",
+    "en": "Let us return the relics to him. When we meet."
+   }
+  }
+ ]
+}

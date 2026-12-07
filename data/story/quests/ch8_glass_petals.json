@@ -1,0 +1,27 @@
+{
+ "id": "ch8_glass_petals",
+ "chapter": "ch8",
+ "title": {
+  "ko": "유리 꽃잎",
+  "en": "Glass Petals"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "glass_petal",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 90,
+  "exp": 70
+ },
+ "dialogue": {
+  "none": "ch8_thief_offer",
+  "active": "ch8_thief_active",
+  "ready": "ch8_thief_ready",
+  "claimed": "ch8_thief_claimed"
+ },
+ "note": "glass_petal은 신규 아이템 제안."
+}

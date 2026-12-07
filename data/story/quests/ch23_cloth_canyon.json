@@ -1,0 +1,32 @@
+{
+ "id": "ch23_cloth_canyon",
+ "chapter": "ch23",
+ "title": {
+  "ko": "옷감 협곡",
+  "en": "Cloth Canyon"
+ },
+ "giver": "apprentice",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "memory_swath",
+   "need": 4
+  },
+  {
+   "type": "reach",
+   "target": "canyon_floor",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 400,
+  "exp": 340
+ },
+ "dialogue": {
+  "none": "ch23_apprentice_offer",
+  "active": "ch23_apprentice_active",
+  "ready": "ch23_apprentice_ready",
+  "claimed": "ch23_apprentice_claimed"
+ },
+ "note": "memory_swath는 cloth_canyon 맵 전리품(맵 담당 배치). canyon_floor는 zone id 제안. 수령 시 호스트가 ch23_quest_claimed 설정 → cloth_canyon_memory."
+}

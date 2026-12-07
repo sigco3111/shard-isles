@@ -1,0 +1,37 @@
+{
+ "id": "ch23_canyon_enter",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "옷감이... 층층이 쌓여 있어요. 버려진 옷들의 협곡.",
+    "en": "Cloth stacked in layers. A canyon of discarded garments."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "옷감마다 기억이 들어 있어요. 입었던 사람들의.",
+    "en": "Each cloth holds memories. Of those who wore them."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "그 기억들이 속삭여요. 매듭꾼의 진짜 이유를요.",
+    "en": "The memories whisper. The Knotter's real reason."
+   }
+  }
+ ]
+}

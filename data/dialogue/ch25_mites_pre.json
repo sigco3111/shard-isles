@@ -1,0 +1,28 @@
+{
+ "id": "ch25_mites_pre",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 벌레들, 닳은 실을 갉아먹는 놈들이야.",
+    "en": "Those mites gnaw the worn thread."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "쓸어내. 섬유를 더 못 갉게.",
+    "en": "Sweep them. Keep them off the fibers."
+   }
+  }
+ ]
+}

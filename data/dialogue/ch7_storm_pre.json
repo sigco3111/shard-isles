@@ -1,0 +1,28 @@
+{
+ "id": "ch7_storm_pre",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "폭풍이야! 아니... 공백이 바람을 타고 와!",
+    "en": "A storm! No... the Void rides the wind!"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "배를 지켜! 새들이 돛을 물어!",
+    "en": "Guard the ship! The birds are biting the sail!"
+   }
+  }
+ ]
+}

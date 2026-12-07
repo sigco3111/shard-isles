@@ -1,0 +1,37 @@
+{
+ "id": "ch15_spire_enter",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "탑이 물을 마시고 있어. 아래층은 전부 잠겼어.",
+    "en": "The tower drinks the sea. Every lower floor is drowned."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 섬은 가라앉다 멈췄어. 누군가 붙들고 있는 거야.",
+    "en": "This isle stopped mid-sinking. Something holds it."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "위에 합창단이 있어. 물에 잠긴 자들의 노래.",
+    "en": "A choir waits above. The song of the drowned."
+   }
+  }
+ ]
+}

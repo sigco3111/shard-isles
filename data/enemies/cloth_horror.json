@@ -1,0 +1,27 @@
+{
+ "id": "cloth_horror",
+ "since": 23,
+ "name": "옷감 공포",
+ "sprite": "s_cloth_horror",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 3597,
+  "atk": 54,
+  "def": 37,
+  "mag": 35,
+  "mdef": 33,
+  "spd": 7
+ },
+ "skills": [
+  "cloth_wave",
+  "swath_smother",
+  "tangle_squeeze"
+ ],
+ "exp": 1056,
+ "gil": 672,
+ "boss": true
+}

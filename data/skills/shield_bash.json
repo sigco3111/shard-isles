@@ -1,0 +1,13 @@
+{
+ "id": "shield_bash",
+ "name": "방패 강타",
+ "kind": "phys",
+ "power": 2.1,
+ "mp": 4,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 2,
+  "chance": 0.3
+ }
+}

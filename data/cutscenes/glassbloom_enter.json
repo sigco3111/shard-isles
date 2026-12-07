@@ -1,0 +1,31 @@
+{
+ "id": "glassbloom_enter",
+ "skippable": true,
+ "note": "제안: glassbloom 맵 이벤트 {\"id\":\"glassbloom_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"glassbloom_enter\"}. 노드 잠금 unlock.flags ['routes_charted'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.15
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch8_glassbloom_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.5,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "glassbloom_enter_seen"
+  }
+ ]
+}

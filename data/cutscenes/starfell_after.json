@@ -1,0 +1,15 @@
+{
+ "id": "starfell_after",
+ "skippable": true,
+ "note": "제안: starfell_cliff 맵 이벤트 {\"id\":\"starfell_after\",\"anchor\":[별 조각 자리],\"trigger\":{\"type\":\"flag\",\"flag\":\"fragment_quelled\",\"once\":true},\"script\":\"starfell_after\"}. 여기서만 reeds_marked 설정 → tangle_reeds 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch19_marked"
+  },
+  {
+   "type": "set",
+   "flag": "reeds_marked"
+  }
+ ]
+}

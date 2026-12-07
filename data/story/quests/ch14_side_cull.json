@@ -1,0 +1,27 @@
+{
+ "id": "ch14_side_cull",
+ "chapter": "ch14",
+ "title": {
+  "ko": "등대 곶 정리",
+  "en": "The Cape Cull"
+ },
+ "giver": "keeper_atlas",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_gull",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch14_cull_offer",
+  "active": "ch14_cull_active",
+  "ready": "ch14_cull_ready",
+  "claimed": "ch14_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 void_gull 정확 id만."
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch15_side_cull",
+ "chapter": "ch15",
+ "title": {
+  "ko": "잠긴 탑 정리",
+  "en": "The Drowned Tower Cull"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "drowned_void",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch15_cull_offer",
+  "active": "ch15_cull_active",
+  "ready": "ch15_cull_ready",
+  "claimed": "ch15_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 drowned_void 정확 id만."
+}

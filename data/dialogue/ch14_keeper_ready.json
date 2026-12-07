@@ -1,0 +1,28 @@
+{
+ "id": "ch14_keeper_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "이 등불... 아직 빛이 살아 있네.",
+    "en": "This lantern... its light still lives."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "올라가서 심지에 대 보자.",
+    "en": "Let's take it up and touch it to the wick."
+   }
+  }
+ ]
+}

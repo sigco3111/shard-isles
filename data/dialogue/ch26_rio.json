@@ -1,0 +1,46 @@
+{
+ "id": "ch26_rio",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "...당신들, 건너편에서 왔구나. 바늘이 달라.",
+    "en": "...You came from across. Your needles are different."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "우리 스승님이 말했어. 솔기가 닳는다고. 우리가 기울수록 너희가 닳는다고.",
+    "en": "My master told me. The seam wears. The more we mend, the more you fray."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "나도 가고 싶어. 솔기에. 같이 고치는 법을 배우게.",
+    "en": "I want to go. To the seam. To learn how to mend together."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "smile",
+   "text": {
+    "ko": "데려가 줘. 내 바늘은 쓸모 있어.",
+    "en": "Take me. My needle has its uses."
+   }
+  }
+ ]
+}

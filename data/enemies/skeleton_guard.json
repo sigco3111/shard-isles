@@ -1,0 +1,25 @@
+{
+ "id": "skeleton_guard",
+ "since": 3,
+ "name": "해골 방패병",
+ "sprite": "e_skeleton",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 72,
+  "atk": 10,
+  "def": 7,
+  "spd": 4
+ },
+ "skills": [
+  "shield_slam"
+ ],
+ "exp": 26,
+ "gil": 18
+}

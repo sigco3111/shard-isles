@@ -1,0 +1,27 @@
+{
+ "id": "ch15_side_cache",
+ "chapter": "ch15",
+ "title": {
+  "ko": "잠긴 탑 수집",
+  "en": "The Drowned Tower Cache"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "bell_coral",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch15_cache_offer",
+  "active": "ch15_cache_active",
+  "ready": "ch15_cache_ready",
+  "claimed": "ch15_cache_claimed"
+ },
+ "note": "사이드: bell_coral는 맵 전리품(맵 담당 배치)."
+}

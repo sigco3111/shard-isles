@@ -1,0 +1,19 @@
+{
+ "id": "ch30_keeper_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심장이 울어. 마모의 울음은 가루가 되는 소리야.",
+    "en": "The heart weeps. The fray's weeping sounds like dust."
+   }
+  }
+ ]
+}

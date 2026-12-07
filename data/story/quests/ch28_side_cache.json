@@ -1,0 +1,27 @@
+{
+ "id": "ch28_side_cache",
+ "chapter": "ch28",
+ "title": {
+  "ko": "쌍둥이 공방 수집",
+  "en": "The Twin Atelier Cache"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "twin_bobbin",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 120
+ },
+ "dialogue": {
+  "none": "ch28_cache_offer",
+  "active": "ch28_cache_active",
+  "ready": "ch28_cache_ready",
+  "claimed": "ch28_cache_claimed"
+ },
+ "note": "사이드: twin_bobbin는 맵 전리품(맵 담당 배치)."
+}

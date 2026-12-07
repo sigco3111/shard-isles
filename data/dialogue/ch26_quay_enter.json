@@ -1,0 +1,37 @@
+{
+ "id": "ch26_quay_enter",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "전부 반대야. 배도, 집도, 사람들 걷는 방향도.",
+    "en": "Everything's reversed. Ships, houses, the way people walk."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "거울 부두. 옆 세계가 우릴 비추는 곳.",
+    "en": "The Mirror Quay. Where the other world reflects ours."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "조용히 다녀. 여기선 우리가 낯선 쪽이야.",
+    "en": "Tread softly. Here, we are the strangers."
+   }
+  }
+ ]
+}

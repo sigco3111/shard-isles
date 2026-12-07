@@ -1,0 +1,21 @@
+{
+ "id": "glass_abyss_prism",
+ "skippable": true,
+ "note": "제안: glass_abyss 맵 이벤트 {\"id\":\"glass_abyss_prism\",\"anchor\":[심연의 심],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"ch16_quest_claimed\",\"abyss_core_taken\"]},\"script\":\"glass_abyss_prism\"}. abyss_core는 맵 전리품(획득 플래그 abyss_core_taken, 호스트/맵 처리 제안). 승리 시 호스트가 winFlag 설정 → glass_abyss_after.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch16_prism_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_battle",
+   "data": {
+    "enemies": [
+     "abyss_prism"
+    ],
+    "winFlag": "prism_shattered"
+   }
+  }
+ ]
+}

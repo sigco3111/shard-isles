@@ -1,0 +1,60 @@
+{
+ "id": "ch8_knight_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "결정 허물 여섯. 성벽에서 본 것보다 단단해. 조심해.",
+    "en": "Six crystal husks. Harder than what I saw at the walls. Careful."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "부탁해도 될까?",
+    "en": "May I ask this?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "맡겨 주세요.",
+      "en": "Leave it to me."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "든든해.",
+    "en": "Reassuring."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "허물은 불어나. 빨리가 좋아.",
+    "en": "Husks multiply. Sooner is better."
+   }
+  }
+ ]
+}

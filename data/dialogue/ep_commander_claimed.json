@@ -1,0 +1,19 @@
+{
+ "id": "ep_commander_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "'수선공 님'... 그렇게 불러도 되겠소?",
+    "en": "'Repairer'... may I call you that?"
+   }
+  }
+ ]
+}

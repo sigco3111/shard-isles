@@ -1,0 +1,19 @@
+{
+ "id": "ch14_keeper_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "물이 찼는지는 발소리로 알아. 젖은 돌 소리가 달라.",
+    "en": "You'll know the tide by your footsteps. Wet stone sounds different."
+   }
+  }
+ ]
+}

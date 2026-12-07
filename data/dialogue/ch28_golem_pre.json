@@ -1,0 +1,28 @@
+{
+ "id": "ch28_golem_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "저 골렘은 감긴 실의 덩어리야. 풀어헤치듯 싸워.",
+    "en": "That golem is wound thread. Fight it like unspooling."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "바깥부터. 결이 풀리는 방향으로.",
+    "en": "From the outside in. Follow the grain."
+   }
+  }
+ ]
+}

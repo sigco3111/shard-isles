@@ -1,0 +1,27 @@
+{
+ "id": "lode_warden",
+ "since": 2,
+ "name": "부식된 광맥 파수꾼",
+ "sprite": "e_skeleton",
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 150,
+  "atk": 11,
+  "def": 8,
+  "spd": 6
+ },
+ "skills": [
+  "shield_slam",
+  "war_cry_smash"
+ ],
+ "exp": 140,
+ "gil": 120,
+ "boss": true
+}

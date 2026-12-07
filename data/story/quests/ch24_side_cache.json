@@ -1,0 +1,27 @@
+{
+ "id": "ch24_side_cache",
+ "chapter": "ch24",
+ "title": {
+  "ko": "얽힘의 심장 수집",
+  "en": "The Tangle Heart Cache"
+ },
+ "giver": "knotwright_noa",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch24_cache_offer",
+  "active": "ch24_cache_active",
+  "ready": "ch24_cache_ready",
+  "claimed": "ch24_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch22_wastes_enter",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "여긴 날줄이 벗겨진 땅이야. 옛 세계의 뼈대.",
+    "en": "Here the warp lies bare. The old world's skeleton."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "얽힘이 여기서 실을 빌려 가. 황야를 건너면 협곡이야.",
+    "en": "The tangle borrows thread here. Cross the wastes and you'll find the canyon."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "내가 앞에서 읽을게. 얽힌 길은 발이 아니라 눈으로 건너.",
+    "en": "I'll read ahead. Tangled roads are crossed with eyes, not feet."
+   }
+  }
+ ]
+}

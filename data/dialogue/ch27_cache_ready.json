@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cache_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 이거면 충분해.",
+    "en": "All gathered. This is plenty."
+   }
+  }
+ ]
+}

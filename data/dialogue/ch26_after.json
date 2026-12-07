@@ -1,0 +1,28 @@
+{
+ "id": "ch26_after",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "습지로 가자. 두 세계가 스치는 자리.",
+    "en": "To the marsh. Where the two worlds brush."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "마모가 거기서 시작돼. 내가 보여 줄게.",
+    "en": "The fray starts there. I'll show you."
+   }
+  }
+ ]
+}

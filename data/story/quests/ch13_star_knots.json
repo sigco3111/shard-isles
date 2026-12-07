@@ -1,0 +1,28 @@
+{
+ "id": "ch13_star_knots",
+ "chapter": "ch13",
+ "title": {
+  "ko": "별 매듭",
+  "en": "Star Knots"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "knot_glass",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 220,
+  "exp": 160
+ },
+ "dialogue": {
+  "none": "ch13_thief_offer",
+  "active": "ch13_thief_active",
+  "ready": "ch13_thief_ready",
+  "claimed": "ch13_thief_claimed"
+ },
+ "note": "knot_glass는 star_reef 맵 전리품(맵 담당 배치). ready_when_flag knot_thread_taken은 같은 맵 보스 전 전리품 knot_thread 획득 플래그 제안. 수령 시 호스트가 ch13_quest_claimed 설정 → star_reef_boss.",
+ "ready_when_flag": "knot_thread_taken"
+}

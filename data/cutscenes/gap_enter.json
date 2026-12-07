@@ -1,0 +1,10 @@
+{
+  "id": "gap_enter", "skippable": true,
+  "note": "제안: gap 맵 이벤트 {\"id\":\"gap_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"great_needle_forged\"]},\"script\":\"gap_enter\"}. 대바늘 없이 일찍 들어오면 컷신이 안 뜨고 아래 진행 컷신도 잠김. 맵 미작성, 카메라는 zoom만.",
+  "steps": [
+    { "type": "camera", "to": { "zoom": 1.2 }, "duration": 1.0, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch6_gap_enter" },
+    { "type": "camera", "to": { "zoom": 1.0 }, "duration": 0.6, "ease": "inout" },
+    { "type": "set", "flag": "gap_enter_seen" }
+  ]
+}

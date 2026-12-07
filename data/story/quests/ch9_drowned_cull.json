@@ -1,0 +1,27 @@
+{
+ "id": "ch9_drowned_cull",
+ "chapter": "ch9",
+ "title": {
+  "ko": "물에 잠긴 공백",
+  "en": "Drowned Voids"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "drowned_void",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch9_gunner_offer",
+  "active": "ch9_gunner_active",
+  "ready": "ch9_gunner_ready",
+  "claimed": "ch9_gunner_claimed"
+ },
+ "note": "kill은 drowned_void 정확 id만."
+}

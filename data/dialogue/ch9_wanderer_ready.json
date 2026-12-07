@@ -1,0 +1,19 @@
+{
+ "id": "ch9_wanderer_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "다 모았군. ...읽어 봐. 판단은 함께 하자.",
+    "en": "All gathered. ...Read them. We judge together."
+   }
+  }
+ ]
+}

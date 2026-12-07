@@ -1,0 +1,19 @@
+{
+ "id": "ch29_cache_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "솔기 분필 2개를 모아 줘. 솔기 회랑에 있어.",
+    "en": "Gather 2 seam chalk. They're in the seam arcade."
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "thread_pillar_after",
+ "skippable": true,
+ "note": "제안: thread_pillar 맵 이벤트 {\"id\":\"thread_pillar_after\",\"anchor\":[기둥 꼭대기],\"trigger\":{\"type\":\"flag\",\"flag\":\"pillar_guard_down\",\"once\":true},\"script\":\"thread_pillar_after\"}. 여기서만 pillar_settled 설정 → dawn_loom 잠금 해제 원천.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch17_settled"
+  },
+  {
+   "type": "set",
+   "flag": "pillar_settled"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch27_cull_claimed",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "옆 세계의 견습생 리오",
+  "en": "Rio, the Other Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이걸로 충분해.",
+    "en": "Thank you. This is enough."
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch23_side_cache",
+ "chapter": "ch23",
+ "title": {
+  "ko": "옷감 협곡 수집",
+  "en": "The Cloth Canyon Cache"
+ },
+ "giver": "apprentice",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch23_cache_offer",
+  "active": "ch23_cache_active",
+  "ready": "ch23_cache_ready",
+  "claimed": "ch23_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

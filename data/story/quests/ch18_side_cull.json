@@ -1,0 +1,27 @@
+{
+ "id": "ch18_side_cull",
+ "chapter": "ch18",
+ "title": {
+  "ko": "직조틀 정리",
+  "en": "The Loom Cull"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_sprite",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch18_cull_offer",
+  "active": "ch18_cull_active",
+  "ready": "ch18_cull_ready",
+  "claimed": "ch18_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 void_sprite 정확 id만."
+}

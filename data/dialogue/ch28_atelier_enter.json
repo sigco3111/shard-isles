@@ -1,0 +1,37 @@
+{
+ "id": "ch28_atelier_enter",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "이 공방... 우리 공방과 똑같아. 벽돌 하나까지.",
+    "en": "This atelier is identical to ours. Down to the bricks."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "똑같은 게 아니야. 원래 하나였어. 솔기가 닳으며 둘로 갈라진 거야.",
+    "en": "Not identical. It was one. The worn seam split it in two."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "양쪽의 바틀이 맞물려야 이중 솔기의 바늘을 만들 수 있어.",
+    "en": "Both looms must mesh to forge the double-seam needle."
+   }
+  }
+ ]
+}

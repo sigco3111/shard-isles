@@ -1,0 +1,19 @@
+{
+ "id": "ch7_gunner_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "하늘 사냥도 재밌네. 또 부를게.",
+    "en": "Sky hunting is fun. I will call you again."
+   }
+  }
+ ]
+}

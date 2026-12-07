@@ -1,0 +1,27 @@
+{
+ "id": "ch11_side_cache",
+ "chapter": "ch11",
+ "title": {
+  "ko": "피난처 수집",
+  "en": "The Refuge Cache"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch11_cache_offer",
+  "active": "ch11_cache_active",
+  "ready": "ch11_cache_ready",
+  "claimed": "ch11_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치). shard_debris는 ch11_shard_cleanup과 중복이라 교체."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "atelier_forge", "skippable": true,
+  "note": "제안: atelier 맵 이벤트 {\"id\":\"atelier_forge\",\"anchor\":[공방 화로],\"trigger\":{\"type\":\"flag\",\"flag\":\"ch5_quest_claimed\"},\"script\":\"atelier_forge\"}. ch5_quest_claimed는 퀘스트 ch5_great_needle 수령 시 호스트가 설정(전투 승리 플래그와 같은 호스트 플래그). 여기서만 great_needle_forged 설정.",
+  "steps": [
+    { "type": "dialogue", "ref": "ch5_forge" },
+    { "type": "emit", "name": "give_item", "data": { "item": "great_needle", "count": 1 } },
+    { "type": "set", "flag": "great_needle_forged" }
+  ]
+}

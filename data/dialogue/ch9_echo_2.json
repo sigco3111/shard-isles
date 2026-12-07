@@ -1,0 +1,28 @@
+{
+ "id": "ch9_echo_2",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "'섬이 기울고 있다. 누구든, 제발. 바늘을 가진 자가 있다면.'",
+    "en": "'The isle is tilting. Anyone, please. If anyone has a needle.'"
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "surprised",
+   "text": {
+    "ko": "아무도 오지 않았어. 그날 밤, 여기에는 아무도.",
+    "en": "No one came. That night, no one came here."
+   }
+  }
+ ]
+}

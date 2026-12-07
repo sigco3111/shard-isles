@@ -1,0 +1,28 @@
+{
+ "id": "ch26_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "스풀은 챙겼고. 이제 사람.",
+    "en": "Spools in hand. Now the person."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "부두 끝에 애가 하나 있어. 바늘을 든.",
+    "en": "A kid at the quay's end. Holding a needle."
+   }
+  }
+ ]
+}

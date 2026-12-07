@@ -1,0 +1,8 @@
+{
+  "id": "fort_commander", "skippable": true,
+  "note": "제안: fort 맵 이벤트 {\"id\":\"fort_commander\",\"anchor\":[지휘관 위치],\"trigger\":{\"type\":\"talk\",\"target\":\"commander\"},\"script\":\"fort_commander\"}. commander npc와 portrait 'commander' 에셋은 신규 제안(없으면 임시로 knight 초상화).",
+  "steps": [
+    { "type": "dialogue", "ref": "ch3_commander" },
+    { "type": "set", "flag": "commander_refused" }
+  ]
+}

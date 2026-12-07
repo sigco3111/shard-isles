@@ -1,0 +1,23 @@
+{
+ "id": "starfell_enter",
+ "skippable": true,
+ "note": "제안: starfell_cliff 맵 이벤트 {\"id\":\"starfell_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"dawn_loom_mended\"]},\"script\":\"starfell_enter\"}. 여기서만 starfell_seen 설정. starfell_cliff 노드 잠금 unlock.flags ['dawn_loom_mended'], links ['harbor'].",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch19_starfell_enter"
+  },
+  {
+   "type": "set",
+   "flag": "starfell_seen"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "id": "atlas_gate",
+ "node": "atlas_gate",
+ "kind": "town",
+ "schema": 2,
+ "name": {
+  "ko": "아틀라스 관문",
+  "en": "Atlas Gate"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 197,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "dawn",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "dock",
+   "type": "path",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "road",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "cape_square",
+   "type": "safe",
+   "rect": [
+    14,
+    11,
+    28,
+    21
+   ]
+  },
+  {
+   "id": "tide_flats",
+   "type": "explore",
+   "rect": [
+    8,
+    20,
+    18,
+    26
+   ],
+   "note": "tide lantern spot, no combat",
+   "encounterGroup": "gull_flats"
+  },
+  {
+   "id": "cape_road",
+   "type": "path",
+   "rect": [
+    28,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "lighthouse",
+   "type": "boss",
+   "rect": [
+    31,
+    11,
+    38,
+    21
+   ],
+   "encounterGroup": "beacon",
+   "note": "old lighthouse, beacon fight"
+  },
+  {
+   "id": "route_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_star_reef",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_drowned_spire",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "keeper_atlas",
+   "sprite": null,
+   "portrait": "apprentice",
+   "pos": [
+    21,
+    13
+   ],
+   "facing": [
+    0,
+    1
+   ],
+   "dialogue": "ch14_keeper_offer",
+   "role": "quest_giver",
+   "note": "temp apprentice portrait"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_star_reef",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "star_reef",
+   "toMap": "star_reef",
+   "toSpawn": "from_atlas_gate"
+  },
+  {
+   "id": "to_drowned_spire",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "drowned_spire",
+   "toMap": "drowned_spire",
+   "toSpawn": "from_atlas_gate",
+   "requiresHint": {
+    "flag": "atlas_route_open"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "tide_lantern_1",
+   "type": "loot",
+   "pos": [
+    12,
+    23
+   ],
+   "item": "tide_lantern",
+   "count": 1,
+   "flag": "tide_lantern_taken"
+  },
+  {
+   "id": "beacon_atlas_gate",
+   "type": "save_point",
+   "pos": [
+    24,
+    18
+   ]
+  },
+  {
+   "id": "knot_glass_1",
+   "type": "pickup",
+   "pos": [
+    9,
+    21
+   ],
+   "item": "knot_glass",
+   "count": 1,
+   "flag": "knot_glass_1"
+  },
+  {
+   "id": "knot_glass_2",
+   "type": "pickup",
+   "pos": [
+    11,
+    21
+   ],
+   "item": "knot_glass",
+   "count": 1,
+   "flag": "knot_glass_2"
+  },
+  {
+   "id": "lighthouse_top",
+   "type": "marker",
+   "pos": [
+    34,
+    16
+   ],
+   "note": "anchor for beacon and after events"
+  }
+ ],
+ "events": [
+  {
+   "id": "atlas_gate_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "atlas_course_charts"
+    ]
+   },
+   "script": "atlas_gate_enter"
+  },
+  {
+   "id": "atlas_gate_beacon",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "ch14_quest_claimed"
+    ]
+   },
+   "script": "atlas_gate_beacon",
+   "note": "anchor = lighthouse top"
+  },
+  {
+   "id": "atlas_gate_after",
+   "anchor": [
+    34,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "reef_warden_down",
+    "once": true
+   },
+   "script": "atlas_gate_after"
+  }
+ ],
+ "encounters": {
+  "beacon": {
+   "rate": 0,
+   "fixed": [
+    [
+     "reef_warden"
+    ]
+   ],
+   "winFlag": "reef_warden_down",
+   "note": "scripted via emit; placeholder group, ids from content owner"
+  },
+  "gull_flats": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "void_gull",
+     "void_gull"
+    ],
+    [
+     "void_gull",
+     "void_gull",
+     "void_gull"
+    ]
+   ]
+  }
+ }
+}

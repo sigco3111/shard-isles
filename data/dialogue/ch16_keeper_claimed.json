@@ -1,0 +1,19 @@
+{
+ "id": "ch16_keeper_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "프리즘을 깨면 심연이 밝아져. 그 빛이 다음 섬의 길이야.",
+    "en": "Shatter the prism and the abyss lights up. That light is the road to the next isle."
+   }
+  }
+ ]
+}

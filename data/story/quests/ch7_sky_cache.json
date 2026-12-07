@@ -1,0 +1,30 @@
+{
+ "id": "ch7_sky_cache",
+ "chapter": "ch7",
+ "title": {
+  "ko": "떠다니는 부표",
+  "en": "Drifting Buoys"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "sky_buoy",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 80,
+  "exp": 60,
+  "items": [
+   "ether"
+  ]
+ },
+ "dialogue": {
+  "none": "ch7_wanderer_offer",
+  "active": "ch7_wanderer_active",
+  "ready": "ch7_wanderer_ready",
+  "claimed": "ch7_wanderer_claimed"
+ },
+ "note": "sky_buoy는 신규 아이템 제안."
+}

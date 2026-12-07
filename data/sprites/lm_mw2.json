@@ -1,0 +1,46 @@
+{
+ "id": "lm_mw2",
+ "cw": 98,
+ "ch": 57,
+ "ax": 42.0,
+ "ay": 56,
+ "bodyH": 41,
+ "anims": {
+  "idle": {
+   "row": 0,
+   "n": 8,
+   "fps": 8,
+   "loop": true
+  },
+  "run": {
+   "row": 1,
+   "n": 8,
+   "fps": 12,
+   "loop": true
+  },
+  "attack": {
+   "row": 2,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "hit": {
+   "row": 3,
+   "n": 4,
+   "fps": 12,
+   "loop": false
+  },
+  "death": {
+   "row": 4,
+   "n": 6,
+   "fps": 9,
+   "loop": false
+  }
+ },
+ "source": {
+  "pack": "LuizMelo Medieval Warrior Pack 2",
+  "license": "CC0",
+  "url": "https://luizmelo.itch.io/medieval-warrior-pack-2",
+  "via": "sigco3111/od-defense assets (sheet assembled there)"
+ }
+}

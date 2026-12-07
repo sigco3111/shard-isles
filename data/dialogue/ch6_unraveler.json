@@ -1,0 +1,88 @@
+{
+ "id": "ch6_unraveler",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "해체자",
+  "en": "The Unraveler"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "또 바늘을 든 자가 왔군. 그 바늘로 무엇을 꿰맞추려 하느냐.",
+    "en": "Another needle-bearer comes. What will you sew shut with that needle."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 세계는 기워진 덧옷이다. 옛 조각들을 억지로 꿰어 가린 것. 나는 그 옷자락을 풀 뿐이다.",
+    "en": "This world is a patched garment. Old shards sewn together to hide the truth. I only unpick its hem."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "surprised",
+   "text": {
+    "ko": "내 섬이 가라앉을 때... 아무도 기워 주지 않았다. 이제 나는 묻는다. 기워진 것이 어찌 진짜인 척하는가.",
+    "en": "When my isle sank... no one mended it. Now I ask: why does the mended pretend to be whole."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "답해 보아라, 어린 수선공이여.",
+    "en": "Answer, young repairer."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "덧옷도 입는 사람이 있어요.",
+      "en": "Even a patched coat keeps someone warm."
+     },
+     "next": "a1"
+    },
+    {
+     "text": {
+      "ko": "풀면 모두 가라앉아요.",
+      "en": "Unpick it, and everyone sinks."
+     },
+     "next": "a2"
+    }
+   ]
+  },
+  {
+   "id": "a1",
+   "expr": "neutral",
+   "text": {
+    "ko": "...덧옷의 따뜻함을 아는가. 그것은 오래된 내 친구의 말이기도 했지.",
+    "en": "...You know the warmth of a patched coat. An old friend of mine once said the same."
+   },
+   "next": "d"
+  },
+  {
+   "id": "a2",
+   "expr": "neutral",
+   "text": {
+    "ko": "가라앉는 것이 본래의 모습일지도 모른다. ...그래도 너희는 그리 믿지 않겠지.",
+    "en": "Perhaps sinking is its true form. ...But you would not believe so."
+   },
+   "next": "d"
+  },
+  {
+   "id": "d",
+   "expr": "neutral",
+   "text": {
+    "ko": "그래도 나는 멈추지 않는다. 바늘로 막아 보아라.",
+    "en": "Even so, I will not stop. Stop me with your needle, if you can."
+   }
+  }
+ ]
+}

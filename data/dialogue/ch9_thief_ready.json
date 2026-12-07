@@ -1,0 +1,19 @@
+{
+ "id": "ch9_thief_ready",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이건... 잘 간직할게.",
+    "en": "Thank you. These... I will keep safe."
+   }
+  }
+ ]
+}

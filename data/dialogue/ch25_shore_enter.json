@@ -1,0 +1,37 @@
+{
+ "id": "ch25_shore_enter",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "해변의 실이... 가루가 되고 있어. 풀리는 게 아니라 닳는 거야.",
+    "en": "The shore's thread turns to dust. Not loosening — fraying."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "저기 봐. 바다 건너에 불빛이 있어. 우리 세계가 아니야.",
+    "en": "Look there. Lights across the sea. Not our world."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "옆 옷감이야. 우리와 나란히 짜인 또 다른 세계.",
+    "en": "The neighbor cloth. A world woven beside ours."
+   }
+  }
+ ]
+}

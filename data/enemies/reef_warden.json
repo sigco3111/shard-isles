@@ -1,0 +1,27 @@
+{
+ "id": "reef_warden",
+ "since": 14,
+ "name": "암초 파수",
+ "sprite": "s_reef_warden",
+ "elem": {
+  "weak": [
+   "lightning"
+  ]
+ },
+ "stats": {
+  "hp": 2000,
+  "atk": 44,
+  "def": 25,
+  "mag": 29,
+  "mdef": 23,
+  "spd": 7
+ },
+ "skills": [
+  "tide_crash",
+  "knot_pull",
+  "bell_toll"
+ ],
+ "exp": 682,
+ "gil": 434,
+ "boss": true
+}

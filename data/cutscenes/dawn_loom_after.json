@@ -1,0 +1,22 @@
+{
+ "id": "dawn_loom_after",
+ "skippable": true,
+ "note": "제안: dawn_loom 맵 이벤트 {\"id\":\"dawn_loom_after\",\"anchor\":[직조틀의 심장],\"trigger\":{\"type\":\"flag\",\"flag\":\"loom_echo_down\",\"once\":true},\"script\":\"dawn_loom_after\"}. 여기서만 dawn_loom_mended 설정. 마지막 emit ending{chapter:'ch18'}은 호스트가 3부 엔딩 화면으로 처리(ch12와 동일 계약).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch18_finale"
+  },
+  {
+   "type": "set",
+   "flag": "dawn_loom_mended"
+  },
+  {
+   "type": "emit",
+   "name": "ending",
+   "data": {
+    "chapter": "ch18"
+   }
+  }
+ ]
+}
