@@ -103,7 +103,7 @@ const groundAt = (x = 0, z = 0) => (topAt(Math.round(x / VS + grid.X / 2), Math.
 async function field() {
   const hero = await sprite('lm_mw2', { bodyWorldH: 1.15 });
   const walker = createWalker(grid, { vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
-  const [hx, hz] = mapPos(MAP?.spawns?.[0]?.pos, [-2, 0.4]); hero.root.position.set(hx, groundAt(hx, hz), hz); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
+  const spawnCell = MAP ? (MAP.spawns.find((x) => x.id === q.get('spawn')) ?? MAP.spawns[0]).pos : null; const [hx, hz] = mapPos(spawnCell, [-2, 0.4]); hero.root.position.set(hx, groundAt(hx, hz), hz); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
   const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); { const [x, z] = mapPos(mapNpc('wanderer'), [3.2, 0.2]); wz.root.position.set(x, groundAt(x, z), z); } wz.setFacingWorld(-1, 0); scene.add(wz.root);
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); { const [x, z] = mapPos(mapNpc('huntress'), [-4.5, -0.5]); hu.root.position.set(x, groundAt(x, z), z); } scene.add(hu.root);
   const mc = await sprite('lm_hk2', { bodyWorldH: 1.1 }); { const [x, z] = mapPos(mapNpc('merchant'), [-1.0, 2.2]); mc.root.position.set(x, groundAt(x, z), z); } mc.setFacingWorld(1, -0.3); scene.add(mc.root);
@@ -242,7 +242,17 @@ async function field() {
   const reqOk = (ev) => (ev.trigger.requires_flags ?? []).every(flagOn);
   const evDone = (ev) => !!game.flags['ev_' + ev.script];
   function flagEvents() { if (!MAP || csRun || inBattle) return; for (const ev of MAP.events ?? []) if (ev.trigger.type === 'flag' && flagOn(ev.trigger.flag) && !evDone(ev) && reqOk(ev)) { runCutscene(ev.script); return; } }
-  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell();
+  let builtMaps = null; fetch(`${import.meta.env.BASE_URL}data/manifest.json`).then((r) => r.json()).then((m) => { builtMaps = m.maps ?? []; });
+  let exitMsgAt = 0; window.__endCs = () => { csQueue.length = 0; finishCutscene(); }; window.__dbg = () => ({ builtMaps, cell: nodeCell(), cs: !!csRun, dlg: dialogue.open, exits: (MAP.exits || []).map((e) => e.pos) });
+  let exitArmed = false;
+  function exitTick(cx, cz) {
+    if (!(MAP.exits ?? []).some((ex) => Math.hypot(cx - ex.pos[0], cz - ex.pos[1]) <= (ex.radius ?? 1.5) + 0.5)) { exitArmed = true; return; }
+    if (!exitArmed) return;
+    for (const ex of MAP.exits ?? []) { if (Math.hypot(cx - ex.pos[0], cz - ex.pos[1]) > (ex.radius ?? 1.5) + 0.5) continue;
+      if (!builtMaps?.includes(ex.toMap)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud('이 길은 아직 열리지 않았다'); setTimeout(() => showHud(), 2500); } return; }
+      if (ex.requiresHint?.flag && !flagOn(ex.requiresHint.flag)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud(ex.lockedHint?.[LANG] ?? '아직 길이 이어지지 않았다.'); setTimeout(() => showHud(), 2500); } return; }
+      save(); const u = new URL(location.href); u.searchParams.delete('fresh'); u.searchParams.set('map', ex.toMap); u.searchParams.set('spawn', ex.toSpawn); inBattle = true; location.href = u.toString(); return; } }
+  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz);
     for (const ev of MAP.events ?? []) if (ev.trigger.type === 'enter' && !evDone(ev) && reqOk(ev) && Math.hypot(cx - ev.anchor[0], cz - ev.anchor[1]) <= 2.5) { runCutscene(ev.script); return; } }
   function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || game.quest.state !== 'none') return false; runCutscene(ev.script); return true; }
   window.__flags = () => game.flags; window.__runCutscene = runCutscene; window.__setFlag = setFlag;
