@@ -1,0 +1,19 @@
+{
+ "id": "ch12_thief_active",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "실 조각 네 개. 가장 오래된 층에.",
+    "en": "Four scraps. On the oldest floors."
+   }
+  }
+ ]
+}

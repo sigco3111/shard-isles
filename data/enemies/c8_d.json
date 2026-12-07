@@ -1,0 +1,20 @@
+{
+ "id": "c8_d",
+ "since": 8,
+ "name": "책갈피 도둑",
+ "sprite": "e_goblin_c8",
+ "stats": {
+  "hp": 125,
+  "atk": 26,
+  "def": 16,
+  "spd": 7,
+  "mag": 21,
+  "mdef": 13
+ },
+ "exp": 45,
+ "gil": 29,
+ "skills": [
+  "ink_blot",
+  "page_cut"
+ ]
+}

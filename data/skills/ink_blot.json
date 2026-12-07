@@ -1,0 +1,12 @@
+{
+ "id": "ink_blot",
+ "name": "먹물 번짐",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 3
+ }
+}

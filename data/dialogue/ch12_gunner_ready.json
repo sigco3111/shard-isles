@@ -1,0 +1,19 @@
+{
+ "id": "ch12_gunner_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "전부 정리! 최고의 사냥이었어.",
+    "en": "All cleared! Best hunt ever."
+   }
+  }
+ ]
+}

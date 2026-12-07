@@ -1,0 +1,28 @@
+{
+ "id": "ch8_warden_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "결정 파수다. 이음이 아니라 섬을 지키도록 만들어진 흔적이 있어.",
+    "en": "A crystal warden. It was made to guard the isle, not the seams."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "결정 실이 저 안에 있어. 조심해.",
+    "en": "The crystal thread lies within. Careful."
+   }
+  }
+ ]
+}

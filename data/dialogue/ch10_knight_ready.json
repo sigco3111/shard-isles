@@ -1,0 +1,19 @@
+{
+ "id": "ch10_knight_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "정리됐어. 이제 시련에만 집중할 수 있겠어.",
+    "en": "Cleared. Now you can focus on the trials."
+   }
+  }
+ ]
+}

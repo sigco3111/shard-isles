@@ -1,0 +1,15 @@
+{
+ "note": "content ids owned by other packages and not yet in data/. Missing = warning (strict: error).",
+ "enemies": [
+  "void_gull",
+  "crystal_husk",
+  "drowned_void"
+ ],
+ "items": [
+  "sky_buoy",
+  "crystal_thread",
+  "glass_petal",
+  "memory_fragment",
+  "sunken_relic"
+ ]
+}

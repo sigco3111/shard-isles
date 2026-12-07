@@ -1,0 +1,19 @@
+{
+ "id": "ch10_knight_claimed",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "탑이 조용해졌어. 이게 원래 모습이겠지.",
+    "en": "The tower is quiet. Its true shape, perhaps."
+   }
+  }
+ ]
+}

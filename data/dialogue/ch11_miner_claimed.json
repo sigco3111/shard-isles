@@ -1,0 +1,19 @@
+{
+ "id": "ch11_miner_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 섬도... 누군가의 섬이었어. 잘 돌봐 주자.",
+    "en": "This isle too... was someone's. Let us care for it."
+   }
+  }
+ ]
+}

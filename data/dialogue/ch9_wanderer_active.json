@@ -1,0 +1,19 @@
+{
+ "id": "ch9_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "조각 세 개. 폐허 깊은 곳이야.",
+    "en": "Three fragments. Deep in the ruin."
+   }
+  }
+ ]
+}

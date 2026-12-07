@@ -9,8 +9,9 @@ const maps = fs.readdirSync(path.join(dir, 'maps')).filter((f) => f.endsWith('.j
 const worldFlags = new Set(); for (const n of world.nodes) { for (const l of n.links ?? []) if (l.flag) worldFlags.add(l.flag); for (const f of n.unlock?.flags ?? []) worldFlags.add(f); }
 const cdir = path.join(dir, 'cutscenes'); if (fs.existsSync(cdir)) for (const f of fs.readdirSync(cdir)) { const walk = (st) => { for (const x of st ?? []) { if (x.type === 'set' && x.flag) worldFlags.add('cutscene:' + x.flag); walk(x.steps); } }; walk(rd(path.join(cdir, f)).steps); }
 const hostFlags = new Set(fs.existsSync(path.join(dir, 'host-flags.json')) ? rd(path.join(dir, 'host-flags.json')).flags : []);
+const pend = fs.existsSync(path.join(dir, 'pending-content.json')) ? rd(path.join(dir, 'pending-content.json')) : { enemies: [], items: [] };
 const mapIds = new Set(maps.map((m) => m.id)); let errs = 0, warns = 0;
-const SW = (m, s) => (strict ? E : W)(m, s);
+const once = new Set(); const SW = (m, s) => { const k = m.id + s; if (once.has(k)) return; once.add(k); (strict ? E : W)(m, s); };
 const E = (m, s) => { errs++; console.log(`ERROR ${m.id}: ${s}`); }, W = (m, s) => { warns++; console.log(`WARN  ${m.id}: ${s}`); };
 for (const m of maps) {
   const { X, Z } = m.grid, cx = X / 2, cz = Z / 2;
@@ -44,14 +45,17 @@ for (const m of maps) {
   for (const e of m.exits) { const t = maps.find((q) => q.id === e.toMap); const back = t?.exits.find((b) => b.toMap === m.id); if (t && !back) W(m, `exit ${e.id}: ${t.id} has no exit back to ${m.id}`); }
   if (!m.exits.length) E(m, 'no exits');
   for (const e of m.exits ?? []) { if (!mapIds.has(e.toMap)) W(m, `exit ${e.id} -> map ${e.toMap} not built yet`); else { const t = maps.find((q) => q.id === e.toMap); if (!t.spawns.some((s) => s.id === e.toSpawn)) E(m, `exit ${e.id} spawn ${e.toSpawn} missing in ${e.toMap}`); } if (!ids.has(e.toNode)) E(m, `exit ${e.id} toNode ${e.toNode} not in world`); }
-  for (const g of Object.values(m.encounters ?? {})) for (const grp of g.groups ?? g.fixed ?? []) for (const en of grp) if (!exists('enemies', en)) E(m, `enemy ${en} missing`);
+  for (const g of Object.values(m.encounters ?? {})) for (const grp of g.groups ?? g.fixed ?? []) for (const en of grp) if (!exists('enemies', en)) (pend.enemies.includes(en) ? SW : E)(m, `enemy ${en} missing (${pend.enemies.includes(en) ? 'pending content' : 'unknown id'})`);
   // reachability from first spawn
   const [sx, sz] = m.spawns[0].pos, seen = new Set([sx + ',' + sz]), q = [[sx, sz]];
   while (q.length) { const [x, z] = q.pop(); for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = x + dx, b = z + dz, k = a + ',' + b; if (!seen.has(k) && walkable(a, b) && inIsle(a, b)) { seen.add(k); q.push([a, b]); } } }
   for (const [n, [x, z]] of pts) if (walkable(x, z) && !seen.has(x + ',' + z)) E(m, `${n} unreachable from spawn`);
   if (ascii) { console.log(`--- ${m.id}`); const g = walk.map((r) => r.slice()); for (const [n, [x, z]] of pts) if (inB(x, z)) g[z][x] = n[0] === 's' ? 'S' : n[0] === 'n' ? 'N' : n[0] === 'x' ? 'X' : n[0] === 'e' ? '!' : '*'; for (let z = 0; z < Z; z++) console.log(g[z].map((c, x) => (c === '.' && inIsle(x, z) ? ',' : c)).join('')); }
 }
-const targets = new Set(); for (const m of maps) { for (const z of m.zones) targets.add(z.id); for (const p of m.props ?? []) targets.add(p.id); for (const n of m.npcs ?? []) targets.add(n.id); }
-const qd = path.join(dir, 'story/quests'); if (fs.existsSync(qd)) for (const f of fs.readdirSync(qd)) { const q = rd(path.join(qd, f)); for (const st of q.steps) if (['reach', 'talk', 'fetch'].includes(st.type) && !targets.has(st.target)) { errs++; console.log(`ERROR quest ${q.id}: step target ${st.target} is not a zone/prop/npc id in any map`); }
-  for (const id of Object.values(q.dialogue ?? {})) if (!exists('dialogue', id)) { errs++; console.log(`ERROR quest ${q.id}: dialogue ${id} missing`); } }
+const targets = new Set(), itemHave = {}, enemiesIn = new Set(); for (const m of maps) { for (const z of m.zones) targets.add(z.id); for (const p of m.props ?? []) { targets.add(p.id); if (p.item) itemHave[p.item] = (itemHave[p.item] ?? 0) + (p.count ?? 1); } for (const n of m.npcs ?? []) targets.add(n.id); for (const g of Object.values(m.encounters ?? {})) for (const grp of g.groups ?? g.fixed ?? []) for (const en of grp) enemiesIn.add(en); }
+const qd = path.join(dir, 'story/quests'); if (fs.existsSync(qd)) for (const f of fs.readdirSync(qd)) { const q = rd(path.join(qd, f)); const QE = (s) => { errs++; console.log(`ERROR quest ${q.id}: ${s}`); };
+  for (const st of q.steps) { if (['reach', 'talk'].includes(st.type) && !targets.has(st.target)) QE(`step target ${st.target} is not a zone/prop/npc id in any map`);
+    if (st.type === 'fetch' && !targets.has(st.target) && (itemHave[st.target] ?? 0) < st.need) QE(`fetch ${st.target} need ${st.need}, maps hold ${itemHave[st.target] ?? 0}`);
+    if (st.type === 'kill' && !enemiesIn.has(st.target)) QE(`kill target ${st.target} appears in no map encounter`); }
+  for (const id of Object.values(q.dialogue ?? {})) if (!exists('dialogue', id)) QE(`dialogue ${id} missing`); }
 console.log(`${maps.length} maps, ${errs} errors, ${warns} warnings`); process.exit(errs ? 1 : 0);

@@ -1,0 +1,28 @@
+{
+ "id": "c8_e",
+ "since": 8,
+ "name": "봉랍 파수",
+ "sprite": "e_skeleton_c8",
+ "stats": {
+  "hp": 97,
+  "atk": 29,
+  "def": 13,
+  "spd": 8,
+  "mag": 21,
+  "mdef": 13
+ },
+ "exp": 45,
+ "gil": 29,
+ "skills": [
+  "page_cut",
+  "dust_storm"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

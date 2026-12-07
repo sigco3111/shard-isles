@@ -1,0 +1,23 @@
+{
+ "id": "sunken_echo_1",
+ "skippable": true,
+ "note": "제안: sunken 맵 이벤트 {\"id\":\"sunken_echo_1\",\"anchor\":[기억 조각 1],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"sunken_enter_seen\"]},\"script\":\"sunken_echo_1\"}. echo_3에서 memory_recovered 설정(spire 해금 플래그, ch10).",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch9_echo_1"
+  },
+  {
+   "type": "emit",
+   "name": "give_item",
+   "data": {
+    "item": "memory_fragment",
+    "count": 1
+   }
+  },
+  {
+   "type": "set",
+   "flag": "echo_1_seen"
+  }
+ ]
+}

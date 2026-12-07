@@ -1,0 +1,60 @@
+{
+ "id": "ch8_thief_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "유리 꽃잎 다섯 장. 팔면 비싸... 아니, 연구 가치가 있대.",
+    "en": "Five glass petals. They sell dear... I mean, research value."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "따 줄 수 있어?",
+    "en": "Can you pick some?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "따 올게요.",
+      "en": "I will pick them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "부서지기 쉬우니 조심해.",
+    "en": "They shatter easily, careful."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "꽃은 시들어. 유리 꽃도.",
+    "en": "Flowers wilt. Even glass ones."
+   }
+  }
+ ]
+}

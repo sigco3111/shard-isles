@@ -1,0 +1,19 @@
+{
+ "id": "ch7_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "부표 세 개. 빛나는 걸 따라가면 돼.",
+    "en": "Three buoys. Follow the lights."
+   }
+  }
+ ]
+}

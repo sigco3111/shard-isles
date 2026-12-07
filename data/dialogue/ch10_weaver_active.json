@@ -1,0 +1,19 @@
+{
+ "id": "ch10_weaver_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "세 층, 세 시련. 순서는 없네.",
+    "en": "Three floors, three trials. No set order."
+   }
+  }
+ ]
+}

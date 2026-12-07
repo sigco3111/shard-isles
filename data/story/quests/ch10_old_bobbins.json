@@ -1,0 +1,27 @@
+{
+ "id": "ch10_old_bobbins",
+ "chapter": "ch10",
+ "title": {
+  "ko": "옛 실타래",
+  "en": "Old Bobbins"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "old_bobbin",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch10_thief_offer",
+  "active": "ch10_thief_active",
+  "ready": "ch10_thief_ready",
+  "claimed": "ch10_thief_claimed"
+ },
+ "note": "old_bobbin은 신규 아이템 제안."
+}

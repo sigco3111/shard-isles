@@ -1,0 +1,23 @@
+{
+ "id": "loom_warden",
+ "since": 10,
+ "name": "방직 수호자",
+ "sprite": "e_skeleton_c10",
+ "stats": {
+  "hp": 424,
+  "atk": 36,
+  "def": 23,
+  "spd": 4
+ },
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "skills": [
+  "severing_arc",
+  "cold_snip"
+ ],
+ "exp": 58,
+ "gil": 38
+}

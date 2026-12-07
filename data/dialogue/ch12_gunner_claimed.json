@@ -1,0 +1,19 @@
+{
+ "id": "ch12_gunner_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "다음엔 뭘 사냥하지? ...아, 평화로운 게 제일 좋은 거지.",
+    "en": "What do we hunt next? ...Right, peace is best."
+   }
+  }
+ ]
+}

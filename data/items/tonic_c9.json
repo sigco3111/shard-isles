@@ -1,0 +1,8 @@
+{
+ "id": "tonic_c9",
+ "name": "균열 회복약",
+ "hp": 200,
+ "target": "ally",
+ "count": 0,
+ "price": 80
+}

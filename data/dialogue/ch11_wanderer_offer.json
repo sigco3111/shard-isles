@@ -1,0 +1,60 @@
+{
+ "id": "ch11_wanderer_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "그와 세 번 이야기해 줘. 서두르지 말고.",
+    "en": "Talk with him three times. Do not rush."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "부탁할게.",
+    "en": "Please."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "천천히요.",
+      "en": "Slowly, then."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "무섭지만요.",
+      "en": "It scares me."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "neutral",
+   "text": {
+    "ko": "좋아. 듣는 것도 수선이야.",
+    "en": "Good. Listening is also mending."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "겁나는 게 당연해. 하지만 그도 같은 마음일 거야.",
+    "en": "Fear is natural. He likely feels the same."
+   }
+  }
+ ]
+}

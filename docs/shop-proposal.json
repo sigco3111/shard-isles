@@ -1,0 +1,39 @@
+{
+ "ch7": [
+  "gale_dagger",
+  "sailcloth_vest",
+  "compass_charm",
+  "chain_bolt_shard",
+  "gale_staff",
+  "tonic_c7",
+  "mist_c7"
+ ],
+ "ch8": [
+  "archive_blade",
+  "ink_robe",
+  "wax_seal_charm",
+  "inferno_shard",
+  "archive_staff",
+  "tonic_c8",
+  "mist_c8"
+ ],
+ "ch9": [
+  "rift_axe",
+  "rift_mail",
+  "hollow_charm",
+  "chorus_mend_shard",
+  "rift_staff",
+  "tonic_c9",
+  "mist_c9"
+ ],
+ "ch10": [
+  "skyway_sword",
+  "severed_plate",
+  "needle_charm",
+  "needle_rain_shard",
+  "skyway_staff",
+  "tonic_c10",
+  "mist_c10"
+ ],
+ "note": "챕터 진입 시 해당 목록을 상점에 추가하고 이전 챕터 상품은 유지. 가격 단위는 골드. 적 드롭은 엔진 미지원이라 제안하지 않음."
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch9_gunner_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 섬도 이제 쉴 수 있겠어.",
+    "en": "This isle can rest now too."
+   }
+  }
+ ]
+}

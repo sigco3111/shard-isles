@@ -1,0 +1,28 @@
+{
+ "id": "ch10_trial_1_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "첫 시련: 끊어진 올 잇기. 끊어진 곳엔 파수가 서 있네.",
+    "en": "First trial: joining a severed thread. A warden stands where it broke."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "힘은 수선의 반은 아니지만, 반은 맞네.",
+    "en": "Strength is not half of mending. But it is half."
+   }
+  }
+ ]
+}

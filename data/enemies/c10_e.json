@@ -1,0 +1,28 @@
+{
+ "id": "c10_e",
+ "since": 10,
+ "name": "허공 기수",
+ "sprite": "e_skeleton_c10",
+ "stats": {
+  "hp": 126,
+  "atk": 37,
+  "def": 18,
+  "spd": 8,
+  "mag": 27,
+  "mdef": 18
+ },
+ "exp": 58,
+ "gil": 38,
+ "skills": [
+  "frayed_wail",
+  "cold_snip"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch12_wanderer_active",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심층은 아래로. 풀림이 깊어질수록 길이 좁아져.",
+    "en": "The depths lie below. Paths narrow as the unraveling deepens."
+   }
+  }
+ ]
+}

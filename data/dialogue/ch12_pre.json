@@ -1,0 +1,37 @@
+{
+ "id": "ch12_pre",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "해체자",
+  "en": "The Unraveler"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀림은 악이 아니다. 기운 것들이 쉬고 싶어하는 소리다.",
+    "en": "The Unraveling is not evil. It is mended things asking to rest."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "하지만 지금 쉬게 두면, 모두가 함께 가라앉는다. ...그래서 나는 네 바늘을 막지 않겠다.",
+    "en": "But if it rests now, everything sinks together. ...So I will not stop your needle."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "가라, 수선공이여. 내가 못 본 것을 보여다오.",
+    "en": "Go, repairer. Show me what I never saw."
+   }
+  }
+ ]
+}

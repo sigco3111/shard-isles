@@ -1,0 +1,19 @@
+{
+ "id": "ch7_gunner_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "surprised",
+   "text": {
+    "ko": "벌써? 돛이 무사해. 고마워!",
+    "en": "Already? The sail is safe. Thanks!"
+   }
+  }
+ ]
+}

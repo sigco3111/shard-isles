@@ -1,0 +1,20 @@
+{
+ "id": "loomdeep_boss",
+ "skippable": true,
+ "note": "제안: loomdeep 맵 이벤트 {\"id\":\"loomdeep_boss\",\"anchor\":[최심층],\"trigger\":{\"type\":\"enter\",\"once\":true,\"requires_flags\":[\"loomdeep_enter_seen\"]},\"script\":\"loomdeep_boss\"}.",
+ "steps": [
+  {
+   "type": "dialogue",
+   "ref": "ch12_pre"
+  },
+  {
+   "type": "emit",
+   "name": "start_boss",
+   "data": {
+    "map": "loomdeep",
+    "group": "boss",
+    "winFlag": "loomdeep_boss_defeated"
+   }
+  }
+ ]
+}

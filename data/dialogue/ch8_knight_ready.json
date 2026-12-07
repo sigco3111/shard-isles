@@ -1,0 +1,19 @@
+{
+ "id": "ch8_knight_ready",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "역시 믿음직해. 요새에서도 통했겠어.",
+    "en": "Reliable as ever. You would have passed at the bastion."
+   }
+  }
+ ]
+}

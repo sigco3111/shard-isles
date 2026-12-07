@@ -1,0 +1,19 @@
+{
+ "id": "ch7_thief_claimed",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "다음 기착지는 유리 꽃밭 섬. 결정 이음이 있는 곳이야.",
+    "en": "Next port: Glassbloom Isle. Where the crystal seams are."
+   }
+  }
+ ]
+}

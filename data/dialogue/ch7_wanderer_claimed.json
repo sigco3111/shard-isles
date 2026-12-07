@@ -1,0 +1,19 @@
+{
+ "id": "ch7_wanderer_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "부표는 길의 등불이야. 고마워.",
+    "en": "Buoys are the road's lanterns. Thank you."
+   }
+  }
+ ]
+}

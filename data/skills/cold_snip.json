@@ -1,0 +1,8 @@
+{
+ "id": "cold_snip",
+ "name": "차가운 가위질",
+ "kind": "phys",
+ "power": 2.8,
+ "mp": 0,
+ "target": "one"
+}

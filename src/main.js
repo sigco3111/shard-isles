@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue, createCutscene } from 'diorama-engine';
 import { loadData } from './game/data.js';
 import { startBattle } from './game/battle.js';
-import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
+import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used, SHOP_UNLOCK } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 import { buildMapGrid, zoneAt, cellToWorld, worldToCell } from './game/maploader.js';
@@ -179,9 +179,9 @@ async function field() {
     if (shopEl) return; shopEl = document.createElement('div');
     shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:20';
     const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
-      for (const [id, it] of Object.entries(fdata.items)) { if (!it.price) continue; const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      for (const [id, it] of Object.entries(fdata.items)) { if (!it.price || (SHOP_UNLOCK[id] && !game.flags[SHOP_UNLOCK[id]])) continue; const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const gt = document.createElement('div'); gt.textContent = '장비'; gt.style.cssText = 'margin:10px 0 2px;opacity:.8;font-size:13px'; shopEl.appendChild(gt);
-      for (const [id, g] of Object.entries(GEAR)) { if (!g.price) continue; const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      for (const [id, g] of Object.entries(GEAR)) { if (!g.price || (SHOP_UNLOCK[id] && !game.flags[SHOP_UNLOCK[id]])) continue; const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
     draw(); document.body.appendChild(shopEl);
   }
@@ -191,14 +191,14 @@ async function field() {
     const have = new Set(MAP.npcs.map((n) => n.id)); const drop = (a, id) => { if (have.has(id)) return true; scene.remove(a.root); actors.splice(actors.indexOf(a), 1); return false; };
     npcs = [drop(wz, 'wanderer') && wz, drop(hu, 'huntress') && hu, drop(mc, 'merchant') && mc].filter(Boolean);
     for (const n of MAP.npcs) if (!['wanderer', 'huntress', 'merchant'].includes(n.id)) {
-      const a = await sprite(n.sprite ?? ({ miner: 'lm_mw', commander: 'lm_mw2', knight: 'lm_hk2', keeper: 'lm_mw' }[n.id] ?? 'lm_mw'), { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
+      const a = await sprite(n.sprite ?? ({ miner: 'lm_mw', commander: 'lm_mw2', knight: 'lm_hk2', keeper: 'lm_mw', weaver: 'lm_wz', unraveler: 'lm_mw2' }[n.id] ?? 'lm_mw'), { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
       a.mapId = n.id; a.npc = { id: n.dialogue ?? n.id, name: n.id, portrait: n.dialogue ?? n.id }; npcs.push(a); }
   }
   wz.mapId = 'wanderer'; hu.mapId = 'huntress'; mc.mapId = 'merchant';
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
 
   // ---- map events and cutscenes (data/cutscenes, map.events) ----
-  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; save(); queueMicrotask(flagEvents); queueMicrotask(qAll); };
+  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; if (!game.flags.spire_trials_done && ['spire_trial_1_won', 'spire_trial_2_won', 'spire_trial_3_won'].every((x) => game.flags[x])) game.flags.spire_trials_done = 1; save(); queueMicrotask(flagEvents); queueMicrotask(qAll); };
   const flagOn = (f) => !!game.flags[f];
   let csRun = null, csQueue = [];
   const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;left:10px;top:8px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
@@ -233,10 +233,11 @@ async function field() {
     if (r.id.startsWith('mine_clear') || true) game.flags['ev_' + r.id] = 1; save();
     for (const e of r.emits) {
       const d = e.data ?? {};
-      if (e.name === 'give_item') { if (d.item === 'great_needle') { game.gear.owned.great_needle = (game.gear.owned.great_needle ?? 0) + 1; for (const k of ['seamstone', 'seal_thread']) game.inv[k] = Math.max(0, (game.inv[k] ?? 0) - 1); } else game.inv[d.item] = (game.inv[d.item] ?? 0) + (d.count ?? 1); qNote('fetch', d.item); }
+      if (e.name === 'give_item') { if (d.item === 'true_needle') { game.gear.owned.great_needle = 0; for (const eq of Object.values(game.gear.equipped)) for (const k of Object.keys(eq)) if (eq[k] === 'great_needle') delete eq[k]; game.inv.crystal_thread = Math.max(0, (game.inv.crystal_thread ?? 0) - 1); game.gear.owned.true_needle = (game.gear.owned.true_needle ?? 0) + 1; } else if (d.item === 'great_needle') { game.gear.owned.great_needle = (game.gear.owned.great_needle ?? 0) + 1; for (const k of ['seamstone', 'seal_thread']) game.inv[k] = Math.max(0, (game.inv[k] ?? 0) - 1); } else game.inv[d.item] = (game.inv[d.item] ?? 0) + (d.count ?? 1); qNote('fetch', d.item); }
       else if (e.name === 'recruit') { game.flags['recruited_' + d.character] = 1; if (!game.active.includes(d.character) && game.active.length < 3) game.active.push(d.character); }
       else if (e.name === 'start_boss') encounter({ foes: BOSS[d.map] ?? ['lode_warden', 'skeleton'], winFlag: d.winFlag ?? 'mine_boss_defeated', boss: true });
       else if (e.name === 'start_battle') encounter({ foes: d.enemies ?? ['goblin'], winFlag: d.winFlag });
+      else if (e.name === 'trial_puzzle') encounter({ foes: MAP?.encounters?.trial2?.fixed?.[0] ?? ['loom_warden'], winFlag: d.winFlag });
       else if (e.name === 'ending') showEnding(d.chapter);
     }
     showHud(); const nx = csQueue.shift(); if (nx) runCutscene(...nx); else queueMicrotask(flagEvents);
@@ -275,7 +276,8 @@ async function field() {
   };
 
   // ---- generic quests, map props, zone encounters, party, ending ----
-  const BOSS = { mine: ['lode_warden', 'skeleton'], gap: ['unraveler'] };
+  const BOSS = { mine: ['lode_warden', 'skeleton'], gap: ['unraveler'], glassbloom: ['crystal_warden'], loomdeep: ['the_unraveling'] };
+  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep' };
   const QDEFS = {};
   if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
   const qOf = (id) => (game.qs[id] ??= { state: 'none', prog: [] });
@@ -287,17 +289,19 @@ async function field() {
   qHud = () => Object.values(QDEFS).filter((d) => ['active', 'ready'].includes(qOf(d.id).state)).map((d) => `\n퀘스트 ${qTitle(d)} ${qOf(d.id).state === 'ready' ? '(보고)' : qDone(d) + '/' + d.steps.length}`).join('');
   let pendingQuest = null;
   dialogue.onNode = (nid) => { const d = pendingQuest; if (nid === 'accept' && d && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } };
-  function giverTalk(n) {
-    const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier' }; const d = Object.values(QDEFS).find((x) => x.giver === n.mapId && QMAP[x.chapter] === MAP.id); if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
+  function giverTalk(n) { return talkGiver(n.mapId); }
+  function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && QMAP[x.chapter] === MAP?.id); }
+  function talkGiver(gid) {
+    const pr = (x) => ({ ready: 0, active: 1, none: 2, claimed: 3 })[qOf(x.id).state]; const d = questsFor(gid).sort((a, b) => pr(a) - pr(b))[0]; if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
     if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
     const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did }, null); healAll(); return true; }
   // props: chests and threads are picked up by walking near them
   const propMeshes = [];
-  if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
-    const m = new THREE.Mesh(p.type === 'chest' ? new THREE.BoxGeometry(0.3, 0.22, 0.22) : new THREE.OctahedronGeometry(0.14), new THREE.MeshLambertMaterial({ color: p.type === 'chest' ? 0xb98a3c : 0x7fe3ff, emissive: p.type === 'chest' ? 0x2a1c05 : 0x2a8aa8 }));
+  if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread', 'pickup', 'fragment'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
+    const m = new THREE.Mesh(p.type === 'chest' ? new THREE.BoxGeometry(0.3, 0.22, 0.22) : new THREE.OctahedronGeometry(0.14), new THREE.MeshLambertMaterial({ color: p.type === 'chest' ? 0xb98a3c : p.type === 'fragment' ? 0xffe9a8 : 0x7fe3ff, emissive: p.type === 'chest' ? 0x2a1c05 : p.type === 'fragment' ? 0x6a5a20 : 0x2a8aa8 }));
     m.position.set(x, groundAt(x, z) + 0.2, z); scene.add(m); m.userData.p = p; propMeshes.push(m); }
   function propTick(cx, cz) { for (const m of propMeshes) { const p = m.userData.p; if (!m.visible) continue; m.rotation.y += 0.03; if (Math.hypot(cx - p.pos[0], cz - p.pos[1]) > 1.3) continue; m.visible = false; scene.remove(m);
-    const item = p.loot?.item ?? (p.type === 'thread' ? p.id : null), cnt = p.loot?.count ?? 1; if (item) { game.inv[item] = (game.inv[item] ?? 0) + cnt; qNote('fetch', item); }
+    const item = p.loot?.item ?? p.item ?? (p.type === 'thread' ? p.id : null), cnt = p.loot?.count ?? p.count ?? 1; if (item) { game.inv[item] = (game.inv[item] ?? 0) + cnt; qNote('fetch', item); }
     if (p.flag) setFlag(p.flag); showHud(`${fdata.items[item]?.name ?? item} 획득`); setTimeout(() => showHud(), 2500); } }
   // zone encounters
   let curZone = null, stepN = 0, stepNeed = 0, lastCellKey = '';
@@ -310,12 +314,14 @@ async function field() {
   function openParty() {
     if (document.getElementById('partyui')) return; const el = document.createElement('div'); el.id = 'partyui'; el.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fee;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:21';
     const draw = () => { el.textContent = ''; const t = document.createElement('div'); t.textContent = `파티 편성 (${game.active.length}/3)`; t.style.marginBottom = '8px'; el.appendChild(t);
-      for (const id of roster()) { const on = game.active.includes(id); const b = document.createElement('button'); b.textContent = `${on ? '● ' : '○ '}${fdata.characters[id].name}`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;background:' + (on ? '#3a2e12' : '#1c1810') + ';color:#fff;border:1px solid #c8a24a;font:inherit;text-align:left'; b.onclick = () => { if (on) { if (game.active.length > 1) game.active = game.active.filter((x) => x !== id); } else if (game.active.length < 3) game.active.push(id); else game.active = [...game.active.slice(1), id]; save(); draw(); }; el.appendChild(b); }
+      for (const id of roster()) { const on = game.active.includes(id); const b = document.createElement('button'); b.textContent = `${on ? '● ' : '○ '}${fdata.characters[id].name}`; b.style.cssText = 'display:block;margin:4px 0;padding:10px;background:' + (on ? '#3a2e12' : '#1c1810') + ';color:#fff;border:1px solid #c8a24a;font:inherit;text-align:left'; b.onclick = () => { if (on) { if (game.active.length > 1) game.active = game.active.filter((x) => x !== id); } else if (game.active.length < 3) game.active.push(id); else game.active = [...game.active.slice(1), id]; save(); draw(); }; const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:6px;align-items:stretch'; b.style.flex = '1'; row.appendChild(b);
+        if (MAP && questsFor(id).length) { const t = document.createElement('button'); const st = questsFor(id).map((x) => qOf(x.id).state); t.textContent = st.includes('ready') ? '대화 !' : st.includes('none') ? '대화 ·' : '대화'; t.style.cssText = 'margin:4px 0;padding:10px;background:#1c1810;color:#ffd98a;border:1px solid #c8a24a;font:inherit'; t.onclick = () => { el.remove(); talkGiver(id); }; row.appendChild(t); }
+        el.appendChild(row); }
       const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:8px;padding:10px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; c.onclick = () => el.remove(); el.appendChild(c); };
     draw(); document.body.appendChild(el); }
   window.__openParty = openParty;
   if (MAP) { const pb = document.createElement('button'); pb.id = 'partybtn'; pb.textContent = '파티'; pb.style.cssText = 'position:fixed;left:10px;bottom:56px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.85;z-index:5'; pb.onclick = openParty; document.body.appendChild(pb); }
-  function showEnding(ch) { game.flags['ending_' + ch] = 1; save(); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#05060af0;color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 20px/1.6 Galmuri11,sans-serif;text-align:center;padding:24px;z-index:30'; el.innerHTML = '<div>이음이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 1차 이야기 끝<br>플레이해 주셔서 고맙습니다.</div>'; const b = document.createElement('button'); b.textContent = '닫기'; b.style.cssText = 'padding:8px 18px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; b.onclick = () => el.remove(); el.appendChild(b); document.body.appendChild(el); }
+  function showEnding(ch) { game.flags['ending_' + ch] = 1; save(); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#05060af0;color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 20px/1.6 Galmuri11,sans-serif;text-align:center;padding:24px;z-index:30'; el.innerHTML = ch === 'ch12' ? '<div>첫 올이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 2부 끝<br>플레이해 주셔서 고맙습니다.</div>' : '<div>이음이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 1부 끝<br>이야기는 아직 이어진다.</div>'; const b = document.createElement('button'); b.textContent = '닫기'; b.style.cssText = 'padding:8px 18px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; b.onclick = () => el.remove(); el.appendChild(b); document.body.appendChild(el); }
   function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else if (MAP && giverTalk(n)) { /* quest dialogue */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;

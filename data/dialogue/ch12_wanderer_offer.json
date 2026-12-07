@@ -1,0 +1,60 @@
+{
+ "id": "ch12_wanderer_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "심층까지 내려가 줘. 최초의 이음까지.",
+    "en": "Descend to the depths. To the First Seam."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "마지막 부탁이야.",
+    "en": "My last request."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "갈게요.",
+      "en": "I will go."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "함께 가요.",
+      "en": "We go together."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "neutral",
+   "text": {
+    "ko": "고마워. ...끝까지 함께야.",
+    "en": "Thank you. ...Together to the end."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "함께라는 말, 좋네. 그래, 함께 가자.",
+    "en": "'Together'... I like that. Yes, together."
+   }
+  }
+ ]
+}

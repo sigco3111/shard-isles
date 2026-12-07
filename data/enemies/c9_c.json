@@ -1,0 +1,26 @@
+{
+ "id": "c9_c",
+ "since": 9,
+ "name": "공백 순례자",
+ "sprite": "e_skeleton_c9",
+ "stats": {
+  "hp": 240,
+  "atk": 27,
+  "def": 21,
+  "spd": 4
+ },
+ "exp": 52,
+ "gil": 34,
+ "skills": [
+  "hollow_touch",
+  "rift_bite"
+ ],
+ "elem": {
+  "weak": [
+   "fire"
+  ],
+  "resist": [
+   "lightning"
+  ]
+ }
+}

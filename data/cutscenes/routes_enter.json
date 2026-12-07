@@ -1,0 +1,31 @@
+{
+ "id": "routes_enter",
+ "skippable": true,
+ "note": "제안: routes 맵 이벤트 {\"id\":\"routes_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"routes_enter\"}. routes 노드 자체는 unlock.flags ['world_mended']로 잠금 제안. 맵 미작성, 카메라는 zoom만.",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.1
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch7_routes_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.5,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "routes_enter_seen"
+  }
+ ]
+}

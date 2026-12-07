@@ -1,0 +1,27 @@
+{
+ "id": "ch10_warden_cull",
+ "chapter": "ch10",
+ "title": {
+  "ko": "베틀 파수",
+  "en": "Loom Wardens"
+ },
+ "giver": "knight",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "loom_warden",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch10_knight_offer",
+  "active": "ch10_knight_active",
+  "ready": "ch10_knight_ready",
+  "claimed": "ch10_knight_claimed"
+ },
+ "note": "kill은 loom_warden 정확 id만."
+}

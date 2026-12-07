@@ -1,0 +1,8 @@
+{
+ "id": "tonic_c7",
+ "name": "해풍 회복약",
+ "hp": 158,
+ "target": "ally",
+ "count": 0,
+ "price": 60
+}

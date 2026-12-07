@@ -1,0 +1,37 @@
+{
+ "id": "ch7_routes_enter",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "자, 돛을 올려. 하늘길은 내 구역이야.",
+    "en": "Hoist the sail. The sky routes are my turf."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "틈 너머의 조각군... 바람이 이상해. 이음이 풀린 냄새가 나.",
+    "en": "The cluster beyond the gap... the wind is wrong. It smells of loosened seams."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "기점부터 잡자. 하늘길은 기점이 있어야 길이야.",
+    "en": "Waypoints first. A skyway is a road only once it has waypoints."
+   }
+  }
+ ]
+}

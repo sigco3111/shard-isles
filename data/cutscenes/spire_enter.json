@@ -1,0 +1,31 @@
+{
+ "id": "spire_enter",
+ "skippable": true,
+ "note": "제안: spire 맵 이벤트 {\"id\":\"spire_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"spire_enter\"}. 노드 잠금 unlock.flags ['memory_recovered']. weaver npc 신규(portrait 'weaver' 에셋 제안, 임시 miner 사용).",
+ "steps": [
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.15
+   },
+   "duration": 0.8,
+   "ease": "inout"
+  },
+  {
+   "type": "dialogue",
+   "ref": "ch10_spire_enter"
+  },
+  {
+   "type": "camera",
+   "to": {
+    "zoom": 1.0
+   },
+   "duration": 0.5,
+   "ease": "inout"
+  },
+  {
+   "type": "set",
+   "flag": "spire_enter_seen"
+  }
+ ]
+}

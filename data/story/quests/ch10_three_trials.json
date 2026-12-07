@@ -1,0 +1,38 @@
+{
+ "id": "ch10_three_trials",
+ "chapter": "ch10",
+ "title": {
+  "ko": "세 시련",
+  "en": "The Three Trials"
+ },
+ "giver": "weaver",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "trial_floor_1",
+   "need": 1
+  },
+  {
+   "type": "reach",
+   "target": "trial_floor_2",
+   "need": 1
+  },
+  {
+   "type": "reach",
+   "target": "trial_floor_3",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 200,
+  "exp": 150
+ },
+ "dialogue": {
+  "none": "ch10_weaver_offer",
+  "active": "ch10_weaver_active",
+  "ready": "ch10_weaver_ready",
+  "claimed": "ch10_weaver_claimed"
+ },
+ "note": "trial_floor_1/2/3는 spire 맵 zone id 제안. spire_trials_done은 reach 3개가 모두 채워지면 호스트가 설정(통합 결정). 수령 시 호스트가 ch10_quest_claimed 설정 → spire_forge.",
+ "ready_when_flag": "spire_trials_done"
+}

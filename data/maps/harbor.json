@@ -107,6 +107,17 @@
     26
    ],
    "note": "optional corner: chest, no combat"
+  },
+  {
+   "id": "ship_pier",
+   "type": "path",
+   "rect": [
+    2,
+    19,
+    9,
+    21
+   ],
+   "note": "pier to the far-sea ship"
   }
  ],
  "spawns": [
@@ -141,6 +152,17 @@
    "facing": [
     0,
     -1
+   ]
+  },
+  {
+   "id": "from_routes",
+   "pos": [
+    7,
+    20
+   ],
+   "facing": [
+    1,
+    0
    ]
   }
  ],
@@ -220,6 +242,20 @@
    },
    "requiresHint": {
     "flag": "mine_cleared"
+   }
+  },
+  {
+   "id": "to_routes",
+   "pos": [
+    3,
+    20
+   ],
+   "radius": 1.5,
+   "toNode": "routes",
+   "toMap": "routes",
+   "toSpawn": "from_harbor",
+   "requiresHint": {
+    "flag": "world_mended"
    }
   }
  ],

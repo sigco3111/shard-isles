@@ -1,0 +1,19 @@
+{
+ "id": "ch9_gunner_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "여섯 마리. 늪지야.",
+    "en": "Six. In the mire."
+   }
+  }
+ ]
+}

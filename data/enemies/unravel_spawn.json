@@ -1,0 +1,25 @@
+{
+ "id": "unravel_spawn",
+ "since": 12,
+ "name": "풀림의 파편",
+ "sprite": "e_skeleton_c10",
+ "elem": {
+  "weak": [
+   "fire"
+  ]
+ },
+ "stats": {
+  "hp": 194,
+  "atk": 37,
+  "def": 23,
+  "spd": 7,
+  "mag": 27,
+  "mdef": 18
+ },
+ "skills": [
+  "frayed_wail",
+  "cold_snip"
+ ],
+ "exp": 58,
+ "gil": 38
+}

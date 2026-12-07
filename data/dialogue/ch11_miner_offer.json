@@ -1,0 +1,60 @@
+{
+ "id": "ch11_miner_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "잔해 다섯 개를 정리하자. 이 섬이 가라앉지 않게.",
+    "en": "Let us clear five debris pieces, so this isle does not sink."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "도와줄 거지?",
+    "en": "You will help?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "도와줄게요.",
+      "en": "I will help."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "방패는 치울 때도 쓸모 있어.",
+    "en": "A shield helps in cleanup too."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "잔해는 무거워. 천천히 하되, 와 줘.",
+    "en": "Debris is heavy. Take time, but come."
+   }
+  }
+ ]
+}

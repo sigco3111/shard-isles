@@ -1,0 +1,339 @@
+{
+ "id": "routes",
+ "node": "routes",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "먼 바다의 항로",
+  "en": "Far Sea Routes"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 111,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "sky",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ]
+  ],
+  "wallHeight": 2
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ],
+   "note": "ship landing"
+  },
+  {
+   "id": "bridge",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "gull_field",
+   "type": "combat",
+   "rect": [
+    14,
+    12,
+    26,
+    22
+   ],
+   "encounterGroup": "gulls"
+  },
+  {
+   "id": "waypoint_a",
+   "type": "explore",
+   "rect": [
+    14,
+    5,
+    22,
+    10
+   ],
+   "note": "quest reach target"
+  },
+  {
+   "id": "waypoint_b",
+   "type": "explore",
+   "rect": [
+    16,
+    24,
+    26,
+    28
+   ],
+   "note": "quest reach target"
+  },
+  {
+   "id": "mid_route",
+   "type": "combat",
+   "rect": [
+    27,
+    12,
+    36,
+    20
+   ],
+   "encounterGroup": "storm",
+   "note": "mid-route storm scene"
+  },
+  {
+   "id": "waypoint_c",
+   "type": "explore",
+   "rect": [
+    36,
+    8,
+    42,
+    12
+   ],
+   "note": "quest reach target"
+  },
+  {
+   "id": "far_trail",
+   "type": "path",
+   "rect": [
+    36,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "gull_field",
+   "to": "waypoint_a",
+   "rect": [
+    18,
+    10,
+    20,
+    12
+   ]
+  },
+  {
+   "from": "gull_field",
+   "to": "waypoint_b",
+   "rect": [
+    19,
+    22,
+    22,
+    24
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_harbor",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_glassbloom",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_harbor",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "harbor",
+   "toMap": "harbor",
+   "toSpawn": "from_routes"
+  },
+  {
+   "id": "to_glassbloom",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "glassbloom",
+   "toMap": "glassbloom",
+   "toSpawn": "from_routes",
+   "requiresHint": {
+    "flag": "routes_charted"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "ship",
+   "type": "ship",
+   "pos": [
+    7,
+    17
+   ]
+  },
+  {
+   "id": "chest_wp_b",
+   "type": "chest",
+   "pos": [
+    21,
+    26
+   ],
+   "loot": {
+    "item": "ether",
+    "count": 2
+   },
+   "flag": "chest_routes_b"
+  },
+  {
+   "id": "sky_buoy_1",
+   "type": "pickup",
+   "pos": [
+    18,
+    7
+   ],
+   "item": "sky_buoy",
+   "count": 1,
+   "flag": "sky_buoy_1"
+  },
+  {
+   "id": "sky_buoy_2",
+   "type": "pickup",
+   "pos": [
+    24,
+    26
+   ],
+   "item": "sky_buoy",
+   "count": 1,
+   "flag": "sky_buoy_2"
+  },
+  {
+   "id": "sky_buoy_3",
+   "type": "pickup",
+   "pos": [
+    40,
+    10
+   ],
+   "item": "sky_buoy",
+   "count": 1,
+   "flag": "sky_buoy_3"
+  },
+  {
+   "id": "beacon_routes",
+   "type": "save_point",
+   "pos": [
+    12,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "routes_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "routes_enter"
+  },
+  {
+   "id": "routes_storm",
+   "anchor": [
+    31,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "routes_enter_seen"
+    ]
+   },
+   "script": "routes_storm"
+  },
+  {
+   "id": "routes_charted",
+   "anchor": [
+    7,
+    17
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "ch7_quest_claimed"
+   },
+   "script": "routes_charted"
+  }
+ ],
+ "encounters": {
+  "gulls": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "void_gull",
+     "void_gull"
+    ],
+    [
+     "void_gull",
+     "void_gull",
+     "void_gull"
+    ]
+   ]
+  },
+  "storm": {
+   "rate": 0,
+   "fixed": [
+    [
+     "void_gull",
+     "void_gull",
+     "void_gull"
+    ]
+   ],
+   "winFlag": "routes_storm_won",
+   "note": "scripted via emit; placeholder"
+  }
+ }
+}

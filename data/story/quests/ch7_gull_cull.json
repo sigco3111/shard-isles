@@ -1,0 +1,27 @@
+{
+ "id": "ch7_gull_cull",
+ "chapter": "ch7",
+ "title": {
+  "ko": "돛을 쪼는 새",
+  "en": "Birds Pecking the Sail"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_gull",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 80,
+  "exp": 60
+ },
+ "dialogue": {
+  "none": "ch7_gunner_offer",
+  "active": "ch7_gunner_active",
+  "ready": "ch7_gunner_ready",
+  "claimed": "ch7_gunner_claimed"
+ },
+ "note": "kill은 void_gull 정확 id만(집계 규칙 동일)."
+}

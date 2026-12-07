@@ -1,0 +1,19 @@
+{
+ "id": "ch8_miner_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "이 실이면 바늘이 한 단계 강해져. 방직공의 탑을 찾아야겠네.",
+    "en": "This thread strengthens the needle a stage. We should seek the Weaver's Spire."
+   }
+  }
+ ]
+}

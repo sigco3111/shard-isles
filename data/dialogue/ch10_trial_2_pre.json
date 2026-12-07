@@ -1,0 +1,28 @@
+{
+ "id": "ch10_trial_2_pre",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "둘째 시련: 풀린 올 참기. 이 올은 당기면 끊어지고, 놓으면 풀리네.",
+    "en": "Second trial: holding a loosened thread. Pull and it snaps; release and it unravels."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "호흡을 맞추게. 올의 호흡에.",
+    "en": "Match your breath. To the thread's breath."
+   }
+  }
+ ]
+}

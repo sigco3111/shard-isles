@@ -1,0 +1,60 @@
+{
+ "id": "ch12_gunner_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀림의 그릇 여섯. 최후의 사냥이야.",
+    "en": "Six spawn of the unraveling. The final hunt."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "같이 할래?",
+    "en": "With me?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "같이 가요.",
+      "en": "Together."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "마지막답게 크게 가자.",
+    "en": "Fitting for a finale: go big."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "마지막은 기다려주지 않아.",
+    "en": "Finales do not wait."
+   }
+  }
+ ]
+}

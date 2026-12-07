@@ -1,0 +1,23 @@
+{
+ "id": "c10_boss",
+ "since": 10,
+ "name": "끊긴 하늘의 장군",
+ "sprite": "lm_mw_boss10",
+ "stats": {
+  "hp": 1267,
+  "atk": 46,
+  "def": 22,
+  "mag": 32,
+  "mdef": 20,
+  "spd": 7
+ },
+ "exp": 506,
+ "gil": 322,
+ "skills": [
+  "severing_arc",
+  "frayed_wail",
+  "cold_snip",
+  "void_pulse"
+ ],
+ "boss": true
+}

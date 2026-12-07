@@ -1,0 +1,28 @@
+{
+ "id": "ch8_crystal_thread",
+ "chapter": "ch8",
+ "title": {
+  "ko": "결정 실",
+  "en": "The Crystal Thread"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "reach",
+   "target": "crystal_vein",
+   "need": 1
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch8_miner_offer",
+  "active": "ch8_miner_active",
+  "ready": "ch8_miner_ready",
+  "claimed": "ch8_miner_claimed"
+ },
+ "note": "crystal_vein은 glassbloom 맵 zone id 제안. 보스 이후 ready.",
+ "ready_when_flag": "glass_warden_defeated"
+}

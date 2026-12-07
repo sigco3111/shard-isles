@@ -1,0 +1,19 @@
+{
+ "id": "ch12_wanderer_claimed",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "떠돌이 마법사",
+  "en": "Wandering Mage"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "해냈군. ...아니, 해냈어, 우리가.",
+    "en": "You did it. ...No. We did."
+   }
+  }
+ ]
+}

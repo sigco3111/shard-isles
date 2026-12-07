@@ -1,0 +1,19 @@
+{
+ "id": "ch8_miner_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "결정 광맥은 섬 북쪽이야. 파수를 조심해.",
+    "en": "The crystal vein is north. Mind the warden."
+   }
+  }
+ ]
+}

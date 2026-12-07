@@ -1,0 +1,8 @@
+{
+ "id": "frayed_wail",
+ "name": "풀린 올의 울음",
+ "kind": "magic",
+ "power": 2.2,
+ "mp": 0,
+ "target": "all"
+}

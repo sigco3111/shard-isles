@@ -1,0 +1,8 @@
+{
+ "id": "dust_storm",
+ "name": "먼지 폭풍",
+ "kind": "magic",
+ "power": 1.9,
+ "mp": 0,
+ "target": "all"
+}

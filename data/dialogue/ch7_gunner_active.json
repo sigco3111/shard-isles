@@ -1,0 +1,19 @@
+{
+ "id": "ch7_gunner_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "사냥꾼 소녀",
+  "en": "Huntress Girl"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "공백새 여섯 마리. 돛이 찢기기 전에.",
+    "en": "Six void gulls. Before the sail tears."
+   }
+  }
+ ]
+}
