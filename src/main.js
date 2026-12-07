@@ -5,6 +5,7 @@ import { startBattle } from './game/battle.js';
 import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
+import { buildMapGrid, cellToWorld } from './game/maploader.js';
 
 const q = new URLSearchParams(location.search);
 const mode = q.get('scene') || 'field';
@@ -41,7 +42,10 @@ let onTap = null;
 }
 window.__orbit = orbit; window.__setTap = (f) => { onTap = f; }; window.__placeCam = placeCam;
 
-const VS = 0.25, grid = makeIsland();
+const MAP = q.get('map') ? await (await fetch(`${import.meta.env.BASE_URL}data/maps/${q.get('map')}.json`)).json() : null;
+const VS = 0.25, grid = MAP ? buildMapGrid(MAP) : makeIsland();
+const mapPos = (cell, dflt) => { if (!MAP || !cell) return dflt; const [x, z] = cellToWorld(MAP, cell); return [x, z]; };
+const mapNpc = (id) => MAP?.npcs?.find((n) => n.id === id)?.pos;
 const occ = createOccluderMaterial();
 const island = buildChunked(grid, { material: occ.material, vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
 if (mode !== 'world') scene.add(island.group);
@@ -98,10 +102,10 @@ const groundAt = (x = 0, z = 0) => (topAt(Math.round(x / VS + grid.X / 2), Math.
 async function field() {
   const hero = await sprite('lm_mw2', { bodyWorldH: 1.15 });
   const walker = createWalker(grid, { vs: VS, origin: [-grid.X * VS / 2, 0, -grid.Z * VS / 2] });
-  hero.root.position.set(-2, groundAt(-2, 0.4), 0.4); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
-  const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); wz.root.position.set(3.2, groundAt(3.2, 0.2), 0.2); wz.setFacingWorld(-1, 0); scene.add(wz.root);
-  const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
-  const mc = await sprite('lm_hk2', { bodyWorldH: 1.1 }); mc.root.position.set(-1.0, groundAt(-1.0, 2.2), 2.2); mc.setFacingWorld(1, -0.3); scene.add(mc.root);
+  const [hx, hz] = mapPos(MAP?.spawns?.[0]?.pos, [-2, 0.4]); hero.root.position.set(hx, groundAt(hx, hz), hz); hero.setAnim('idle'); hero.setFacingWorld(1, 0); scene.add(hero.root);
+  const wz = await sprite('lm_wz', { bodyWorldH: 1.15 }); { const [x, z] = mapPos(mapNpc('wanderer'), [3.2, 0.2]); wz.root.position.set(x, groundAt(x, z), z); } wz.setFacingWorld(-1, 0); scene.add(wz.root);
+  const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); { const [x, z] = mapPos(mapNpc('huntress'), [-4.5, -0.5]); hu.root.position.set(x, groundAt(x, z), z); } scene.add(hu.root);
+  const mc = await sprite('lm_hk2', { bodyWorldH: 1.1 }); { const [x, z] = mapPos(mapNpc('merchant'), [-1.0, 2.2]); mc.root.position.set(x, groundAt(x, z), z); } mc.setFacingWorld(1, -0.3); scene.add(mc.root);
   actors.push(hero, wz, hu, mc);
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
@@ -125,7 +129,8 @@ async function field() {
     if (Q.state === 'ready') { Q.state = 'claimed'; game.gil += 150; game.exp += 60; levelUp(); showHud('퀘스트 완료! 골드 150, EXP 60'); setTimeout(() => showHud(), 3500); return [['정말 해냈네! 약속한 보상이야. 골드 150, EXP 60.', 'You did it! Here is the reward: 150 gold, 60 EXP.']]; }
     return null; }
   window.__quest = () => game.quest; window.__questTalk = questTalk;
-  async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
+  const foeSpot = () => { if (!MAP) return [1.0, -1.6]; const z = MAP.zones.find((a) => a.type === 'combat'); return z ? cellToWorld(MAP, [(z.rect[0] + z.rect[2]) / 2, (z.rect[1] + z.rect[3]) / 2]) : null; };
+  async function spawnFoe() { const sp = foeSpot(); if (!sp) return; foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(sp[0], groundAt(sp[0], sp[1]), sp[1]); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
   async function encounter() {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
@@ -140,7 +145,7 @@ async function field() {
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
-    scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; inBattle = false;
+    if (foe) { scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; } inBattle = false;
     setTimeout(spawnFoe, 20000);
   }
   window.__encounter = encounter;
@@ -179,7 +184,14 @@ async function field() {
     draw(); document.body.appendChild(shopEl);
   }
   window.__shopOpen = () => !!shopEl;
-  const SPEED = 2.4, npcs = [wz, hu, mc]; mc.shop = true;
+  const SPEED = 2.4; let npcs = [wz, hu, mc]; mc.shop = true;
+  if (MAP) { // only the NPCs this map defines; extras (e.g. the miner) are created from map data
+    const have = new Set(MAP.npcs.map((n) => n.id)); const drop = (a, id) => { if (have.has(id)) return true; scene.remove(a.root); actors.splice(actors.indexOf(a), 1); return false; };
+    npcs = [drop(wz, 'wanderer') && wz, drop(hu, 'huntress') && hu, drop(mc, 'merchant') && mc].filter(Boolean);
+    for (const n of MAP.npcs) if (!['wanderer', 'huntress', 'merchant'].includes(n.id)) {
+      const a = await sprite(n.sprite === 'lm_mw' || n.id === 'miner' ? 'lm_mw' : n.sprite, { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
+      a.npc = { id: n.dialogue ?? n.id, name: n.id, portrait: n.dialogue ?? n.id }; npcs.push(a); }
+  }
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
   let route = [], pendingNpc = null;
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
