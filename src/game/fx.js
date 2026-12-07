@@ -2,7 +2,10 @@
 import * as THREE from 'three';
 const cache = new Map();
 const loader = new THREE.TextureLoader();
-export const FX_SETTINGS = { effects: true, shake: true };
+const lowEnd = typeof matchMedia !== 'undefined' && (matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency ?? 8) <= 4);
+export const FX_SETTINGS = { effects: true, shake: true, quality: lowEnd ? 'low' : 'high' };
+try { const q = localStorage.getItem('shard-isles-fxq'); if (q === 'high' || q === 'low' || q === 'off') FX_SETTINGS.quality = q; } catch {}
+FX_SETTINGS.effects = FX_SETTINGS.shake = FX_SETTINGS.quality !== 'off';
 // px->world scale and ground pivot (fraction of frame height where the ground line sits; null = centre)
 const DEF = {
   'hit-spark': { s: 0.016 }, 'crit-hit': { s: 0.02 }, 'bullet-impact': { s: 0.016 },

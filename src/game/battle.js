@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createBattle, mulberry32 } from 'diorama-engine';
 import { createFxPlayer, FX_SETTINGS, loadFx } from './fx.js';
+import { createGpuFx, QUALITY, QUALITY_NAME } from './fxgpu.js';
 
 const L = (o) => (typeof o === 'string' ? o : o?.ko ?? '');
 const css = (el, s) => { el.style.cssText = s; return el; };
@@ -39,8 +40,8 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   const menu = css(document.createElement('div'), 'position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;align-items:stretch;max-height:60vh;overflow:auto');
   const banner = css(document.createElement('div'), 'position:absolute;left:0;right:0;top:30%;text-align:center;font-size:30px;font-weight:700;text-shadow:0 2px 6px #000;display:none;pointer-events:auto');
   const fl = css(document.createElement('div'), 'position:absolute;inset:0;overflow:hidden;pointer-events:none');
-  const tg = btn('효과 켬', () => { FX_SETTINGS.effects = !FX_SETTINGS.effects; FX_SETTINGS.shake = FX_SETTINGS.effects; tg.textContent = FX_SETTINGS.effects ? '효과 켬' : '효과 끔'; try { localStorage.setItem('shard-isles-fx', FX_SETTINGS.effects ? '1' : '0'); } catch {} }, 'position:absolute;right:8px;top:30px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85');
-  try { if (localStorage.getItem('shard-isles-fx') === '0') { FX_SETTINGS.effects = FX_SETTINGS.shake = false; tg.textContent = '효과 끔'; } } catch {}
+  const tg = btn('', () => { FX_SETTINGS.quality = QUALITY[(QUALITY.indexOf(FX_SETTINGS.quality) + 1) % 3]; FX_SETTINGS.effects = FX_SETTINGS.shake = FX_SETTINGS.quality !== 'off'; tg.textContent = '효과 ' + QUALITY_NAME[FX_SETTINGS.quality]; try { localStorage.setItem('shard-isles-fxq', FX_SETTINGS.quality); } catch {} }, 'position:absolute;right:8px;top:30px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85');
+  tg.textContent = '효과 ' + QUALITY_NAME[FX_SETTINGS.quality];
   ui.append(fl, bars, menu, banner, tg);
   const rowOf = new Map();
   for (const u of b.units.filter((x) => x.side === 'ally')) {
@@ -73,6 +74,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   };
   const fxp = createFxPlayer(root); window.__fxp = fxp; window.__fxset = FX_SETTINGS;
   for (const n of ['hit-spark', 'crit-hit', 'sword-slash', 'spin-slash', 'bullet-impact', 'lightning-strike', 'fireball', 'small-explosion', 'dark-explosion', 'feather-burst', 'mana-burst']) loadFx(n);
+  const gpu = createGpuFx(root, () => FX_SETTINGS.quality); window.__gpu = gpu;
   const lastAct = {}; let shake = 0; const skOff = new THREE.Vector3();
   const at = (id, dy = 0.7) => { const a = vis.get(id); return a ? a.root.position.clone().setY(a.root.position.y + dy) : new THREE.Vector3(); };
   const faceFlip = (id) => (b.byId.get(id)?.side === 'foe');
@@ -80,20 +82,20 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   function hitFx(src, tgt, crit) {
     const act = lastAct[src] ?? {}, p = at(tgt), sk = act.skill, foe = b.byId.get(src)?.side === 'foe';
     if (act.type === 'limit') {
-      if (src === 'apprentice') { fxp.play('spin-slash', at(tgt, 0), { k: 1.1 }); fxp.play('crit-hit', p); shake = 0.5; }
-      else if (src === 'gunner') { fxp.play('crit-hit', p, { k: 1.8 }); fxp.play('bullet-impact', p, { k: 1.4 }); shake = 0.6; }
-      else { fxp.play('dark-explosion', at(tgt, 0), { k: 0.5 }); shake = 0.7; }
-    } else if (sk === 'spark') { fxp.play('lightning-strike', at(tgt, 0)); fxp.play('hit-spark', p, { k: 1.4, delay: 450 }); shake = 0.25; }
-    else if (sk === 'ember') { fxp.play('small-explosion', at(tgt, 0), { k: 0.7 }); }
+      if (src === 'apprentice') { gpu.burst('slash', p, { k: 1.4 }); fxp.play('spin-slash', at(tgt, 0), { k: 1.1 }); fxp.play('crit-hit', p); shake = 0.5; }
+      else if (src === 'gunner') { gpu.burst('crit', p, { k: 1.8 }); fxp.play('crit-hit', p, { k: 1.8 }); fxp.play('bullet-impact', p, { k: 1.4 }); shake = 0.6; }
+      else { gpu.burst('void', at(tgt, 0.4), { k: 1.3 }); fxp.play('dark-explosion', at(tgt, 0), { k: 0.5 }); shake = 0.7; }
+    } else if (sk === 'spark') { gpu.burst('spark', p, { k: 1.2, delay: 450 }); fxp.play('lightning-strike', at(tgt, 0)); fxp.play('hit-spark', p, { k: 1.4, delay: 450 }); shake = 0.25; }
+    else if (sk === 'ember') { gpu.burst('fire', at(tgt, 0.3), { k: 1.2 }); fxp.play('small-explosion', at(tgt, 0), { k: 0.7 }); }
     else if (sk === 'stitch_slash') { fxp.play('sword-slash', p, { k: 1.1 }); fxp.play('hit-spark', p, { delay: 120 }); }
     else if (sk === 'aimed_shot' || sk === 'volley') { fxp.play('bullet-impact', p, { k: 1 }); fxp.play('hit-spark', p, { k: 0.9, delay: 60 }); }
     else if (foe) { fxp.play('hit-spark', p, { k: 1.1 }); }
     else { fxp.play(src === 'gunner' ? 'bullet-impact' : 'sword-slash', p, { k: 0.9 }); fxp.play('hit-spark', p, { delay: 80 }); }
-    if (crit) { fxp.play('crit-hit', p, { k: 0.9 }); shake = Math.max(shake, 0.35); }
+    if (crit) { gpu.burst('crit', p); fxp.play('crit-hit', p, { k: 0.9 }); shake = Math.max(shake, 0.35); }
   }
   // ---- hit sparks (own implementation; effect ideas from pixelfx/elements demos) ----
   const sparks = [];
-  const burst = (id, color, n = 16, crit = false) => { const a = vis.get(id); if (!a) return; const pos = new Float32Array(n * 3), vel = []; const g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { pos.set([a.root.position.x, a.root.position.y + 0.6, a.root.position.z], i * 3); const th = Math.random() * Math.PI * 2, sp = (crit ? 3.2 : 2.2) * (0.5 + Math.random()); vel.push([Math.cos(th) * sp, 1.2 + Math.random() * 2.2, Math.sin(th) * sp]); } g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const m = new THREE.PointsMaterial({ color, size: crit ? 0.2 : 0.14, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); const pts = new THREE.Points(g, m); pts.frustumCulled = false; root.add(pts); sparks.push({ pts, vel, t: 0 }); };
+  const burst = (id, color, n = 16, crit = false) => { const a = vis.get(id); if (!a || !FX_SETTINGS.effects) return; const pos = new Float32Array(n * 3), vel = []; const g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { pos.set([a.root.position.x, a.root.position.y + 0.6, a.root.position.z], i * 3); const th = Math.random() * Math.PI * 2, sp = (crit ? 3.2 : 2.2) * (0.5 + Math.random()); vel.push([Math.cos(th) * sp, 1.2 + Math.random() * 2.2, Math.sin(th) * sp]); } g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const m = new THREE.PointsMaterial({ color, size: crit ? 0.2 : 0.14, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }); const pts = new THREE.Points(g, m); pts.frustumCulled = false; root.add(pts); sparks.push({ pts, vel, t: 0 }); };
   const tickSparks = (dt) => { for (let i = sparks.length - 1; i >= 0; i--) { const s = sparks[i]; s.t += dt; const p = s.pts.geometry.attributes.position; for (let j = 0; j < s.vel.length; j++) { s.vel[j][1] -= 9 * dt; p.setXYZ(j, p.getX(j) + s.vel[j][0] * dt, p.getY(j) + s.vel[j][1] * dt, p.getZ(j) + s.vel[j][2] * dt); } p.needsUpdate = true; s.pts.material.opacity = Math.max(0, 1 - s.t / 0.7); if (s.t > 0.7) { root.remove(s.pts); s.pts.geometry.dispose(); s.pts.material.dispose(); sparks.splice(i, 1); } } };
   // ---- float text ----
   const float = (id, text, color) => { const a = vis.get(id); if (!a) return; floaters.push({ id, el: fl.appendChild(div(`position:absolute;font-weight:800;font-size:22px;color:${color};text-shadow:0 2px 4px #000;white-space:nowrap`, text)), t0: performance.now() }); };
@@ -101,7 +103,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   b.on((e) => {
     if (e.t === 'act') { const a = b.byId.get(e.src); const tgt = e.action.target; if (e.action.type === 'attack' || e.action.type === 'skill' || e.action.type === 'limit') { lunge(e.src, tgt ?? [...vis.keys()].find((k) => b.byId.get(k).side !== a.side)); play(e.src, 'attack', 0.55); } }
     if (e.t === 'act') lastAct[e.src] = e.action;
-    if (e.t === 'heal' && e.src) later(150, () => fxp.play('feather-burst', at(e.tgt, 0.5), { k: 0.8 }));
+    if (e.t === 'heal' && e.src) later(150, () => { gpu.burst('holy', at(e.tgt, 0.3)); fxp.play('feather-burst', at(e.tgt, 0.5), { k: 0.8 }); });
     if (e.t === 'status' && e.on) later(150, () => fxp.play('mana-burst', at(e.tgt, 0.5), { k: 0.8 }));
     if (e.t === 'dmg' && e.src) later(200, () => hitFx(e.src, e.tgt, e.crit));
     if (e.t === 'dmg') later(220, () => { burst(e.tgt, e.crit ? 0xffd24a : (b.byId.get(e.tgt).side === 'ally' ? 0xff6a5a : 0xffe9b0), e.crit ? 26 : 14, !!e.crit); float(e.tgt, (e.crit ? '! ' : '') + e.amount, e.crit ? '#ffd24a' : '#ffffff'); if (b.byId.get(e.tgt).hp > 0) play(e.tgt, 'hit', 0.3); });
@@ -122,7 +124,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   // ---- per-frame ----
   const v = new THREE.Vector3();
   function update(dt) {
-    tickSparks(dt); fxp.update(dt);
+    tickSparks(dt); fxp.update(dt); gpu.update(dt, ctx.canvas.clientHeight || 540);
     cam.position.sub(skOff); if (FX_SETTINGS.shake && shake > 0) { skOff.set((Math.random() - 0.5) * shake * 0.5, (Math.random() - 0.5) * shake * 0.35, 0); shake = Math.max(0, shake - dt * 2.2); } else { skOff.set(0, 0, 0); shake = 0; } cam.position.add(skOff);
     const now = performance.now(); b.tick(dt);
     for (let i = timers.length - 1; i >= 0; i--) if (now >= timers[i].at) { const t = timers.splice(i, 1)[0]; t.fn(); }
@@ -138,6 +140,6 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     const cv = ctx.canvas.getBoundingClientRect();
     for (let i = floaters.length - 1; i >= 0; i--) { const f = floaters[i], k = (now - f.t0) / 1100; if (k >= 1) { f.el.remove(); floaters.splice(i, 1); continue; } const a = vis.get(f.id); v.copy(a.root.position); v.y += 1.2 + k * 0.5; v.project(cam); f.el.style.left = ((v.x + 1) / 2 * cv.width) + 'px'; f.el.style.top = ((1 - v.y) / 2 * cv.height) + 'px'; f.el.style.transform = 'translate(-50%,-50%)'; f.el.style.opacity = 1 - Math.max(0, k - 0.6) * 2.5; }
   }
-  const api = { items, battle: b, ui, done, update, vis, dispose() { cam.position.sub(skOff); fxp.dispose(); ui.remove(); for (const a of vis.values()) { scene.remove(a.root); a.dispose(); const i = ctx.actors.indexOf(a); if (i >= 0) ctx.actors.splice(i, 1); } scene.remove(root); } };
+  const api = { items, battle: b, ui, done, update, vis, dispose() { cam.position.sub(skOff); fxp.dispose(); gpu.dispose(); ui.remove(); for (const a of vis.values()) { scene.remove(a.root); a.dispose(); const i = ctx.actors.indexOf(a); if (i >= 0) ctx.actors.splice(i, 1); } scene.remove(root); } };
   return api;
 }
