@@ -27,7 +27,7 @@ const setDist = (d) => { orbit.dist = Math.max(5, Math.min(24, d)); placeCam(); 
   canvas.style.touchAction = 'none';
   canvas.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-    if (pts.size === 1) { orbit.az -= dx * 0.35; orbit.el = Math.max(15, Math.min(70, orbit.el + dy * 0.25)); placeCam(); }
+    if (pts.size === 1) { orbit.az -= dx * 0.35; orbit.el = Math.max(+(q.get("elmin") ?? 25), Math.min(70, orbit.el + dy * 0.25)); placeCam(); }
     else if (pts.size === 2) { const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pd > 0) setDist(orbit.dist * pd / d); pd = d; } });
   const up = (e) => { pts.delete(e.pointerId); pd = 0; };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
