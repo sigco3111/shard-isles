@@ -198,7 +198,7 @@ async function field() {
   }
   window.__shopOpen = () => !!shopEl;
   const SPEED = 2.4; let npcs = [wz, hu, mc]; mc.shop = true;
-  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep', ch13: 'star_reef', ch14: 'atlas_gate', ch15: 'drowned_spire', ch16: 'glass_abyss', ch17: 'thread_pillar', ch18: 'dawn_loom', ch19: 'starfell_cliff', ch20: 'tangle_reeds', ch21: 'hush_bazaar', ch22: 'warp_wastes', ch23: 'cloth_canyon', ch24: 'tangle_heart', ch25: 'fray_shore', ch26: 'mirror_quay', ch27: 'fray_marsh', ch28: 'twin_atelier', ch29: 'seam_arcade', ch30: 'double_seam' };
+  const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch6: 'gap', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep', ch13: 'star_reef', ch14: 'atlas_gate', ch15: 'drowned_spire', ch16: 'glass_abyss', ch17: 'thread_pillar', ch18: 'dawn_loom', ch19: 'starfell_cliff', ch20: 'tangle_reeds', ch21: 'hush_bazaar', ch22: 'warp_wastes', ch23: 'cloth_canyon', ch24: 'tangle_heart', ch25: 'fray_shore', ch26: 'mirror_quay', ch27: 'fray_marsh', ch28: 'twin_atelier', ch29: 'seam_arcade', ch30: 'double_seam' };
   if (MAP) { // quest givers without a map NPC are placed on the entry road so every chapter quest is reachable on foot
     try { const qids = (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []; const qds = await Promise.all(qids.filter((id) => !id.startsWith('ch1_')).map((id) => fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`).then((r) => r.json()).catch(() => null))); for (const qd of qds) { if (!qd) continue; if (QMAP[qd.chapter] === MAP.id && qd.giver && !MAP.npcs.some((n) => n.id === qd.giver)) { const slot = [[11, 15], [13, 15], [10, 17], [12, 17], [14, 17], [10, 15]][MAP.npcs.filter((n) => n.role === 'quest_giver' && n.auto).length % 6]; MAP.npcs.push({ id: qd.giver, sprite: null, pos: slot, role: 'quest_giver', auto: true }); } } } catch {}
   }
@@ -289,7 +289,7 @@ async function field() {
       for (const [da, db] of nbs) { const na = a + da, nb = b + db; if (Math.abs(na - hx) > n || Math.abs(nb - hz) > n) continue; const k = na + ',' + nb; if (seen.has(k)) continue; seen.set(k, true); const gy = walker.groundY(na * WK, nb * WK, y); if (gy === null) { if (nn < 899) { const ty = (topAt(Math.round(na * WK / VS + grid.X / 2), Math.round(nb * WK / VS + grid.Z / 2)) + 1) * VS; if (ty > y - 0.7 && ty < y + 3) { dm.position.set(na * WK, ty + 0.05, nb * WK); dm.updateMatrix(); noM.setMatrixAt(nn++, dm.matrix); } } continue; } q0.push([na, nb, gy]); } }
     okM.count = no; noM.count = nn; okM.instanceMatrix.needsUpdate = true; noM.instanceMatrix.needsUpdate = true; };
   const showWalk = (ms) => { walkUntil = Math.max(walkUntil, performance.now() + ms); };
-  window.__showWalk = showWalk; setInterval(() => { const on = performance.now() < walkUntil && !inBattle && !csRun && !dialogue.open && !!hero; if (on) walkRefresh(); if (on !== walkOn) { walkOn = on; okM.visible = noM.visible = on; } }, 250);
+  window.__showWalk = showWalk; window.__navT = () => navTarget; window.__findPath = (x, z) => { try { return walker.findPath({ x: hero.root.position.x, y: hero.root.position.y, z: hero.root.position.z }, { x, y: groundAt(x, z), z }) ?? []; } catch { return []; } }; setInterval(() => { const on = performance.now() < walkUntil && !inBattle && !csRun && !dialogue.open && !!hero; if (on) walkRefresh(); if (on !== walkOn) { walkOn = on; okM.visible = noM.visible = on; } }, 250);
   const plan = (to) => { const p = hero.root.position; route = walker.findPath({ x: p.x, y: p.y, z: p.z }, to); };
   onTap = (cx, cy) => {
     if (dialogue.open || shopEl || csRun || exitAsking) return;
@@ -324,7 +324,9 @@ async function field() {
   const objective = () => { // [destMapId, label] of the first open main objective
     const Qg = game.quest; if (Qg.state === 'none' && !game.flags.mine_gate_seen) return ['harbor', '사냥꾼 소녀에게 말 걸기', 'gunner']; if (Qg.state === 'active') return ['mine', '고블린 처치']; if (Qg.state === 'ready') return ['harbor', '사냥꾼 소녀에게 보고', 'gunner'];
     const list = Object.values(QDEFS).filter((d) => ['active', 'ready'].includes(qOf(d.id).state) && !d._side); list.sort((a, b) => (/_side_|daily_/.test(a.id) ? 1 : 0) - (/_side_|daily_/.test(b.id) ? 1 : 0));
-    const d = list[0]; if (!d) return null; const dest = DAILY_NODE[d.id] ?? QMAPQ[d.id] ?? QMAP[d.chapter]; return dest ? [dest, qTitle(d), qOf(d.id).state === 'ready' ? d.giver : null, d] : null; };
+    let d = list[0], accept = false;
+    if (!d) { d = Object.values(QDEFS).filter((x) => qOf(x.id).state === 'none' && !/_side_|daily_/.test(x.id) && (x.chapter !== 'epilogue' || game.flags.world_mended) && (QMAPQ[x.id] ?? QMAP[x.chapter])).sort((a, b) => a.chapter.localeCompare(b.chapter, undefined, { numeric: true }))[0]; accept = !!d; }
+    if (!d) return null; const dest = DAILY_NODE[d.id] ?? QMAPQ[d.id] ?? QMAP[d.chapter]; return dest ? [dest, qTitle(d) + (accept ? ' 받기' : ''), accept || qOf(d.id).state === 'ready' ? d.giver : null, d] : null; };
   const zc = (z) => cellToWorld(MAP, [(z.rect[0] + z.rect[2]) / 2, (z.rect[1] + z.rect[3]) / 2]);
   const localTarget = (d) => { if (!MAP || !d) return null; const sts = qOf(d.id).prog ?? []; const st = d.steps.find((x, i) => (sts[i] ?? 0) < (x.need ?? 1));
     const zs = MAP.zones ?? []; const bossZ = zs.find((z) => z.type === 'boss'); const npcOf = (id) => npcs.find((n) => n.mapId === id || n.npc?.id === id || n.npc?.portrait === id);
