@@ -103,10 +103,14 @@ async function field() {
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
   game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
+  const SAVE = 'shard-isles-save-v1';
+  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv })); } catch {} };
+  window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:600 14px system-ui,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
-  const showHud = (extra = '') => { const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (extra ? '\n' + extra : ''); }; showHud();
+  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (extra ? '\n' + extra : ''); }; showHud();
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
   async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
