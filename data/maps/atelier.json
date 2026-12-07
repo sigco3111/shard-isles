@@ -1,221 +1,251 @@
 {
- "id": "atelier",
- "node": "atelier",
- "kind": "town",
- "schema": 2,
- "name": {
-  "ko": "옛 공방",
-  "en": "Old Atelier"
- },
- "grid": {
-  "X": 48,
-  "Y": 24,
-  "Z": 32,
-  "vs": 0.25
- },
- "generator": {
-  "type": "isle",
-  "seed": 67,
-  "edge": 0.96,
-  "heightBase": 14,
-  "heightAmp": [
-   1.4,
-   1.0
+  "id": "atelier",
+  "node": "atelier",
+  "kind": "town",
+  "schema": 2,
+  "name": {
+    "ko": "옛 공방",
+    "en": "Old Atelier"
+  },
+  "grid": {
+    "X": 48,
+    "Y": 24,
+    "Z": 32,
+    "vs": 0.25
+  },
+  "generator": {
+    "type": "isle",
+    "seed": 67,
+    "edge": 0.96,
+    "heightBase": 14,
+    "heightAmp": [
+      1.4,
+      1
+    ],
+    "palette": "grass",
+    "trees": {
+      "density": 0
+    }
+  },
+  "zones": [
+    {
+      "id": "dock",
+      "type": "path",
+      "rect": [
+        2,
+        14,
+        9,
+        18
+      ]
+    },
+    {
+      "id": "road",
+      "type": "path",
+      "rect": [
+        9,
+        15,
+        14,
+        17
+      ]
+    },
+    {
+      "id": "plaza",
+      "type": "safe",
+      "rect": [
+        14,
+        11,
+        28,
+        21
+      ]
+    },
+    {
+      "id": "forge",
+      "type": "safe",
+      "rect": [
+        29,
+        12,
+        38,
+        20
+      ],
+      "note": "great needle forge"
+    },
+    {
+      "id": "garden",
+      "type": "explore",
+      "rect": [
+        8,
+        20,
+        16,
+        25
+      ],
+      "note": "optional corner: chest"
+    },
+    {
+      "id": "gap_trail",
+      "type": "path",
+      "rect": [
+        38,
+        15,
+        44,
+        17
+      ]
+    }
   ],
-  "palette": "grass",
-  "trees": {
-   "density": 0.0
-  }
- },
- "zones": [
-  {
-   "id": "dock",
-   "type": "path",
-   "rect": [
-    2,
-    14,
-    9,
-    18
-   ]
-  },
-  {
-   "id": "road",
-   "type": "path",
-   "rect": [
-    9,
-    15,
-    14,
-    17
-   ]
-  },
-  {
-   "id": "plaza",
-   "type": "safe",
-   "rect": [
-    14,
-    11,
-    28,
-    21
-   ]
-  },
-  {
-   "id": "forge",
-   "type": "safe",
-   "rect": [
-    29,
-    12,
-    38,
-    20
-   ],
-   "note": "great needle forge"
-  },
-  {
-   "id": "garden",
-   "type": "explore",
-   "rect": [
-    8,
-    20,
-    16,
-    25
-   ],
-   "note": "optional corner: chest"
-  },
-  {
-   "id": "gap_trail",
-   "type": "path",
-   "rect": [
-    38,
-    15,
-    44,
-    17
-   ]
-  }
- ],
- "spawns": [
-  {
-   "id": "from_seal",
-   "pos": [
-    6,
-    16
-   ],
-   "facing": [
-    1,
-    0
-   ]
-  },
-  {
-   "id": "from_gap",
-   "pos": [
-    40,
-    16
-   ],
-   "facing": [
-    -1,
-    0
-   ]
-  }
- ],
- "npcs": [
-  {
-   "id": "keeper",
-   "sprite": null,
-   "portrait": "keeper",
-   "pos": [
-    20,
-    13
-   ],
-   "facing": [
-    0,
-    1
-   ],
-   "dialogue": "ch5_keeper_offer",
-   "role": "quest_giver",
-   "note": "keeper portrait/sprite is a new asset proposal; temp miner portrait"
-  }
- ],
- "exits": [
-  {
-   "id": "to_seal",
-   "pos": [
-    3,
-    16
-   ],
-   "radius": 1.5,
-   "toNode": "seal",
-   "toMap": "seal",
-   "toSpawn": "from_atelier"
-  },
-  {
-   "id": "to_gap",
-   "pos": [
-    44,
-    16
-   ],
-   "radius": 1.5,
-   "toNode": "gap",
-   "toMap": "gap",
-   "toSpawn": "from_atelier",
-   "requiresHint": {
-    "flag": "great_needle_forged"
-   }
-  }
- ],
- "props": [
-  {
-   "id": "furnace",
-   "type": "forge",
-   "pos": [
-    34,
-    16
-   ]
-  },
-  {
-   "id": "chest_garden",
-   "type": "chest",
-   "pos": [
-    12,
-    23
-   ],
-   "loot": {
-    "item": "phoenix",
-    "count": 1
-   },
-   "flag": "chest_atelier_garden"
-  },
-  {
-   "id": "beacon_atelier",
-   "type": "save_point",
-   "pos": [
-    21,
-    16
-   ]
-  }
- ],
- "events": [
-  {
-   "id": "atelier_enter",
-   "anchor": [
-    6,
-    16
-   ],
-   "trigger": {
-    "type": "enter",
-    "once": true
-   },
-   "script": "atelier_enter"
-  },
-  {
-   "id": "atelier_forge",
-   "anchor": [
-    34,
-    16
-   ],
-   "trigger": {
-    "type": "flag",
-    "flag": "ch5_quest_claimed"
-   },
-   "script": "atelier_forge"
-  }
- ],
- "encounters": null
+  "spawns": [
+    {
+      "id": "from_seal",
+      "pos": [
+        6,
+        16
+      ],
+      "facing": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "from_gap",
+      "pos": [
+        40,
+        16
+      ],
+      "facing": [
+        -1,
+        0
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "keeper",
+      "sprite": null,
+      "portrait": "keeper",
+      "pos": [
+        20,
+        13
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "dialogue": "ch5_keeper_offer",
+      "role": "quest_giver",
+      "note": "keeper portrait/sprite is a new asset proposal; temp miner portrait"
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_seal",
+      "pos": [
+        3,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "seal",
+      "toMap": "seal",
+      "toSpawn": "from_atelier"
+    },
+    {
+      "id": "to_gap",
+      "pos": [
+        44,
+        16
+      ],
+      "radius": 1.5,
+      "toNode": "gap",
+      "toMap": "gap",
+      "toSpawn": "from_atelier",
+      "requiresHint": {
+        "flag": "great_needle_forged"
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "furnace",
+      "type": "forge",
+      "pos": [
+        34,
+        16
+      ]
+    },
+    {
+      "id": "chest_garden",
+      "type": "chest",
+      "pos": [
+        12,
+        23
+      ],
+      "loot": {
+        "item": "phoenix",
+        "count": 1
+      },
+      "flag": "chest_atelier_garden"
+    },
+    {
+      "id": "beacon_atelier",
+      "type": "save_point",
+      "pos": [
+        21,
+        16
+      ]
+    },
+    {
+      "id": "loose_1",
+      "type": "pickup",
+      "pos": [
+        14,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    },
+    {
+      "id": "loose_2",
+      "type": "pickup",
+      "pos": [
+        22,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    },
+    {
+      "id": "loose_3",
+      "type": "pickup",
+      "pos": [
+        30,
+        16
+      ],
+      "item": "loose_thread",
+      "count": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "atelier_enter",
+      "anchor": [
+        6,
+        16
+      ],
+      "trigger": {
+        "type": "enter",
+        "once": true
+      },
+      "script": "atelier_enter"
+    },
+    {
+      "id": "atelier_forge",
+      "anchor": [
+        34,
+        16
+      ],
+      "trigger": {
+        "type": "flag",
+        "flag": "ch5_quest_claimed"
+      },
+      "script": "atelier_forge"
+    }
+  ],
+  "encounters": null
 }

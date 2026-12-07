@@ -42,6 +42,7 @@ let onTap = null;
 }
 window.__orbit = orbit; window.__setTap = (f) => { onTap = f; }; window.__placeCam = placeCam;
 
+const DAILY_SPK = { merchant: [{ ko: '항구 상인', en: 'Harbor Merchant' }, 'knight'], miner: [{ ko: '광부 방패수', en: 'Miner Shieldbearer' }, 'miner'], commander: [{ ko: '요새 지휘관', en: 'Bastion Commander' }, 'knight'], thief: [{ ko: '도적', en: 'Thief' }, 'thief'], keeper: [{ ko: '공방지기', en: 'Keeper' }, 'miner'], wanderer: [{ ko: '떠돌이 마법사', en: 'Wandering Mage' }, 'wanderer'], weaver: [{ ko: '방직공', en: 'The Weaver' }, 'miner'] };
 const LASTMAP_KEY = 'shard-isles-lastmap';
 const MAP_ID = q.get('map') ?? (q.has('legacy') ? null : (q.has('fresh') ? 'harbor' : (() => { try { return localStorage.getItem(LASTMAP_KEY) || 'harbor'; } catch { return 'harbor'; } })()));
 const MAP = MAP_ID ? await (await fetch(`${import.meta.env.BASE_URL}data/maps/${MAP_ID}.json`)).json() : null;
@@ -76,7 +77,7 @@ const dialogue = (() => {
   }
   api.close = () => { api.open = false; box.style.display = 'none'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = ''; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = ''; const eq2 = document.getElementById('eqbtn'); if (eq2) eq2.style.display = ''; };
   box.addEventListener('click', () => { if (api.run.node?.choices?.length) return; api.run.advance(); render(); });
-  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
+  api.start = async (npc, lines) => { const d = await (await fetch(`${import.meta.env.BASE_URL}data/dialogue/${npc.id}.json`)).json(); if (npc.as && DAILY_SPK[npc.as]) { d.speaker = DAILY_SPK[npc.as][0]; d.portrait = DAILY_SPK[npc.as][1]; } if (lines?.length) { d.start = 'q0'; d.nodes = lines.map((t, i) => ({ id: 'q' + i, expr: 'neutral', text: { ko: t[0], en: t[1] ?? t[0] }, ...(i < lines.length - 1 ? { next: 'q' + (i + 1) } : {}) })); } api.data = d; api.run = createDialogue(d); api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
   api.showRun = (data, run) => { api.data = data; api.run = run; api.open = true; box.style.display = 'flex'; const nb = document.getElementById('ngbtn'); if (nb) nb.style.display = 'none'; const lb = document.getElementById('lgbtn'); if (lb) lb.style.display = 'none'; const eq = document.getElementById('eqbtn'); if (eq) eq.style.display = 'none'; render(); };
   api.box = box; window.__dialogue = api; return api;
 })();
@@ -284,6 +285,9 @@ async function field() {
   const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier', ch7: 'routes', ch8: 'glassbloom', ch9: 'sunken', ch10: 'spire', ch11: 'refuge', ch12: 'loomdeep' };
   const QDEFS = {};
   if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
+  const DAILY_NODE = {};
+  if (MAP) { try { const rp = await (await fetch(`${import.meta.env.BASE_URL}data/story/repeatables.json`)).json(); const dt = new Date(); const ds = `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, '0')}${String(dt.getDate()).padStart(2, '0')}`; let sd = +ds; const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; }; const pool = [...rp.templates]; for (let k = pool.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [pool[k], pool[j]] = [pool[j], pool[k]]; }
+    for (const t of pool.slice(0, rp.selection?.per_day ?? 3)) { const id = `daily_${ds}_${t.id}`; QDEFS[id] = { id, chapter: 'daily', title: { ko: `오늘의 풀림: ${t.title?.ko ?? t.id}`, en: `Today's Loosening: ${t.title?.en ?? t.id}` }, giver: t.giver, steps: t.steps.map((s) => ({ ...s, target: s.target === 'seam_depths' ? 'rift_depths' : s.target })), reward: t.reward, dialogue: rp.dialogue }; DAILY_NODE[id] = t.node; } } catch {} }
   const qOf = (id) => (game.qs[id] ??= { state: 'none', prog: [] });
   const qTitle = (d) => d.title?.[LANG] ?? d.title?.ko ?? d.id;
   const qDone = (d) => d.steps.filter((st, i) => st.type === 'fetch' ? (game.inv[st.target] ?? 0) >= (st.need ?? 1) : (qOf(d.id).prog[i] ?? 0) >= (st.need ?? 1)).length;
@@ -295,11 +299,11 @@ async function field() {
   dialogue.onNode = (nid) => { const d = pendingQuest; if (nid === 'accept' && d && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } };
   function giverTalk(n) { return talkGiver(n.mapId); }
   const QMAPQ = { ep_harbor_supplies: 'harbor', ep_fort_inspection: 'fort', ep_mine_leftovers: 'mine' };
-  function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && (QMAPQ[x.id] ?? QMAP[x.chapter]) === MAP?.id && (x.chapter !== 'epilogue' || game.flags.world_mended)); }
+  function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && (DAILY_NODE[x.id] ?? QMAPQ[x.id] ?? QMAP[x.chapter]) === MAP?.id && (!['epilogue', 'daily'].includes(x.chapter) || game.flags.world_mended)); }
   function talkGiver(gid) {
     const pr = (x) => ({ ready: 0, active: 1, none: 2, claimed: 3 })[qOf(x.id).state]; const d = questsFor(gid).sort((a, b) => pr(a) - pr(b))[0]; if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
     if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
-    const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did }, null); healAll(); return true; }
+    const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did, as: d.chapter === 'daily' ? d.giver : null }, null); healAll(); return true; }
   // props: chests and threads are picked up by walking near them
   const propMeshes = [];
   if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread', 'pickup', 'fragment'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
@@ -313,7 +317,7 @@ async function field() {
   function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
     const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
     if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
-  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); mapReady = true; window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
+  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); window.__allq = () => Object.keys(QDEFS); mapReady = true; window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
   // party
   const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
   function openParty() {
