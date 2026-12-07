@@ -142,7 +142,7 @@ async function field() {
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
-    if (res.result === 'victory') { if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += 2; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
+    if (res.result === 'victory') { if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += (opts.foes ?? ['goblin', 'skeleton', 'goblin']).filter((f) => /^goblin/.test(f)).length; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
@@ -243,7 +243,7 @@ async function field() {
   const evDone = (ev) => !!game.flags['ev_' + ev.script];
   function flagEvents() { if (!MAP || csRun || inBattle) return; for (const ev of MAP.events ?? []) if (ev.trigger.type === 'flag' && flagOn(ev.trigger.flag) && !evDone(ev) && reqOk(ev)) { runCutscene(ev.script); return; } }
   let builtMaps = null; fetch(`${import.meta.env.BASE_URL}data/manifest.json`).then((r) => r.json()).then((m) => { builtMaps = m.maps ?? []; });
-  let exitMsgAt = 0; window.__endCs = () => { csQueue.length = 0; finishCutscene(); }; window.__dbg = () => ({ builtMaps, cell: nodeCell(), cs: !!csRun, dlg: dialogue.open, exits: (MAP.exits || []).map((e) => e.pos) });
+  let exitMsgAt = 0; window.__endCs = () => { csQueue.length = 0; finishCutscene(); }; window.__dbg = () => ({ builtMaps, cell: nodeCell(), cs: !!csRun, csId: csRun?.id, dlg: dialogue.open, exits: (MAP.exits || []).map((e) => e.pos) });
   let exitArmed = false;
   function exitTick(cx, cz) {
     if (!(MAP.exits ?? []).some((ex) => Math.hypot(cx - ex.pos[0], cz - ex.pos[1]) <= (ex.radius ?? 1.5) + 0.5)) { exitArmed = true; return; }
