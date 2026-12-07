@@ -143,7 +143,7 @@ async function field() {
   }
   window.__shopOpen = () => !!shopEl;
   const SPEED = 2.4, npcs = [wz, hu, mc]; mc.shop = true;
-  wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '포수 소녀', portrait: 'gunner' };
+  wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
   let route = [], pendingNpc = null;
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
   marker.rotation.x = -Math.PI / 2; marker.visible = false; marker.renderOrder = 20; scene.add(marker);
