@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import { createBattle, mulberry32 } from 'diorama-engine';
+import { createBattle, mulberry32, autoStep } from 'diorama-engine';
+import { AUTO, saveAuto, openAutoPanel } from './autoui.js';
 import { createFxPlayer, FX_SETTINGS, loadFx } from './fx.js';
 import { createGpuFx, QUALITY, QUALITY_NAME } from './fxgpu.js';
 
@@ -36,21 +37,25 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   const lunge = (id, tgtId) => { const a = vis.get(id), t = vis.get(tgtId); if (!a || !t) return; const dx = t.home.x - a.home.x; a.lunge = { t0: performance.now(), dir: Math.sign(dx) || 1, amt: Math.min(1.6, Math.abs(dx) - 0.8) }; };
   // ---- UI ----
   const ui = css(document.createElement('div'), 'position:fixed;inset:0;pointer-events:none;font:15px/1.4 Galmuri11,sans-serif;color:#f3ead2;z-index:4'); document.body.appendChild(ui);
-  const bars = css(document.createElement('div'), 'position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-width:min(52vw,360px)');
+  const bars = css(document.createElement('div'), 'position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:5px;pointer-events:none;width:min(56vw,360px);box-sizing:border-box');
   const menu = css(document.createElement('div'), 'position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;align-items:stretch;max-height:60vh;overflow:auto');
   const banner = css(document.createElement('div'), 'position:absolute;left:0;right:0;top:30%;text-align:center;font-size:30px;font-weight:700;text-shadow:0 2px 6px #000;display:none;pointer-events:auto');
   const fl = css(document.createElement('div'), 'position:absolute;inset:0;overflow:hidden;pointer-events:none');
   const tg = btn('', () => { FX_SETTINGS.quality = QUALITY[(QUALITY.indexOf(FX_SETTINGS.quality) + 1) % 3]; FX_SETTINGS.effects = FX_SETTINGS.shake = FX_SETTINGS.quality !== 'off'; tg.textContent = '효과 ' + QUALITY_NAME[FX_SETTINGS.quality]; try { localStorage.setItem('shard-isles-fxq', FX_SETTINGS.quality); } catch {} }, 'position:absolute;right:8px;top:30px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85');
   tg.textContent = '효과 ' + QUALITY_NAME[FX_SETTINGS.quality];
-  ui.append(fl, bars, menu, banner, tg);
+  const ab = btn('', () => { AUTO.on = !AUTO.on; saveAuto(); ab.textContent = AUTO.on ? '위임 켬' : '위임 끔'; ab.style.borderColor = AUTO.on ? '#ffd77a' : '#c8a24a'; if (!AUTO.on) { shownFor = null; menu.textContent = ''; } }, 'position:absolute;right:8px;top:58px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.95');
+  const ob = btn('위임 설정', () => openAutoPanel(ui, units.filter((u) => u.side === 'ally'), () => { shownFor = null; }), 'position:absolute;right:8px;top:86px;padding:4px 8px;font-size:12px;pointer-events:auto;opacity:.85');
+  ab.textContent = AUTO.on ? '위임 켬' : '위임 끔'; if (AUTO.on) ab.style.borderColor = '#ffd77a'; window.__auto = AUTO;
+  let autoAcc = 0;
+  ui.append(fl, bars, menu, banner, tg, ab, ob);
   const rowOf = new Map();
   for (const u of b.units.filter((x) => x.side === 'ally')) {
     const mk = (c) => { const o = div('height:6px;background:#00000088;border-radius:2px;overflow:hidden'), i = div(`height:100%;width:100%;background:${c}`); o.appendChild(i); return [o, i]; };
-    const r = div('background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:4px 8px;display:grid;grid-template-columns:104px 1fr;white-space:nowrap;font-size:13px;gap:2px 8px;align-items:center');
-    const nm = div('font-weight:700;color:' + (u.accent ?? '#fff'), u.name.length > 6 ? u.name.slice(0, 6) : u.name); const info = div('font-size:12px;opacity:.9');
+    const r = div('background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:4px 8px;box-sizing:border-box;min-width:0;overflow:hidden;font-size:13px');
+    const nm = div('font-weight:700;font-size:12px;white-space:nowrap;color:' + (u.accent ?? '#fff'), u.name.length > 6 ? u.name.slice(0, 6) : u.name); const info = div('font-size:11px;opacity:.9;white-space:nowrap;min-width:0'); const head = div('display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;min-width:0'); head.append(nm, info);
     const [hpO, hpI] = mk('#58c870'), [mpO, mpI] = mk('#58a0e8'), [atO, atI] = mk('#f0c040'), [liO, liI] = mk('#e060d0');
-    const stack = div('display:flex;flex-direction:column;gap:2px'); stack.append(info, hpO, mpO, atO, liO);
-    r.append(nm, stack); bars.appendChild(r); rowOf.set(u.id, { r, info, hpI, mpI, atI, liI });
+    const stack = div('display:flex;flex-direction:column;gap:2px'); stack.append(hpO, mpO, atO, liO);
+    r.append(head, stack); bars.appendChild(r); rowOf.set(u.id, { r, info, hpI, mpI, atI, liI });
   }
   const refresh = () => {
     for (const [id, o] of rowOf) { const u = b.byId.get(id); o.info.textContent = `HP ${u.hp}/${u.maxHp}  MP ${u.mp}/${u.maxMp}${u.limit >= 100 ? '  LIMIT!' : ''}`; o.hpI.style.width = (u.hp / u.maxHp * 100) + '%'; o.mpI.style.width = (u.maxMp ? u.mp / u.maxMp * 100 : 0) + '%'; o.atI.style.width = (u.atb) + '%'; o.atI.style.background = u.ready ? '#fff3a0' : '#f0c040'; o.liI.style.width = u.limit + '%'; o.r.style.opacity = u.alive ? 1 : 0.45; o.r.style.borderColor = b.active?.id === id ? '#ffe070' : '#ffffff33'; }
@@ -124,6 +129,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   // ---- per-frame ----
   const v = new THREE.Vector3();
   function update(dt) {
+    if (AUTO.on && !b.over) { autoAcc += dt; if (autoAcc > 0.45) { autoAcc = 0; autoStep(b, AUTO.policy, { skills: data.skills, items }); } }
     tickSparks(dt); fxp.update(dt); gpu.update(dt, ctx.canvas.clientHeight || 540);
     cam.position.sub(skOff); if (FX_SETTINGS.shake && shake > 0) { skOff.set((Math.random() - 0.5) * shake * 0.5, (Math.random() - 0.5) * shake * 0.35, 0); shake = Math.max(0, shake - dt * 2.2); } else { skOff.set(0, 0, 0); shake = 0; } cam.position.add(skOff);
     const now = performance.now(); b.tick(dt);
@@ -133,9 +139,9 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
       if (a.lunge) { const k = (now - a.lunge.t0) / 520; if (k >= 1) { a.lunge = null; a.root.position.x = a.home.x; } else a.root.position.x = a.home.x + a.lunge.dir * a.lunge.amt * Math.sin(Math.min(1, k) * Math.PI); }
     }
     const act = b.over ? null : b.active;
-    if (act && (mode === 'root') && shownFor !== act.id) { cmdRoot(act); shownFor = act.id; }
+    if (act && AUTO.on && !AUTO.policy.overrides[act.id]?.manual) { if (menu.firstChild) menu.textContent = ''; shownFor = null; } else if (act && (mode === 'root') && shownFor !== act.id) { cmdRoot(act); shownFor = act.id; }
     if (!act && !b.over) { if (mode !== 'root') mode = 'root'; if (shownFor) { menu.textContent = ''; shownFor = null; } }
-    if (act && mode === 'root' && shownFor === act.id && !menu.firstChild) { cmdRoot(act); }
+    if (act && !(AUTO.on && !AUTO.policy.overrides[act.id]?.manual) && mode === 'root' && shownFor === act.id && !menu.firstChild) { cmdRoot(act); }
     refresh();
     const cv = ctx.canvas.getBoundingClientRect();
     for (let i = floaters.length - 1; i >= 0; i--) { const f = floaters[i], k = (now - f.t0) / 1100; if (k >= 1) { f.el.remove(); floaters.splice(i, 1); continue; } const a = vis.get(f.id); v.copy(a.root.position); v.y += 1.2 + k * 0.5; v.project(cam); f.el.style.left = ((v.x + 1) / 2 * cv.width) + 'px'; f.el.style.top = ((1 - v.y) / 2 * cv.height) + 'px'; f.el.style.transform = 'translate(-50%,-50%)'; f.el.style.opacity = 1 - Math.max(0, k - 0.6) * 2.5; }
