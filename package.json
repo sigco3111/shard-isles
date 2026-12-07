@@ -4,7 +4,18 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview", "validate": "node ../diorama-tools/bin/validate.js data" },
-  "dependencies": { "diorama-engine": "file:../diorama-engine", "three": "0.170.0" },
-  "devDependencies": { "vite": "^8.0.0" }
+  "scripts": {
+    "dev": "node scripts/manifest.mjs && vite",
+    "build": "node scripts/manifest.mjs && vite build",
+    "preview": "vite preview",
+    "validate": "node ../diorama-tools/bin/validate.js data",
+    "manifest": "node scripts/manifest.mjs"
+  },
+  "dependencies": {
+    "diorama-engine": "file:../diorama-engine",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  }
 }

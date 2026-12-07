@@ -1,0 +1,107 @@
+import * as THREE from 'three';
+import { createBattle, mulberry32 } from 'diorama-engine';
+
+const L = (o) => (typeof o === 'string' ? o : o?.ko ?? '');
+const css = (el, s) => { el.style.cssText = s; return el; };
+const div = (s, txt = '') => { const e = css(document.createElement('div'), s); if (txt) e.textContent = txt; return e; };
+const btn = (txt, on, s = '') => { const b = css(document.createElement('button'), 'padding:9px 12px;border-radius:8px;border:1px solid #ffffff55;background:#2a3350;color:#f3ead2;font:15px system-ui,sans-serif;min-width:64px;' + s); b.textContent = txt; b.onclick = (e) => { e.stopPropagation(); on(); }; return b; };
+
+/**
+ * Sets up a battle in the current three scene. ctx: { scene, cam, canvas, sprite(id,opts), groundAt(x,z), actors:[], data, seed? }
+ * Returns { battle, ui, done: Promise<result>, dispose() }
+ */
+export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true }) {
+  const { data, scene, cam } = ctx;
+  const units = [];
+  party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: { ...c.stats }, skills: c.skills, limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
+  foes.forEach((id, i) => { const e = data.enemies[id]; units.push({ id: `${id}${i}`, side: 'foe', name: e.name, stats: { ...e.stats }, elem: e.elem, skills: e.skills, exp: e.exp, gil: e.gil, sprite: e.sprite }); });
+  const items = JSON.parse(JSON.stringify(data.items));
+  const b = createBattle({ units, skills: data.skills, items, rng: mulberry32(seed), wait });
+  const vis = new Map(); const timers = []; const floaters = []; const root = new THREE.Group(); scene.add(root);
+  // ---- actors ----
+  const allyZ = [0.3, 2.3, -1.9], foeZ = [1.9, -0.4, -2.3, 0.7];
+  let ai = 0, fi = 0;
+  for (const u of b.units) {
+    const ally = u.side === 'ally', z = ally ? allyZ[ai++] ?? 0 : foeZ[fi++] ?? 0, x = ally ? -2.6 : 2.6;
+    const a = await ctx.sprite(u.sprite, { bodyWorldH: ally ? (u.sprite === 'lm_hu2' ? 1.0 : 1.2) : (u.sprite === 'e_skeleton' ? 1.3 : 1.0), facing: ally ? 1 : -1 });
+    a.root.position.set(x, ctx.groundAt(x, z), z); a.home = a.root.position.clone(); a.setFacingWorld(ally ? 1 : -1, 0); root.add(a.root); ctx.actors.push(a); vis.set(u.id, a);
+  }
+  const play = (id, anim, dur, then = 'idle') => { const a = vis.get(id); if (!a || b.byId.get(id).hp <= 0 && anim !== 'death') return; a.setAnim(anim, { restart: true }); a.lock = performance.now() + dur * 1000; a.after = then; };
+  const later = (ms, fn) => timers.push({ at: performance.now() + ms, fn });
+  const lunge = (id, tgtId) => { const a = vis.get(id), t = vis.get(tgtId); if (!a || !t) return; const dx = t.home.x - a.home.x; a.lunge = { t0: performance.now(), dir: Math.sign(dx) || 1, amt: Math.min(1.6, Math.abs(dx) - 0.8) }; };
+  // ---- UI ----
+  const ui = css(document.createElement('div'), 'position:fixed;inset:0;pointer-events:none;font:15px/1.4 system-ui,sans-serif;color:#f3ead2;z-index:4'); document.body.appendChild(ui);
+  const bars = css(document.createElement('div'), 'position:absolute;left:8px;bottom:8px;display:flex;flex-direction:column;gap:5px;pointer-events:none;max-width:min(52vw,360px)');
+  const menu = css(document.createElement('div'), 'position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;pointer-events:auto;align-items:stretch;max-height:60vh;overflow:auto');
+  const banner = css(document.createElement('div'), 'position:absolute;left:0;right:0;top:30%;text-align:center;font-size:30px;font-weight:700;text-shadow:0 2px 6px #000;display:none;pointer-events:auto');
+  const fl = css(document.createElement('div'), 'position:absolute;inset:0;overflow:hidden;pointer-events:none');
+  ui.append(fl, bars, menu, banner);
+  const rowOf = new Map();
+  for (const u of b.units.filter((x) => x.side === 'ally')) {
+    const mk = (c) => { const o = div('height:6px;background:#00000088;border-radius:3px;overflow:hidden'), i = div(`height:100%;width:100%;background:${c}`); o.appendChild(i); return [o, i]; };
+    const r = div('background:#101420d0;border:2px solid #ffffff33;border-radius:8px;padding:4px 8px;display:grid;grid-template-columns:76px 1fr;gap:2px 8px;align-items:center');
+    const nm = div('font-weight:700;color:' + (u.accent ?? '#fff'), u.name.length > 6 ? u.name.slice(0, 6) : u.name); const info = div('font-size:12px;opacity:.9');
+    const [hpO, hpI] = mk('#58c870'), [mpO, mpI] = mk('#58a0e8'), [atO, atI] = mk('#f0c040'), [liO, liI] = mk('#e060d0');
+    const stack = div('display:flex;flex-direction:column;gap:2px'); stack.append(info, hpO, mpO, atO, liO);
+    r.append(nm, stack); bars.appendChild(r); rowOf.set(u.id, { r, info, hpI, mpI, atI, liI });
+  }
+  const refresh = () => {
+    for (const [id, o] of rowOf) { const u = b.byId.get(id); o.info.textContent = `HP ${u.hp}/${u.maxHp}  MP ${u.mp}/${u.maxMp}${u.limit >= 100 ? '  LIMIT!' : ''}`; o.hpI.style.width = (u.hp / u.maxHp * 100) + '%'; o.mpI.style.width = (u.maxMp ? u.mp / u.maxMp * 100 : 0) + '%'; o.atI.style.width = (u.atb) + '%'; o.atI.style.background = u.ready ? '#fff3a0' : '#f0c040'; o.liI.style.width = u.limit + '%'; o.r.style.opacity = u.alive ? 1 : 0.45; o.r.style.borderColor = b.active?.id === id ? '#ffe070' : '#ffffff33'; }
+  };
+  let mode = 'root', pendingAct = null, shownFor = null;
+  const targetsFor = (t) => (t === 'one' ? b.units.filter((u) => u.side === 'foe' && u.alive) : t === 'ally' ? b.units.filter((u) => u.side === 'ally' && u.alive) : null);
+  const chooseTarget = (act, kind) => { // kind: 'one' (foes) | 'ally'
+    const list = targetsFor(kind); menu.textContent = '';
+    for (const t of list) { const hint = kind === 'one' ? '' : ` (${t.hp}/${t.maxHp})`; menu.appendChild(btn(t.name + hint, () => { b.command({ ...act, target: t.id }); mode = 'root'; })); }
+    menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a'));
+  };
+  const cmdRoot = (u) => {
+    menu.textContent = '';
+    const head = div('background:#101420d0;border:2px solid #ffe070;border-radius:8px;padding:4px 10px;text-align:center;font-weight:700', u.name); menu.appendChild(head);
+    menu.appendChild(btn('공격', () => { mode = 'target'; chooseTarget({ type: 'attack' }, 'one'); }));
+    menu.appendChild(btn('기술', () => { mode = 'skills'; menu.textContent = ''; for (const id of u.skills ?? []) { const s = data.skills[id]; const ok = (s.mp ?? 0) <= u.mp; const bt = btn(`${s.name}  MP${s.mp}`, () => { if (!ok) return; const t = s.target; if (t === 'one' || t === 'ally') { mode = 'target'; chooseTarget({ type: 'skill', skill: id }, t); } else { b.command({ type: 'skill', skill: id }); mode = 'root'; } }, ok ? '' : 'opacity:.4'); menu.appendChild(bt); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
+    menu.appendChild(btn('아이템', () => { mode = 'items'; menu.textContent = ''; for (const [id, it] of Object.entries(items)) { if ((it.count ?? 1) <= 0) continue; menu.appendChild(btn(`${it.name} x${it.count}`, () => { mode = 'target'; chooseTarget({ type: 'item', item: id }, 'ally'); })); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
+    menu.appendChild(btn('방어', () => { b.command({ type: 'defend' }); }));
+    if (u.limit >= 100) menu.appendChild(btn(`한계돌파: ${u.limitSkill?.name ?? ''}`, () => b.command({ type: 'limit' }), 'background:#6a2a6a;border-color:#ffb0f0'));
+    menu.appendChild(btn('도망', () => { b.command({ type: 'flee' }); }, 'background:#3a2a2a'));
+  };
+  // ---- float text ----
+  const float = (id, text, color) => { const a = vis.get(id); if (!a) return; floaters.push({ id, el: fl.appendChild(div(`position:absolute;font-weight:800;font-size:22px;color:${color};text-shadow:0 2px 4px #000;white-space:nowrap`, text)), t0: performance.now() }); };
+  let resolveDone; const done = new Promise((r) => { resolveDone = r; });
+  b.on((e) => {
+    if (e.t === 'act') { const a = b.byId.get(e.src); const tgt = e.action.target; if (e.action.type === 'attack' || e.action.type === 'skill' || e.action.type === 'limit') { lunge(e.src, tgt ?? [...vis.keys()].find((k) => b.byId.get(k).side !== a.side)); play(e.src, 'attack', 0.55); } }
+    if (e.t === 'dmg') later(220, () => { float(e.tgt, (e.crit ? '! ' : '') + e.amount, e.crit ? '#ffd24a' : '#ffffff'); if (b.byId.get(e.tgt).hp > 0) play(e.tgt, 'hit', 0.3); });
+    if (e.t === 'heal') later(150, () => float(e.tgt, '+' + e.amount, '#7dff9b'));
+    if (e.t === 'miss') later(100, () => float(e.src, e.reason === 'flee' ? '도망 실패' : '실패', '#aaa'));
+    if (e.t === 'status') later(150, () => float(e.tgt, (e.on ? '' : '해제:') + ({ slow: '둔화', haste: '가속', poison: '독' }[e.status] ?? e.status), '#c0a0ff'));
+    if (e.t === 'ko') later(260, () => { const a = vis.get(e.tgt); if (a) { a.setAnim('death', { restart: true }); a.lock = Infinity; a.after = 'death'; } });
+    if (e.t === 'limit') later(0, () => { const a = vis.get(e.src); if (a) float(e.src, 'LIMIT BREAK', '#ff9af0'); });
+    if (e.t === 'end') later(900, () => finish(e.result));
+  });
+  function finish(result) {
+    menu.textContent = ''; banner.style.display = 'block';
+    const r = b.rewards();
+    banner.textContent = result === 'victory' ? `승리!  EXP ${r.exp}  골드 ${r.gil}` : result === 'fled' ? '도망쳤다' : '전멸...';
+    const sub = div('font-size:16px;font-weight:400;margin-top:8px;opacity:.8', '탭하여 계속'); banner.appendChild(sub);
+    banner.onclick = () => { banner.onclick = null; resolveDone({ result, rewards: r, party: b.units.filter((u) => u.side === 'ally').map((u) => ({ id: u.id, hp: u.hp, mp: u.mp })) }); };
+  }
+  // ---- per-frame ----
+  const v = new THREE.Vector3();
+  function update(dt) {
+    const now = performance.now(); b.tick(dt);
+    for (let i = timers.length - 1; i >= 0; i--) if (now >= timers[i].at) { const t = timers.splice(i, 1)[0]; t.fn(); }
+    for (const [id, a] of vis) {
+      if (a.lock && now >= a.lock && a.lock !== Infinity) { a.setAnim(a.after ?? 'idle', { restart: true }); a.lock = 0; }
+      if (a.lunge) { const k = (now - a.lunge.t0) / 520; if (k >= 1) { a.lunge = null; a.root.position.x = a.home.x; } else a.root.position.x = a.home.x + a.lunge.dir * a.lunge.amt * Math.sin(Math.min(1, k) * Math.PI); }
+    }
+    const act = b.over ? null : b.active;
+    if (act && (mode === 'root') && shownFor !== act.id) { cmdRoot(act); shownFor = act.id; }
+    if (!act && !b.over) { if (mode !== 'root') mode = 'root'; if (shownFor) { menu.textContent = ''; shownFor = null; } }
+    if (act && mode === 'root' && shownFor === act.id && !menu.firstChild) { cmdRoot(act); }
+    refresh();
+    const cv = ctx.canvas.getBoundingClientRect();
+    for (let i = floaters.length - 1; i >= 0; i--) { const f = floaters[i], k = (now - f.t0) / 1100; if (k >= 1) { f.el.remove(); floaters.splice(i, 1); continue; } const a = vis.get(f.id); v.copy(a.root.position); v.y += 1.2 + k * 0.5; v.project(cam); f.el.style.left = ((v.x + 1) / 2 * cv.width) + 'px'; f.el.style.top = ((1 - v.y) / 2 * cv.height) + 'px'; f.el.style.transform = 'translate(-50%,-50%)'; f.el.style.opacity = 1 - Math.max(0, k - 0.6) * 2.5; }
+  }
+  const api = { battle: b, ui, done, update, vis, dispose() { ui.remove(); for (const a of vis.values()) { scene.remove(a.root); a.dispose(); const i = ctx.actors.indexOf(a); if (i >= 0) ctx.actors.splice(i, 1); } scene.remove(root); } };
+  return api;
+}

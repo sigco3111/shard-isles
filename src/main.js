@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { buildChunked, createSpriteActor, createOccluderMaterial, createWalker, createDialogue } from 'diorama-engine';
+import { loadData } from './game/data.js';
+import { startBattle } from './game/battle.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
 
 const q = new URLSearchParams(location.search);
@@ -16,7 +18,7 @@ sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16
 scene.add(sun);
 const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
 // free orbit: drag = azimuth/elevation, wheel/pinch = zoom (limits follow od-defense: el 15-70 deg)
-const orbit = { az: +(q.get('az') ?? 90), el: +(q.get('el') ?? 30), dist: +(q.get('dist') ?? 13), target: new THREE.Vector3(0, 3.6, 0) };
+const orbit = { az: +(q.get('az') ?? 90), el: +(q.get('el') ?? (mode === 'battle' ? 24 : 30)), dist: +(q.get('dist') ?? (mode === 'battle' ? 10.5 : 13)), target: new THREE.Vector3(0, 3.6, 0) };
 function placeCam() {
   const a = orbit.az * Math.PI / 180, e = orbit.el * Math.PI / 180;
   cam.position.set(orbit.target.x + Math.cos(a) * Math.cos(e) * orbit.dist, orbit.target.y + Math.sin(e) * orbit.dist, orbit.target.z + Math.sin(a) * Math.cos(e) * orbit.dist);
@@ -144,14 +146,15 @@ async function field() {
   window.__hero = hero; window.__npcScreen = (i) => { const v = npcs[i].root.position.clone(); v.y += 0.5; v.project(cam); const r = canvas.getBoundingClientRect(); return [(v.x + 1) / 2 * r.width, (1 - v.y) / 2 * r.height]; }; window.__route = () => route.length;
   placeCam();
 }
+let battleRun = null;
 async function battle() {
-  const allies = [['lm_mw2', 1.2, 0.3], ['lm_hu2', 1.0, 2.4], ['lm_wz', 1.2, -2.0]];
-  for (const [id, h, z] of allies) { const a = await sprite(id, { bodyWorldH: h }); a.root.position.set(-2.6 + Math.abs(z) * 0.0, groundAt(-2.6, z), z); scene.add(a.root); actors.push(a); if (id === 'lm_mw2') { a.setAnim('attack'); a.state.loopAtk = true; } }
-  const foes = [['e_goblin', 1.0, 1.6], ['e_skeleton', 1.3, -1.0]];
-  for (const [id, h, z] of foes) { const e = await sprite(id, { bodyWorldH: h, facing: -1 }); e.root.position.set(2.6, groundAt(2.6, z), z); scene.add(e.root); actors.push(e); }
-  for (const a of actors) a.setFacingWorld(a.root.position.x < 0 ? 1 : -1, 0);
-  placeCam();
-  actors[0].tick = () => { if (actors[0].state.done) actors[0].setAnim('attack', { restart: true }); };
+  const data = await loadData();
+  const ctx = { scene, cam, canvas, sprite, groundAt, actors, data };
+  const begin = async () => {
+    battleRun = await startBattle(ctx, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0' });
+    battleRun.done.then(() => { battleRun.dispose(); battleRun = null; begin(); }); window.__battleRun = battleRun;
+  };
+  await begin(); placeCam();
 }
 async function world() {
   const data = await (await fetch(`${import.meta.env.BASE_URL}data/world/main.json`)).json();
@@ -190,7 +193,7 @@ addEventListener('resize', resize); resize();
   let last = performance.now(), frames = 0, acc = 0; const hud = document.getElementById('t');
   renderer.setAnimationLoop((now) => {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frames++; acc += dt;
-    for (const a of actors) { a.tick?.(dt); a.update(dt, cam); }
+    battleRun?.update(dt); for (const a of actors) { a.tick?.(dt); a.update(dt, cam); }
     occ.update(cam, actors.map((a) => a.root.position.clone().setY(a.root.position.y + 0.6)));
     renderer.render(scene, cam);
     if (acc > 1) { hud.textContent = `샤드 아일즈 · stage 1 sample (${mode}) · ${Math.round(frames / acc)}fps · draw ${renderer.info.render.calls} · tri ${renderer.info.render.triangles}`; frames = 0; acc = 0; }

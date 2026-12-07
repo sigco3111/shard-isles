@@ -1,0 +1,41 @@
+{
+ "characters": [
+  "apprentice",
+  "gunner",
+  "wanderer"
+ ],
+ "enemies": [
+  "goblin",
+  "skeleton",
+  "void_sprite"
+ ],
+ "skills": [
+  "aimed_shot",
+  "ember",
+  "mend",
+  "mist_slow",
+  "spark",
+  "stitch_slash",
+  "volley"
+ ],
+ "items": [
+  "ether",
+  "phoenix",
+  "potion"
+ ],
+ "dialogue": [
+  "gunner",
+  "wanderer"
+ ],
+ "world": [
+  "main"
+ ],
+ "sprites": [
+  "e_goblin",
+  "e_skeleton",
+  "lm_hk2",
+  "lm_hu2",
+  "lm_mw2",
+  "lm_wz"
+ ]
+}

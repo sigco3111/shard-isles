@@ -1,0 +1,7 @@
+{
+ "id": "ether",
+ "name": "마력약",
+ "mp": 15,
+ "target": "ally",
+ "count": 2
+}
