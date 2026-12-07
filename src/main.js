@@ -201,7 +201,7 @@ async function field() {
   const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; save(); queueMicrotask(flagEvents); queueMicrotask(qAll); };
   const flagOn = (f) => !!game.flags[f];
   let csRun = null, csQueue = [];
-  const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;right:10px;top:44px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
+  const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;left:10px;top:8px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
   const nodeCell = () => worldToCell(MAP, hero.root.position.x, hero.root.position.z);
   async function runCutscene(id, after) {
     if (csRun || inBattle) { csQueue.push([id, after]); return; }
