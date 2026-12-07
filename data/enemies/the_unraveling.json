@@ -4,10 +4,10 @@
  "name": "풀림",
  "sprite": "e_unraveler",
  "stats": {
-  "hp": 1632,
-  "atk": 45,
+  "hp": 1387,
+  "atk": 38,
   "def": 22,
-  "mag": 29,
+  "mag": 25,
   "mdef": 20,
   "spd": 7
  },

@@ -4,7 +4,7 @@
  "name": "결정 파수",
  "sprite": "lm_mw_boss8",
  "stats": {
-  "hp": 973,
+  "hp": 925,
   "atk": 35,
   "def": 15,
   "mag": 25,
