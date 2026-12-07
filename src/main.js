@@ -100,6 +100,10 @@ async function field() {
   const hu = await sprite('lm_hu2', { bodyWorldH: 1.0 }); hu.root.position.set(-4.5, groundAt(-4.5, -0.5), -0.5); scene.add(hu.root);
   actors.push(hero, wz, hu);
   const fdata = await loadData(); let inBattle = false, foe = null;
+  const game = window.__game = { gil: 0, exp: 0, party: {} };
+  const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:600 14px system-ui,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre'; document.body.appendChild(hudG);
+  const showHud = (extra = '') => { const p = Object.values(game.party); hudG.textContent = `골드 ${game.gil}  EXP ${game.exp}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (extra ? '\n' + extra : ''); }; showHud();
+  const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
   async function spawnFoe() { foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(1.0, groundAt(1.0, -1.6), -1.6); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
   await spawnFoe();
   async function encounter() {
@@ -107,9 +111,12 @@ async function field() {
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5; placeCam();
     const hide = [hero, wz, hu, foe]; hide.forEach((a) => { a.root.visible = false; });
-    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0' });
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party });
     window.__battleRun = battleRun;
-    await battleRun.done; battleRun.dispose(); battleRun = null; window.__battleRun = null;
+    const res = await battleRun.done;
+    for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
+    if (res.result === 'victory') { game.gil += res.rewards.gil; game.exp += res.rewards.exp; } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
+    showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; });
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
     scene.remove(foe.root); actors.splice(actors.indexOf(foe), 1); foe = null; inBattle = false;
@@ -133,7 +140,7 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); dialogue.start(n.npc); } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); dialogue.start(n.npc); healAll(); } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (foe) { foe.t += dt; const fx = foe.home.x + Math.sin(foe.t * 0.6) * 0.8; foe.root.position.x = fx; foe.root.position.y = groundAt(fx, foe.home.z); foe.setFacingWorld(Math.cos(foe.t * 0.6), 0); if (Math.hypot(foe.root.position.x - hero.root.position.x, foe.root.position.z - hero.root.position.z) < 0.9) encounter(); }

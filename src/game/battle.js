@@ -10,13 +10,14 @@ const btn = (txt, on, s = '') => { const b = css(document.createElement('button'
  * Sets up a battle in the current three scene. ctx: { scene, cam, canvas, sprite(id,opts), groundAt(x,z), actors:[], data, seed? }
  * Returns { battle, ui, done: Promise<result>, dispose() }
  */
-export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true }) {
+export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true, state = null }) {
   const { data, scene, cam } = ctx;
   const units = [];
   party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: { ...c.stats }, skills: c.skills, limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
   foes.forEach((id, i) => { const e = data.enemies[id]; units.push({ id: `${id}${i}`, side: 'foe', name: e.name, stats: { ...e.stats }, elem: e.elem, skills: e.skills, exp: e.exp, gil: e.gil, sprite: e.sprite }); });
   const items = JSON.parse(JSON.stringify(data.items));
   const b = createBattle({ units, skills: data.skills, items, rng: mulberry32(seed), wait });
+  if (state) for (const u of b.units) { const st = state[u.id]; if (st && u.side === 'ally') { u.hp = Math.max(1, Math.min(u.maxHp, st.hp)); u.mp = Math.min(u.maxMp, st.mp); } }
   const vis = new Map(); const timers = []; const floaters = []; const root = new THREE.Group(); scene.add(root);
   // ---- actors ----
   const allyZ = [0.3, 2.3, -1.9], foeZ = [1.9, -0.4, -2.3, 0.7];
