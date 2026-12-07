@@ -12,6 +12,7 @@ const D = {
   '수선 바늘': 'Sewing Needle', '황동 지팡이': 'Brass Staff', '덧댄 조끼': 'Patched Vest', '안개 망토': 'Mist Cloak', '바람 부적': 'Wind Charm', '샤드 부적': 'Shard Charm',
   '추천 장비로 한 번에': 'Auto-equip best gear', '공격 중심': 'Attack focus', '방어 중심': 'Defense focus', '방어구': 'Armor', '무기': 'Weapon', '부적': 'Charm', '없음': 'None', '장비': 'Equipment', '공격+': 'ATK+', '마력+': 'MAG+', '방어+': 'DEF+', '마방+': 'MDEF+', '속도+': 'SPD+',
   '불꽃 샤드': 'Flame Shard', '번개 샤드': 'Bolt Shard', '치유 샤드': 'Mend Shard', '안개 샤드': 'Mist Shard', '샤드 1': 'Shard 1', '샤드 2': 'Shard 2', '기술:': 'Skill: ', '안개늪': 'Mist Marsh',
+  '이프리트 샤드': 'Ifrit Shard', '직조자 샤드': 'Weaver Shard', '이프리트': 'Ifrit', '이음의 직조자': 'Seam Weaver', '소환': 'Summon', '소환!': 'Summon!', '소환:': 'Summon: ', '회': 'x',
   '골드': 'Gold', '행상인': 'Merchant', '보유': 'Owned', '새 게임': 'New Game', '닫기': 'Close', '뒤로': 'Back', '공격': 'Attack', '기술': 'Skills', '아이템': 'Items', '방어': 'Defend', '도망': 'Flee', '대상': 'Target',
   '균형': 'Balanced', '절약': 'Frugal', '총력': 'All-out', '안전': 'Safe', '둔화': 'Slow', '가속': 'Haste', '해제:': 'End:', '실패': 'Failed', '독': 'Poison', '낮음': 'Low', '높음': 'High', 'MP 사용': 'MP use', '사용': 'Use', '효과': 'FX', '위임': 'Auto', '이음': 'Link', '이동 가능': 'Walkable',
 };

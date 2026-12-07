@@ -1,5 +1,6 @@
+import { SUMMONS, summonsOf } from './summons.js';
 import * as THREE from 'three';
-import { createBattle, mulberry32, autoStep, withGear, grantedSkills } from 'diorama-engine';
+import { createBattle, mulberry32, autoStep, withGear, grantedSkills, createSummons } from 'diorama-engine';
 import { GEAR } from './gear.js';
 import { AUTO, saveAuto, openAutoPanel } from './autoui.js';
 import { createFxPlayer, FX_SETTINGS, loadFx } from './fx.js';
@@ -18,12 +19,13 @@ const btn = (txt, on, s = '') => { const b = css(document.createElement('button'
 export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e9) | 0, wait = true, state = null, inv = null, equipped = null }) {
   const { data, scene, cam } = ctx;
   const units = [];
-  party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: withGear(c.stats, equipped?.[id], GEAR), skills: [...(c.skills ?? []), ...grantedSkills(equipped?.[id], GEAR, c.skills ?? [])], limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
+  party.forEach((id) => { const c = data.characters[id]; units.push({ id, side: 'ally', name: c.name, stats: withGear(c.stats, equipped?.[id], GEAR), summons: summonsOf(equipped?.[id], GEAR), skills: [...(c.skills ?? []), ...grantedSkills(equipped?.[id], GEAR, c.skills ?? [])], limitSkill: c.limit && { id: 'limit', name: c.limit.name, kind: c.limit.kind, power: c.limit.power, target: c.limit.target, mp: 0 }, sprite: c.sprite, accent: c.accent }); });
   foes.forEach((id, i) => { const e = data.enemies[id]; units.push({ id: `${id}${i}`, side: 'foe', name: e.name, stats: { ...e.stats }, elem: e.elem, skills: e.skills, exp: e.exp, gil: e.gil, sprite: e.sprite }); });
   if (state) for (const u of units) { const st = state[u.id]; if (st && u.side === 'ally' && st.lv > 1) { const k = 1 + 0.12 * (st.lv - 1); for (const key of ['hp', 'mp', 'atk', 'def', 'mag', 'mdef']) if (u.stats[key]) u.stats[key] = Math.round(u.stats[key] * k); } }
   const items = JSON.parse(JSON.stringify(data.items));
   if (inv) for (const [k, n] of Object.entries(inv)) if (items[k]) items[k].count = n;
-  const b = createBattle({ units, skills: data.skills, items, rng: mulberry32(seed), wait });
+  const sm = createSummons({ summons: SUMMONS });
+  const b = createBattle({ units, skills: data.skills, items, rng: mulberry32(seed), wait, handlers: sm.handlers }); sm.attach(b);
   if (state) for (const u of b.units) { const st = state[u.id]; if (st && u.side === 'ally') { u.hp = Math.max(1, Math.min(u.maxHp, st.hp)); u.mp = Math.min(u.maxMp, st.mp); u.lv = st.lv; } }
   const vis = new Map(); const timers = []; const floaters = []; const root = new THREE.Group(); scene.add(root);
   // ---- actors ----
@@ -75,6 +77,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
     const head = div('background:#0a0b0fe6;border:1px solid #ffd77a;border-radius:2px;padding:4px 10px;text-align:center;font-weight:700', u.name); menu.appendChild(head);
     menu.appendChild(btn('공격', () => { mode = 'target'; chooseTarget({ type: 'attack' }, 'one'); }));
     menu.appendChild(btn('기술', () => { mode = 'skills'; menu.textContent = ''; for (const id of u.skills ?? []) { const s = data.skills[id]; const ok = (s.mp ?? 0) <= u.mp; const bt = btn(`${s.name}  MP${s.mp}`, () => { if (!ok) return; const t = s.target; if (t === 'one' || t === 'ally') { mode = 'target'; chooseTarget({ type: 'skill', skill: id }, t); } else { b.command({ type: 'skill', skill: id }); mode = 'root'; } }, ok ? '' : 'opacity:.4'); menu.appendChild(bt); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
+    if ((u.summons ?? []).length) menu.appendChild(btn('소환', () => { mode = 'summons'; menu.textContent = ''; for (const id of u.summons) { const s = SUMMONS[id]; const why = sm.why(u, id); const left = sm.usesLeft(id); const bt = btn(`${s.name}  MP${s.mp}  (${left}회)`, () => { if (why) return; b.command({ type: 'summon', summon: id }); mode = 'root'; }, why ? 'opacity:.4' : 'background:#4a3a1a;border-color:#ffd77a'); menu.appendChild(bt); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
     menu.appendChild(btn('아이템', () => { mode = 'items'; menu.textContent = ''; for (const [id, it] of Object.entries(items)) { if ((it.count ?? 1) <= 0) continue; menu.appendChild(btn(`${it.name} x${it.count}`, () => { mode = 'target'; chooseTarget({ type: 'item', item: id }, 'ally'); })); } menu.appendChild(btn('뒤로', () => { mode = 'root'; shownFor = null; }, 'background:#3a2a2a')); }));
     menu.appendChild(btn('방어', () => { b.command({ type: 'defend' }); }));
     if (u.limit >= 100) menu.appendChild(btn(`한계돌파: ${u.limitSkill?.name ?? ''}`, () => b.command({ type: 'limit' }), 'background:#6a2a6a;border-color:#ffb0f0'));
@@ -111,6 +114,7 @@ export async function startBattle(ctx, { party, foes, seed = (Math.random() * 1e
   b.on((e) => {
     if (e.t === 'act') { const a = b.byId.get(e.src); const tgt = e.action.target; if (e.action.type === 'attack' || e.action.type === 'skill' || e.action.type === 'limit') { lunge(e.src, tgt ?? [...vis.keys()].find((k) => b.byId.get(k).side !== a.side)); play(e.src, 'attack', 0.55); } }
     if (e.t === 'act') lastAct[e.src] = e.action;
+    if (e.t === 'summon') { float(e.src, `소환! ${e.name}`, '#ffd77a'); sfx('magic'); for (const k of vis.keys()) if (b.byId.get(k).side === 'foe') later(250, () => { gpu.burst('fire', at(k, 0.4)); }); }
     if (e.t === 'heal' && e.src) later(150, () => { gpu.burst('holy', at(e.tgt, 0.3)); fxp.play('feather-burst', at(e.tgt, 0.5), { k: 0.8 }); });
     if (e.t === 'status' && e.on) later(150, () => fxp.play('mana-burst', at(e.tgt, 0.5), { k: 0.8 }));
     if (e.t === 'dmg' && e.src) later(200, () => hitFx(e.src, e.tgt, e.crit));
