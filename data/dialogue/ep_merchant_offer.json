@@ -1,0 +1,60 @@
+{
+ "id": "ep_merchant_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "항구 상인",
+  "en": "Harbor Merchant"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "보급품 세 상자를 부두에서 창고로 옮겨주게. 상선이 늘어 손이 모자라.",
+    "en": "Move three supply crates from pier to storehouse. More traders, fewer hands."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "부탁해도 되겠나.",
+    "en": "May I ask you."
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "옮길게요.",
+      "en": "I will move them."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "역시 영웅이야!",
+    "en": "A hero indeed!"
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "상자는 무거우니 천천히.",
+    "en": "Crates are heavy; take care."
+   }
+  }
+ ]
+}

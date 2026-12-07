@@ -290,7 +290,8 @@ async function field() {
   let pendingQuest = null;
   dialogue.onNode = (nid) => { const d = pendingQuest; if (nid === 'accept' && d && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } };
   function giverTalk(n) { return talkGiver(n.mapId); }
-  function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && QMAP[x.chapter] === MAP?.id); }
+  const QMAPQ = { ep_harbor_supplies: 'harbor', ep_fort_inspection: 'fort', ep_mine_leftovers: 'mine' };
+  function questsFor(gid) { return Object.values(QDEFS).filter((x) => x.giver === gid && (QMAPQ[x.id] ?? QMAP[x.chapter]) === MAP?.id && (x.chapter !== 'epilogue' || game.flags.world_mended)); }
   function talkGiver(gid) {
     const pr = (x) => ({ ready: 0, active: 1, none: 2, claimed: 3 })[qOf(x.id).state]; const d = questsFor(gid).sort((a, b) => pr(a) - pr(b))[0]; if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
     if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
@@ -308,7 +309,7 @@ async function field() {
   function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
     const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
     if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
-  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs;
+  window.__zoneTick = zoneTick; window.__props = MAP?.props; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs; window.__giver = (id) => talkGiver(id); window.__propTick = propTick; window.__pm = () => propMeshes.map((m) => [m.userData.p.id, m.visible]);
   // party
   const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
   function openParty() {
@@ -322,7 +323,7 @@ async function field() {
   window.__openParty = openParty;
   if (MAP) { const pb = document.createElement('button'); pb.id = 'partybtn'; pb.textContent = '파티'; pb.style.cssText = 'position:fixed;left:10px;bottom:56px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.85;z-index:5'; pb.onclick = openParty; document.body.appendChild(pb); }
   function showEnding(ch) { game.flags['ending_' + ch] = 1; save(); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#05060af0;color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 20px/1.6 Galmuri11,sans-serif;text-align:center;padding:24px;z-index:30'; el.innerHTML = ch === 'ch12' ? '<div>첫 올이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 2부 끝<br>플레이해 주셔서 고맙습니다.</div>' : '<div>이음이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 1부 끝<br>이야기는 아직 이어진다.</div>'; const b = document.createElement('button'); b.textContent = '닫기'; b.style.cssText = 'padding:8px 18px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; b.onclick = () => el.remove(); el.appendChild(b); document.body.appendChild(el); }
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else if (MAP && giverTalk(n)) { /* quest dialogue */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop && !(MAP && questsFor(n.mapId).some((x) => ['ready', 'none'].includes(qOf(x.id).state)) && giverTalk(n))) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else if (MAP && giverTalk(n)) { /* quest dialogue */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (csRun) { csTick(dt); hero.setAnim('idle'); placeCam(); return; }

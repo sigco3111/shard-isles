@@ -1,0 +1,28 @@
+{
+ "id": "ep_mine_hum",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "들려? 광맥이 울고 있어. 건강한 울림이야.",
+    "en": "Hear it? The lode hums. A healthy hum."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "neutral",
+   "text": {
+    "ko": "고향이 다시 살았어. ...고마워, 진심으로.",
+    "en": "My home lives again. ...Thank you, truly."
+   }
+  }
+ ]
+}

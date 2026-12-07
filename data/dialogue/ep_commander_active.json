@@ -1,0 +1,19 @@
+{
+ "id": "ep_commander_active",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 지휘관",
+  "en": "Bastion Commander"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "안쪽 둘레, 한 바퀴면 되오.",
+    "en": "The inner ring, one round."
+   }
+  }
+ ]
+}

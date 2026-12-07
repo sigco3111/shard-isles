@@ -1,0 +1,60 @@
+{
+ "id": "daily_loosening_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "의뢰인",
+  "en": "Client"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "오늘도 어딘가 이음이 풀렸어. 부탁해.",
+    "en": "A seam loosened somewhere today. Please."
+   },
+   "next": "ask"
+  },
+  {
+   "id": "ask",
+   "expr": "neutral",
+   "text": {
+    "ko": "오늘의 풀림을 기워줄래?",
+    "en": "Will you mend today's loosening?"
+   },
+   "choices": [
+    {
+     "text": {
+      "ko": "맡겨 주세요.",
+      "en": "Leave it to me."
+     },
+     "next": "accept"
+    },
+    {
+     "text": {
+      "ko": "조금 이따요.",
+      "en": "In a bit."
+     },
+     "next": "later"
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 대지가 기억할 거야.",
+    "en": "Thank you. The Land will remember."
+   }
+  },
+  {
+   "id": "later",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀림은 기다리지 않아.",
+    "en": "Loosening does not wait."
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "id": "daily_loosening",
+ "title": {
+  "ko": "오늘의 풀림",
+  "en": "Today's Loosening"
+ },
+ "note": "엔딩 후 반복 콘텐츠. 호스트가 매일 풀에서 3개를 골라 퀘스트 인스턴스 생성 제안(id daily_<yyyymmdd>_<template>). 노드 잠금 플래그 충족 템플릿만 후보. 상태별 대사는 공용 daily_loosening_* 4종을 쓰고 화자/초상화는 giver로 대체(호스트 처리 제안). 보상은 노드 단계(tier)로 차등.",
+ "unlock_flag": "world_mended",
+ "selection": {
+  "per_day": 3,
+  "rule": "random_no_repeat_until_pool_exhausted"
+ },
+ "dialogue": {
+  "none": "daily_loosening_offer",
+  "active": "daily_loosening_active",
+  "ready": "daily_loosening_ready",
+  "claimed": "daily_loosening_claimed"
+ },
+ "templates": [
+  {
+   "id": "harbor_goblins",
+   "node": "harbor",
+   "tier": 1,
+   "giver": "merchant",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "goblin",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 60,
+    "exp": 40
+   },
+   "title": {
+    "ko": "항구의 풀림",
+    "en": "Harbor Loosening"
+   }
+  },
+  {
+   "id": "mine_bones",
+   "node": "mine",
+   "tier": 1,
+   "giver": "miner",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "skeleton",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 60,
+    "exp": 40
+   },
+   "title": {
+    "ko": "광맥의 풀림",
+    "en": "Lode Loosening"
+   }
+  },
+  {
+   "id": "fort_patrol",
+   "node": "fort",
+   "tier": 2,
+   "giver": "commander",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "fort_wall_inner",
+     "need": 1
+    }
+   ],
+   "reward": {
+    "gil": 80,
+    "exp": 60
+   },
+   "title": {
+    "ko": "요새의 풀림",
+    "en": "Bastion Loosening"
+   }
+  },
+  {
+   "id": "seal_sprites",
+   "node": "seal",
+   "tier": 2,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "void_sprite",
+     "need": 6
+    }
+   ],
+   "reward": {
+    "gil": 90,
+    "exp": 70
+   },
+   "title": {
+    "ko": "봉인의 풀림",
+    "en": "Seal Loosening"
+   }
+  },
+  {
+   "id": "atelier_thread",
+   "node": "atelier",
+   "tier": 2,
+   "giver": "keeper",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 2
+    }
+   ],
+   "reward": {
+    "gil": 90,
+    "exp": 70
+   },
+   "title": {
+    "ko": "공방의 풀림",
+    "en": "Atelier Loosening"
+   }
+  },
+  {
+   "id": "gap_watch",
+   "node": "gap",
+   "tier": 3,
+   "giver": "wanderer",
+   "steps": [
+    {
+     "type": "reach",
+     "target": "seam_depths",
+     "need": 1
+    }
+   ],
+   "reward": {
+    "gil": 110,
+    "exp": 90
+   },
+   "title": {
+    "ko": "틈의 풀림",
+    "en": "Gap Loosening"
+   }
+  },
+  {
+   "id": "routes_gulls",
+   "node": "routes",
+   "tier": 3,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "void_gull",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 110,
+    "exp": 90
+   },
+   "title": {
+    "ko": "항로의 풀림",
+    "en": "Skyway Loosening"
+   }
+  },
+  {
+   "id": "glassbloom_husks",
+   "node": "glassbloom",
+   "tier": 3,
+   "giver": "miner",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "crystal_husk",
+     "need": 5
+    }
+   ],
+   "reward": {
+    "gil": 110,
+    "exp": 90
+   },
+   "title": {
+    "ko": "꽃밭의 풀림",
+    "en": "Glassbloom Loosening"
+   }
+  },
+  {
+   "id": "sunken_salvage",
+   "node": "sunken",
+   "tier": 4,
+   "giver": "thief",
+   "steps": [
+    {
+     "type": "fetch",
+     "target": "loose_thread",
+     "need": 2
+    }
+   ],
+   "reward": {
+    "gil": 130,
+    "exp": 110
+   },
+   "title": {
+    "ko": "가라앉은 섬의 풀림",
+    "en": "Sunken Loosening"
+   }
+  },
+  {
+   "id": "spire_wardens",
+   "node": "spire",
+   "tier": 4,
+   "giver": "weaver",
+   "steps": [
+    {
+     "type": "kill",
+     "target": "loom_warden",
+     "need": 3
+    }
+   ],
+   "reward": {
+    "gil": 130,
+    "exp": 110
+   },
+   "title": {
+    "ko": "탑의 풀림",
+    "en": "Spire Loosening"
+   }
+  }
+ ]
+}
