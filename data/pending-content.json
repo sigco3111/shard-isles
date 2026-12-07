@@ -3,13 +3,20 @@
  "enemies": [
   "void_gull",
   "crystal_husk",
-  "drowned_void"
+  "drowned_void",
+  "loom_warden",
+  "unravel_spawn",
+  "the_unraveling"
  ],
  "items": [
   "sky_buoy",
   "crystal_thread",
   "glass_petal",
   "memory_fragment",
-  "sunken_relic"
+  "sunken_relic",
+  "true_needle",
+  "old_bobbin",
+  "shard_debris",
+  "first_thread_scrap"
  ]
 }

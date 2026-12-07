@@ -25,6 +25,7 @@ for (const m of maps) {
     for (const [x, y] of [[z.rect[0], z.rect[1]], [z.rect[2], z.rect[3]]]) if (!inB(x, y) || !inIsle(x, y)) E(m, `zone ${z.id} corner (${x},${y}) off the isle`);
     if (z.encounterGroup && !m.encounters?.[z.encounterGroup]) E(m, `zone ${z.id} unknown encounterGroup ${z.encounterGroup}`); }
   for (const c of m.connectors ?? []) { if (!zoneOf[c.from] || !zoneOf[c.to]) E(m, `connector ${c.from}->${c.to} unknown zone`); paint(c.rect, 'p'); }
+  for (const [nm, r] of [...m.zones.map((z) => [z.id, z.rect]), ...(m.connectors ?? []).map((c) => [c.from + '>' + c.to, c.rect])]) { let bad = 0; for (let z = r[1]; z <= r[3]; z++) for (let x = r[0]; x <= r[2]; x++) if (!inB(x, z) || !inIsle(x, z)) bad++; if (bad) E(m, `${nm} has ${bad} cells off the isle`); if (Math.min(r[2] - r[0] + 1, r[3] - r[1] + 1) < 3 && !m.zones.find((z) => z.id === nm)?.decor) W(m, `${nm} is narrower than 3 cells (hard to walk on a phone)`); }
   const walkable = (x, z) => inB(x, z) && walk[z][x] !== '.';
   const pts = [];
   for (const s of m.spawns) pts.push(['spawn ' + s.id, s.pos]);

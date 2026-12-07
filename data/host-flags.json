@@ -1,21 +1,21 @@
 {
- "note": "flags set by the host (battle results, quest claims), not by cutscenes. Used by check-maps.mjs.",
- "flags": [
-  "seam_edge_battle_won",
-  "mine_boss_defeated",
-  "fort_incursion_won",
-  "seal_wardens_won",
-  "gap_boss_defeated",
-  "ch5_quest_claimed",
-  "routes_storm_won",
-  "glass_warden_defeated",
-  "ch7_quest_claimed",
-  "spire_trial_1_won",
-  "spire_trial_2_won",
-  "spire_trial_3_won",
-  "spire_trials_done",
-  "loomdeep_boss_defeated",
-  "ch10_quest_claimed",
-  "ch11_quest_claimed"
- ]
+  "note": "flags set by the host (battle results, quest claims), not by cutscenes. Used by check-maps.mjs.",
+  "flags": [
+    "ch10_quest_claimed",
+    "ch11_quest_claimed",
+    "ch5_quest_claimed",
+    "ch7_quest_claimed",
+    "fort_incursion_won",
+    "gap_boss_defeated",
+    "glass_warden_defeated",
+    "loomdeep_boss_defeated",
+    "mine_boss_defeated",
+    "routes_storm_won",
+    "seal_wardens_won",
+    "seam_edge_battle_won",
+    "spire_trial_1_won",
+    "spire_trial_2_won",
+    "spire_trial_3_won",
+    "spire_trials_done"
+  ]
 }
