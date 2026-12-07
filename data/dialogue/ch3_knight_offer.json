@@ -1,0 +1,16 @@
+{
+  "id": "ch3_knight_offer", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "지휘관을 한번 만나 봐. 어쩌면... 아니, 만나 봐야 해.", "en": "Go see the commander. Perhaps... no, you must." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "그리고 성벽 안쪽을 순찰해 줘. 요즘 밤마다 벽이 '울어'. 이음이 아프다는 신호야.", "en": "And patrol inside the walls. Lately the walls 'weep' at night. The sign of a seam in pain." }, "next": "ask" },
+    { "id": "ask", "expr": "neutral", "text": { "ko": "부탁해도 될까?", "en": "May I ask this of you?" },
+      "choices": [
+        { "text": { "ko": "맡겨 주세요.", "en": "Leave it to me." }, "next": "accept" },
+        { "text": { "ko": "조금 이따요.", "en": "In a bit." }, "next": "later" }
+      ] },
+    { "id": "accept", "expr": "smile", "text": { "ko": "든든해. 같이 돌자.", "en": "Reassuring. Let us make the rounds together." } },
+    { "id": "later", "expr": "neutral", "text": { "ko": "그래. 하지만 밤은 기다려 주지 않아.", "en": "Very well. But the night will not wait." } }
+  ]
+}

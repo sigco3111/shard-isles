@@ -1,0 +1,266 @@
+{
+ "id": "gap",
+ "node": "gap",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "공백의 틈",
+  "en": "The Void Gap"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 79,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "void",
+  "trees": {
+   "density": 0.0
+  },
+  "rockWalls": [
+   [
+    14,
+    6,
+    15,
+    9
+   ],
+   [
+    14,
+    23,
+    15,
+    26
+   ],
+   [
+    26,
+    6,
+    27,
+    12
+   ],
+   [
+    26,
+    20,
+    27,
+    26
+   ]
+  ],
+  "wallHeight": 4
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "tunnel_a",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "cave_1",
+   "type": "combat",
+   "rect": [
+    14,
+    10,
+    26,
+    22
+   ],
+   "encounterGroup": "g1"
+  },
+  {
+   "id": "tunnel_b",
+   "type": "path",
+   "rect": [
+    26,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "cave_2",
+   "type": "combat",
+   "rect": [
+    31,
+    11,
+    36,
+    21
+   ],
+   "encounterGroup": "g2"
+  },
+  {
+   "id": "rift_depths",
+   "type": "boss",
+   "rect": [
+    36,
+    12,
+    44,
+    20
+   ],
+   "encounterGroup": "boss",
+   "note": "deepest point: unraveler and ending"
+  }
+ ],
+ "connectors": [
+  {
+   "from": "cave_2",
+   "to": "rift_depths",
+   "rect": [
+    35,
+    15,
+    37,
+    17
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_atelier",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  }
+ ],
+ "npcs": [],
+ "exits": [
+  {
+   "id": "to_atelier",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "atelier",
+   "toMap": "atelier",
+   "toSpawn": "from_gap"
+  }
+ ],
+ "props": [
+  {
+   "id": "beacon_gap",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "gap_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "great_needle_forged"
+    ]
+   },
+   "script": "gap_enter"
+  },
+  {
+   "id": "gap_unraveler",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true,
+    "requires_flags": [
+     "gap_enter_seen"
+    ]
+   },
+   "script": "gap_unraveler"
+  },
+  {
+   "id": "gap_mend",
+   "anchor": [
+    40,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "gap_boss_defeated"
+   },
+   "script": "gap_mend"
+  }
+ ],
+ "encounters": {
+  "g1": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    14
+   ],
+   "groups": [
+    [
+     "void_sprite",
+     "void_sprite"
+    ],
+    [
+     "skeleton",
+     "void_sprite",
+     "void_sprite"
+    ]
+   ]
+  },
+  "g2": {
+   "rate": 0.45,
+   "steps": [
+    6,
+    12
+   ],
+   "groups": [
+    [
+     "void_sprite",
+     "void_sprite",
+     "void_sprite"
+    ],
+    [
+     "skeleton",
+     "skeleton",
+     "void_sprite"
+    ]
+   ]
+  },
+  "boss": {
+   "rate": 0,
+   "fixed": [
+    [
+     "void_sprite",
+     "void_sprite",
+     "void_sprite"
+    ]
+   ],
+   "note": "scripted; placeholder, real boss id from content owner"
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "ch2_miner_active", "portrait": "miner",
+  "speaker": { "ko": "광부 방패수", "en": "Miner Shieldbearer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "해골 5마리, 심장은 북쪽 깊은 곳. 잊지 마.", "en": "Five skeletons, and the heart is deep north. Don't forget." } }
+  ]
+}

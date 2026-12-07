@@ -1,0 +1,12 @@
+{
+ "id": "thread_sever",
+ "name": "실 끊기",
+ "kind": "status",
+ "power": 0,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "poison",
+  "turns": 4
+ }
+}

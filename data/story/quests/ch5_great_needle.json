@@ -1,0 +1,19 @@
+{
+  "id": "ch5_great_needle",
+  "chapter": "ch5",
+  "title": { "ko": "대지의 바늘", "en": "The Needle of the Land" },
+  "giver": "keeper",
+  "steps": [
+    { "type": "fetch", "target": "thread_harbor", "need": 1 },
+    { "type": "fetch", "target": "thread_mine", "need": 1 },
+    { "type": "fetch", "target": "thread_fort", "need": 1 }
+  ],
+  "reward": { "gil": 150, "exp": 120 },
+  "dialogue": {
+    "none": "ch5_keeper_offer",
+    "active": "ch5_keeper_active",
+    "ready": "ch5_keeper_ready",
+    "claimed": "ch5_keeper_claimed"
+  },
+  "note": "thread_harbor/thread_mine/thread_fort 아이템 3종은 콘텐츠 담당 신규 아이템 제안(각 마을 재방문 퀘스트 보상 = 30시간 확장의 연결 자리). 퀘스트 수령 시 호스트가 ch5_quest_claimed 설정 → atelier_forge 컷신 → great_needle 아이템(신규 제안)과 great_needle_forged 플래그."
+}

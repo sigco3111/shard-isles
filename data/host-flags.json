@@ -1,0 +1,2 @@
+{ "note": "flags set by the host (battle results, quest claims), not by cutscenes. Used by check-maps.mjs.",
+  "flags": ["seam_edge_battle_won", "mine_boss_defeated", "fort_incursion_won", "seal_wardens_won", "gap_boss_defeated", "ch5_quest_claimed"] }

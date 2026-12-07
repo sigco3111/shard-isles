@@ -1,0 +1,37 @@
+{
+ "id": "ch5_forge",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "공방 지킴이",
+  "en": "Atelier Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "바늘을 불 위에. 실을 바늘귀에.",
+    "en": "Needle to the fire. Thread to the eye."
+   },
+   "next": "b"
+  },
+  {
+   "id": "b",
+   "expr": "smile",
+   "text": {
+    "ko": "...되었어. 대지의 바늘. 이 바늘로 기운 이음은 대지가 기억할 걸세.",
+    "en": "...Done. The Needle of the Land. Seams sewn with this needle, the Land will remember."
+   },
+   "next": "c"
+  },
+  {
+   "id": "c",
+   "expr": "neutral",
+   "text": {
+    "ko": "가게. 공백의 틈이 기다리고 있어.",
+    "en": "Go. The Void Gap is waiting."
+   }
+  }
+ ]
+}

@@ -34,11 +34,7 @@
     -4
    ],
    "links": [
-    "harbor",
-    {
-     "to": "gap",
-     "flag": "mine_boss_defeated"
-    }
+    "harbor"
    ]
   },
   {
@@ -56,8 +52,48 @@
    "links": [
     "harbor",
     {
+     "to": "seal",
+     "flag": "seal_route_open"
+    }
+   ]
+  },
+  {
+   "id": "seal",
+   "name": {
+    "ko": "봉인 섬",
+    "en": "Seal Isle"
+   },
+   "kind": "dungeon",
+   "pos": [
+    7,
+    1,
+    5
+   ],
+   "links": [
+    "fort",
+    {
+     "to": "atelier",
+     "flag": "atelier_route_open"
+    }
+   ]
+  },
+  {
+   "id": "atelier",
+   "name": {
+    "ko": "옛 공방",
+    "en": "Old Atelier"
+   },
+   "kind": "town",
+   "pos": [
+    11,
+    2,
+    0
+   ],
+   "links": [
+    "seal",
+    {
      "to": "gap",
-     "flag": "mine_boss_defeated"
+     "flag": "great_needle_forged"
     }
    ]
   },
@@ -69,15 +105,13 @@
    },
    "kind": "dungeon",
    "pos": [
-    6,
-    2,
-    0
+    15,
+    3,
+    -4
    ],
    "links": [
-    "mine",
-    "fort"
+    "atelier"
    ]
   }
- ],
- "start": "harbor"
+ ]
 }

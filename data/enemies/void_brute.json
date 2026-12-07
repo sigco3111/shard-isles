@@ -1,0 +1,17 @@
+{
+ "id": "void_brute",
+ "since": 3,
+ "name": "공백 거수",
+ "stats": {
+  "hp": 260,
+  "atk": 19,
+  "def": 6,
+  "spd": 5
+ },
+ "skills": [
+  "war_cry_smash"
+ ],
+ "exp": 60,
+ "gil": 45,
+ "boss": true
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ch4_seal_enter", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "봉인 섬. 최초의 이음이 기록된 곳이야. 대지의 태어남이 여기 있어.", "en": "The seal isle. Where the first seam is recorded. The Land's birth is here." }, "next": "b" },
+    { "id": "b", "expr": "surprised", "text": { "ko": "...기록실 쪽 이음이 벌써 헝클어져 있어. 누가 먼저 다녀갔어.", "en": "...The archive-side seams are already ruffled. Someone was here first." } }
+  ]
+}

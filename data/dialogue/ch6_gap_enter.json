@@ -1,0 +1,9 @@
+{
+  "id": "ch6_gap_enter", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "공백의 틈. 여기서 대지가 가장 크게 찢어졌어.", "en": "The Void Gap. Here the Land tore the widest." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "풀린 이음이 천둥처럼 울고 있어. ...들리지? 대지가 아픈 소리야.", "en": "The loosened seams roar like thunder. ...Hear it? The sound of the Land in pain." } }
+  ]
+}

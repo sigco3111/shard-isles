@@ -1,0 +1,17 @@
+{
+ "id": "void_raider",
+ "since": 3,
+ "name": "공백 야습자",
+ "stats": {
+  "hp": 110,
+  "atk": 16,
+  "def": 3,
+  "spd": 9
+ },
+ "skills": [
+  "void_pulse",
+  "rusty_stab"
+ ],
+ "exp": 30,
+ "gil": 22
+}

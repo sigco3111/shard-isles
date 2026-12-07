@@ -1,0 +1,11 @@
+{
+  "id": "seal_thief_after", "skippable": true,
+  "note": "제안: seal 맵 이벤트 {\"id\":\"seal_thief_after\",\"anchor\":[기록실 깊은 곳],\"trigger\":{\"type\":\"flag\",\"flag\":\"seal_wardens_won\"},\"script\":\"seal_thief_after\"}. 여기서만 atelier_route_open 설정.",
+  "steps": [
+    { "type": "dialogue", "ref": "ch4_thief_post" },
+    { "type": "emit", "name": "recruit", "data": { "character": "thief" } },
+    { "type": "emit", "name": "give_item", "data": { "item": "seal_thread", "count": 1 } },
+    { "type": "set", "flag": "thief_joined" },
+    { "type": "set", "flag": "atelier_route_open" }
+  ]
+}

@@ -125,7 +125,7 @@
    "id": "from_mine",
    "pos": [
     37,
-    9
+    12
    ],
    "facing": [
     0,
@@ -136,7 +136,7 @@
    "id": "from_fort",
    "pos": [
     37,
-    24
+    21
    ],
    "facing": [
     0,
@@ -244,6 +244,15 @@
     24,
     16
    ]
+  },
+  {
+   "id": "thread_harbor",
+   "type": "thread",
+   "pos": [
+    14,
+    22
+   ],
+   "flag": "thread_harbor"
   }
  ],
  "events": [

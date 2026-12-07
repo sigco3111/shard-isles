@@ -1,0 +1,15 @@
+{
+  "id": "ch4_wanderer_offer", "portrait": "wanderer",
+  "speaker": { "ko": "떠돌이 마법사", "en": "Wandering Mage" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "기록실 깊은 곳에 봉인 실이 있어. 그게 있어야 대바늘의 바늘귀에 낄 실을 만들 수 있어.", "en": "Deep in the archive lies the seal-thread. With it we can spin thread for the Great Needle's eye." }, "next": "ask" },
+    { "id": "ask", "expr": "neutral", "text": { "ko": "가져오는 건 네 몫이야. 나는 기록을 더 읽어 볼게.", "en": "Fetching it is your part. I will read further in the records." },
+      "choices": [
+        { "text": { "ko": "다녀올게요.", "en": "I will fetch it." }, "next": "accept" },
+        { "text": { "ko": "무서운 곳이네요.", "en": "This place scares me." }, "next": "later" }
+      ] },
+    { "id": "accept", "expr": "smile", "text": { "ko": "조심해. 오래된 봉인은 파수를 남겨 두는 법이야.", "en": "Careful. Old seals tend to leave wardens behind." } },
+    { "id": "later", "expr": "neutral", "text": { "ko": "겁내는 게 맞아. 하지만 여기 진실은 우리를 기다려 주지 않을 거야.", "en": "Fear is fair. But the truth here will not wait for us." } }
+  ]
+}

@@ -205,22 +205,11 @@
   {
    "id": "from_harbor",
    "pos": [
-    4,
-    16
+    6,
+    17
    ],
    "facing": [
     1,
-    0
-   ]
-  },
-  {
-   "id": "from_gap",
-   "pos": [
-    41,
-    9
-   ],
-   "facing": [
-    -1,
     0
    ]
   }
@@ -231,14 +220,14 @@
    "sprite": null,
    "portrait": "miner",
    "pos": [
-    6,
+    8,
     15
    ],
    "facing": [
     1,
     0
    ],
-   "dialogue": "miner",
+   "dialogue": "ch2_miner_offer",
    "role": "quest_giver",
    "note": "no miner sprite yet; use portrait-only dialogue trigger or reuse lm_hk2 until a sprite exists"
   }
@@ -254,21 +243,6 @@
    "toNode": "harbor",
    "toMap": "harbor",
    "toSpawn": "from_mine"
-  },
-  {
-   "id": "to_gap",
-   "pos": [
-    41,
-    8
-   ],
-   "radius": 1.5,
-   "toNode": "gap",
-   "toMap": "gap",
-   "toSpawn": "from_mine",
-   "note": "gap map not built yet; integrator may keep this locked",
-   "requiresHint": {
-    "flag": "mine_boss_defeated"
-   }
   }
  ],
  "props": [
@@ -305,6 +279,15 @@
     31,
     16
    ]
+  },
+  {
+   "id": "thread_mine",
+   "type": "thread",
+   "pos": [
+    24,
+    6
+   ],
+   "flag": "thread_mine"
   }
  ],
  "events": [
@@ -343,6 +326,18 @@
     "flag": "mine_boss_defeated"
    },
    "script": "mine_clear"
+  },
+  {
+   "id": "mine_evidence",
+   "anchor": [
+    42,
+    10
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "mine_cleared"
+   },
+   "script": "mine_evidence"
   }
  ],
  "encounters": {

@@ -1,0 +1,277 @@
+{
+ "id": "seal",
+ "node": "seal",
+ "kind": "dungeon",
+ "schema": 2,
+ "name": {
+  "ko": "봉인 섬",
+  "en": "Seal Isle"
+ },
+ "grid": {
+  "X": 48,
+  "Y": 24,
+  "Z": 32,
+  "vs": 0.25
+ },
+ "generator": {
+  "type": "isle",
+  "seed": 53,
+  "edge": 0.96,
+  "heightBase": 14,
+  "heightAmp": [
+   1.4,
+   1.0
+  ],
+  "palette": "void",
+  "trees": {
+   "density": 0.0
+  }
+ },
+ "zones": [
+  {
+   "id": "entry",
+   "type": "safe",
+   "rect": [
+    2,
+    14,
+    9,
+    18
+   ]
+  },
+  {
+   "id": "causeway",
+   "type": "path",
+   "rect": [
+    9,
+    15,
+    15,
+    17
+   ]
+  },
+  {
+   "id": "ring",
+   "type": "combat",
+   "rect": [
+    15,
+    10,
+    27,
+    22
+   ],
+   "encounterGroup": "s1"
+  },
+  {
+   "id": "stacks",
+   "type": "explore",
+   "rect": [
+    16,
+    4,
+    26,
+    9
+   ],
+   "note": "optional record stacks, chest"
+  },
+  {
+   "id": "approach",
+   "type": "path",
+   "rect": [
+    27,
+    15,
+    31,
+    17
+   ]
+  },
+  {
+   "id": "seal_archive",
+   "type": "boss",
+   "rect": [
+    31,
+    11,
+    38,
+    21
+   ],
+   "encounterGroup": "wardens",
+   "note": "deep records room (quest reach target), thief scene"
+  },
+  {
+   "id": "atelier_trail",
+   "type": "path",
+   "rect": [
+    38,
+    15,
+    44,
+    17
+   ]
+  }
+ ],
+ "connectors": [
+  {
+   "from": "ring",
+   "to": "stacks",
+   "rect": [
+    19,
+    9,
+    22,
+    10
+   ]
+  }
+ ],
+ "spawns": [
+  {
+   "id": "from_fort",
+   "pos": [
+    6,
+    16
+   ],
+   "facing": [
+    1,
+    0
+   ]
+  },
+  {
+   "id": "from_atelier",
+   "pos": [
+    40,
+    16
+   ],
+   "facing": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "npcs": [
+  {
+   "id": "wanderer",
+   "sprite": "lm_wz",
+   "pos": [
+    8,
+    15
+   ],
+   "facing": [
+    1,
+    0
+   ],
+   "dialogue": "ch4_wanderer_offer",
+   "bodyH": 1.15,
+   "role": "quest_giver"
+  }
+ ],
+ "exits": [
+  {
+   "id": "to_fort",
+   "pos": [
+    3,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "fort",
+   "toMap": "fort",
+   "toSpawn": "from_seal"
+  },
+  {
+   "id": "to_atelier",
+   "pos": [
+    44,
+    16
+   ],
+   "radius": 1.5,
+   "toNode": "atelier",
+   "toMap": "atelier",
+   "toSpawn": "from_seal",
+   "requiresHint": {
+    "flag": "atelier_route_open"
+   }
+  }
+ ],
+ "props": [
+  {
+   "id": "chest_stacks",
+   "type": "chest",
+   "pos": [
+    21,
+    6
+   ],
+   "loot": {
+    "item": "ether",
+    "count": 2
+   },
+   "flag": "chest_seal_stacks"
+  },
+  {
+   "id": "beacon_seal",
+   "type": "save_point",
+   "pos": [
+    28,
+    16
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "seal_enter",
+   "anchor": [
+    6,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "seal_enter"
+  },
+  {
+   "id": "seal_thief",
+   "anchor": [
+    36,
+    16
+   ],
+   "trigger": {
+    "type": "enter",
+    "once": true
+   },
+   "script": "seal_thief"
+  },
+  {
+   "id": "seal_thief_after",
+   "anchor": [
+    36,
+    16
+   ],
+   "trigger": {
+    "type": "flag",
+    "flag": "seal_wardens_won"
+   },
+   "script": "seal_thief_after"
+  }
+ ],
+ "encounters": {
+  "s1": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "skeleton",
+     "void_sprite"
+    ],
+    [
+     "void_sprite",
+     "void_sprite"
+    ]
+   ]
+  },
+  "wardens": {
+   "rate": 0,
+   "fixed": [
+    [
+     "skeleton",
+     "skeleton",
+     "void_sprite"
+    ]
+   ],
+   "note": "scripted via emit; placeholder"
+  }
+ }
+}

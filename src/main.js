@@ -5,7 +5,7 @@ import { startBattle } from './game/battle.js';
 import { GEAR, SLOT_NAME, SLOTS, slotType, describe, initGear, setSlot, autoEquip, used } from './game/gear.js';
 import { enableEnglish } from './game/i18n.js';
 import { makeIsland, makeIsle, topAt } from './sample/island.js';
-import { buildMapGrid, cellToWorld, worldToCell } from './game/maploader.js';
+import { buildMapGrid, zoneAt, cellToWorld, worldToCell } from './game/maploader.js';
 
 const q = new URLSearchParams(location.search);
 const mode = q.get('scene') || 'field';
@@ -66,7 +66,7 @@ const dialogue = (() => {
   const api = { open: false, run: null, data: null };
   const L = (o) => o?.[LANG] ?? o?.ko ?? '';
   function render() {
-    const n = api.run.node; if (!n) return api.close();
+    const n = api.run.node; if (!n) return api.close(); api.onNode?.(n.id, api.data.id);
     img.src = `${import.meta.env.BASE_URL}assets/portraits/${api.data.portrait}_${n.expr ?? 'neutral'}.png`;
     nm.textContent = L(api.data.speaker); tx.textContent = L(n.text); ch.textContent = ''; hint.style.display = n.choices?.length ? 'none' : 'block';
     (n.choices ?? []).forEach((c, i) => { const b = document.createElement('button'); b.textContent = L(c.text); b.style.cssText = 'text-align:left;padding:8px 10px;border-radius:2px;border:1px solid #c8a24a;background:#1c1810;color:inherit;font:inherit'; b.onclick = (e) => { e.stopPropagation(); api.run.advance(i); render(); }; ch.appendChild(b); });
@@ -111,16 +111,17 @@ async function field() {
   const fdata = await loadData(); let inBattle = false, foe = null;
   const game = window.__game = { gil: 0, exp: 0, lv: 1, party: {}, inv: null };
   game.inv = Object.fromEntries(Object.entries(fdata.items).map(([k, v]) => [k, v.count ?? 0]));
-  game.gear ??= initGear(); game.flags ??= {};
+  game.gear ??= initGear(); game.flags ??= {}; game.qs ??= {}; game.active ??= ['apprentice', 'gunner', 'wanderer'];
   game.quest ??= { id: 'goblin', state: 'none', have: 0, need: 4 }; // none -> active -> ready -> claimed (kills drive progress, no errands)
   const SAVE = 'shard-isles-save-v1';
-  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; if (sv.gear) game.gear = sv.gear; if (sv.flags) game.flags = sv.flags; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
-  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest, gear: game.gear, flags: game.flags })); } catch {} };
+  try { const sv = JSON.parse(localStorage.getItem(SAVE) || 'null'); if (sv && !q.has('fresh')) { Object.assign(game, { gil: sv.gil, exp: sv.exp, lv: sv.lv, party: sv.party }); if (sv.quest) game.quest = sv.quest; if (sv.gear) game.gear = sv.gear; if (sv.flags) game.flags = sv.flags; if (sv.qs) game.qs = sv.qs; if (sv.active) game.active = sv.active; for (const [k, n] of Object.entries(sv.inv ?? {})) game.inv[k] = n; } } catch {}
+  const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ gil: game.gil, exp: game.exp, lv: game.lv, party: game.party, inv: game.inv, quest: game.quest, gear: game.gear, flags: game.flags, qs: game.qs, active: game.active })); } catch {} };
   window.__save = save;
   const need = (lv) => 40 * lv * (lv + 1) / 2; // cumulative exp for next level
   const levelUp = () => { let up = 0; while (game.exp >= need(game.lv)) { game.lv++; up++; } if (up) for (const u of Object.values(game.party)) { const k0 = 1 + 0.12 * (u.lv - 1), k1 = 1 + 0.12 * (game.lv - 1); u.maxHp = Math.round(u.maxHp / k0 * k1); u.maxMp = Math.round(u.maxMp / k0 * k1); u.hp = u.maxHp; u.mp = u.maxMp; u.lv = game.lv; } return up; };
   const hudG = document.createElement('div'); hudG.style.cssText = 'position:fixed;right:10px;top:8px;color:#fff;font:700 14px Galmuri11,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;text-align:right;white-space:pre-line;max-width:calc(100vw - 20px)'; document.body.appendChild(hudG);
-  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + (extra ? '\n' + extra : ''); }; showHud();
+  let qHud = () => '';
+  const showHud = (extra = '') => { save(); const p = Object.values(game.party); hudG.textContent = `Lv ${game.lv}  골드 ${game.gil}  EXP ${game.exp}/${need(game.lv)}` + (p.length ? '\n' + p.map((u) => `${u.name} ${u.hp}`).join(' / ') : '') + (game.quest.state === 'active' || game.quest.state === 'ready' ? `\n퀘스트 고블린 처치 ${Math.min(game.quest.have, game.quest.need)}/${game.quest.need}${game.quest.state === 'ready' ? ' (사냥꾼 소녀에게 보고)' : ''}` : '') + qHud() + (extra ? '\n' + extra : ''); }; showHud();
   window.__showHud = () => showHud();
   const rst = document.createElement('button'); rst.id = 'ngbtn'; rst.textContent = '새 게임'; rst.style.cssText = 'position:fixed;right:10px;bottom:10px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.8;z-index:5'; rst.onclick = () => { if (confirm('저장된 진행을 지우고 처음부터 시작할까요?')) { try { localStorage.removeItem(SAVE); } catch {} location.href = location.pathname + '?fresh=1'; } }; document.body.appendChild(rst); const lgb = document.createElement('button'); lgb.id = 'lgbtn'; lgb.textContent = LANG === 'ko' ? 'EN' : '한국어'; lgb.style.cssText = rst.style.cssText.replace(/bottom:\s*10px/, 'bottom: 48px'); lgb.onclick = () => { try { localStorage.setItem('shard-isles-lang', LANG === 'ko' ? 'en' : 'ko'); } catch {} location.href = location.pathname; }; document.body.appendChild(lgb);
   const healAll = () => { for (const u of Object.values(game.party)) { u.hp = u.maxHp; u.mp = u.maxMp; } showHud('파티 전원 회복'); setTimeout(() => showHud(), 2500); };
@@ -132,17 +133,17 @@ async function field() {
   window.__quest = () => game.quest; window.__questTalk = questTalk;
   const foeSpot = () => { if (!MAP) return [1.0, -1.6]; const z = MAP.zones.find((a) => a.type === 'combat'); return z ? cellToWorld(MAP, [(z.rect[0] + z.rect[2]) / 2, (z.rect[1] + z.rect[3]) / 2]) : null; };
   async function spawnFoe() { const sp = foeSpot(); if (!sp) return; foe = await sprite('e_goblin', { bodyWorldH: 1.0 }); foe.root.position.set(sp[0], groundAt(sp[0], sp[1]), sp[1]); foe.setFacingWorld(-1, 0); scene.add(foe.root); actors.push(foe); foe.home = foe.root.position.clone(); foe.t = 0; }
-  await spawnFoe();
+  if (!MAP) await spawnFoe();
   async function encounter(opts = {}) {
     inBattle = true; route = []; pendingNpc = null; marker.visible = false;
     const saved = { x: orbit.target.x, y: orbit.target.y, z: orbit.target.z, el: orbit.el, dist: orbit.dist };
     orbit.target.set(0, 3.6, 0); orbit.el = 24; orbit.dist = 10.5 * Math.max(1, Math.min(3, 1.6 / (innerWidth / innerHeight))); placeCam();
     const hide = [...new Set([hero, wz, hu, mc, foe, ...actors])].filter((a) => a?.root); hide.forEach((a) => { a.root.visible = false; }); rst.style.display = 'none'; lgb.style.display = 'none'; hudG.style.display = 'none'; eqb.style.display = 'none';
-    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: ['apprentice', 'gunner', 'wanderer'], foes: opts.foes ?? ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
+    battleRun = await startBattle({ scene, cam, canvas, sprite, groundAt, actors, data: fdata }, { party: game.active, foes: opts.foes ?? ['goblin', 'skeleton', 'goblin'], seed: +(q.get('seed') ?? 0) || undefined, wait: q.get('wait') !== '0', state: game.party, inv: game.inv, equipped: game.gear.equipped });
     window.__battleRun = battleRun;
     const res = await battleRun.done; for (const [k, v] of Object.entries(battleRun.items)) game.inv[k] = v.count ?? 0;
     for (const u of res.party) { const c = fdata.characters[u.id]; const old = game.party[u.id] ?? { name: c.name, maxHp: c.stats.hp, maxMp: c.stats.mp ?? 0 }; game.party[u.id] = { lv: game.lv, ...old, hp: res.result === 'defeat' ? old.maxHp : Math.max(1, u.hp), mp: res.result === 'defeat' ? old.maxMp : u.mp }; }
-    if (res.result === 'victory') { if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += (opts.foes ?? ['goblin', 'skeleton', 'goblin']).filter((f) => /^goblin/.test(f)).length; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
+    if (res.result === 'victory') { for (const f of opts.foes ?? []) qNote('kill', f); if (opts.winFlag) setFlag(opts.winFlag); if (game.quest.state === 'active') { game.quest.have += (opts.foes ?? ['goblin', 'skeleton', 'goblin']).filter((f) => /^goblin/.test(f)).length; if (game.quest.have >= game.quest.need) game.quest.state = 'ready'; } game.gil += res.rewards.gil; game.exp += res.rewards.exp; for (const u of Object.values(game.party)) u.lv ??= game.lv; levelUp() && showHud('레벨 업!'); } else if (res.result === 'defeat') game.gil = Math.floor(game.gil / 2);
     showHud(); battleRun.dispose(); battleRun = null; window.__battleRun = null;
     hide.forEach((a) => { a.root.visible = true; }); rst.style.display = ''; lgb.style.display = ''; hudG.style.display = ''; eqb.style.display = '';
     Object.assign(orbit, { el: saved.el, dist: saved.dist }); orbit.target.set(saved.x, saved.y, saved.z);
@@ -178,9 +179,9 @@ async function field() {
     if (shopEl) return; shopEl = document.createElement('div');
     shopEl.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fe6;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:20';
     const draw = () => { shopEl.textContent = ''; const t = document.createElement('div'); t.textContent = `행상인 · 골드 ${game.gil}`; t.style.marginBottom = '8px'; shopEl.appendChild(t);
-      for (const [id, it] of Object.entries(fdata.items)) { const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      for (const [id, it] of Object.entries(fdata.items)) { if (!it.price) continue; const b = document.createElement('button'); b.textContent = `${it.name}  ${it.price}G  (보유 ${game.inv[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit'; b.disabled = game.gil < it.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= it.price; game.inv[id] = (game.inv[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const gt = document.createElement('div'); gt.textContent = '장비'; gt.style.cssText = 'margin:10px 0 2px;opacity:.8;font-size:13px'; shopEl.appendChild(gt);
-      for (const [id, g] of Object.entries(GEAR)) { const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
+      for (const [id, g] of Object.entries(GEAR)) { if (!g.price) continue; const b = document.createElement('button'); b.textContent = `${g.name} ${describe(g)}  ${g.price}G  (보유 ${game.gear.owned[id] ?? 0})`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:8px;border-radius:2px;border:1px solid #fff4;background:#1c1810;color:#fff;font:inherit;font-size:13px'; b.disabled = game.gil < g.price; if (b.disabled) b.style.opacity = .5; b.onclick = () => { game.gil -= g.price; game.gear.owned[id] = (game.gear.owned[id] ?? 0) + 1; showHud(); draw(); }; shopEl.appendChild(b); }
       const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:2px;border:0;background:#555;color:#fff;font:inherit'; c.onclick = () => { shopEl.remove(); shopEl = null; }; shopEl.appendChild(c); };
     draw(); document.body.appendChild(shopEl);
   }
@@ -190,14 +191,14 @@ async function field() {
     const have = new Set(MAP.npcs.map((n) => n.id)); const drop = (a, id) => { if (have.has(id)) return true; scene.remove(a.root); actors.splice(actors.indexOf(a), 1); return false; };
     npcs = [drop(wz, 'wanderer') && wz, drop(hu, 'huntress') && hu, drop(mc, 'merchant') && mc].filter(Boolean);
     for (const n of MAP.npcs) if (!['wanderer', 'huntress', 'merchant'].includes(n.id)) {
-      const a = await sprite(n.sprite === 'lm_mw' || n.id === 'miner' ? 'lm_mw' : n.sprite, { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
+      const a = await sprite(n.sprite ?? ({ miner: 'lm_mw', commander: 'lm_mw2', knight: 'lm_hk2', keeper: 'lm_mw' }[n.id] ?? 'lm_mw'), { bodyWorldH: 1.1 }); const [x, z] = cellToWorld(MAP, n.pos); a.root.position.set(x, groundAt(x, z), z); a.setFacingWorld(1, 0); scene.add(a.root); actors.push(a);
       a.mapId = n.id; a.npc = { id: n.dialogue ?? n.id, name: n.id, portrait: n.dialogue ?? n.id }; npcs.push(a); }
   }
   wz.mapId = 'wanderer'; hu.mapId = 'huntress'; mc.mapId = 'merchant';
   wz.npc = { id: 'wanderer', name: '떠돌이 마법사', portrait: 'wanderer' }; hu.npc = { id: 'gunner', name: '사냥꾼 소녀', portrait: 'gunner' };
 
   // ---- map events and cutscenes (data/cutscenes, map.events) ----
-  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; save(); queueMicrotask(flagEvents); };
+  const setFlag = (f) => { if (game.flags[f]) return; game.flags[f] = 1; save(); queueMicrotask(flagEvents); queueMicrotask(qAll); };
   const flagOn = (f) => !!game.flags[f];
   let csRun = null, csQueue = [];
   const skipBtn = document.createElement('button'); skipBtn.textContent = '건너뛰기'; skipBtn.style.cssText = 'position:fixed;right:10px;top:44px;padding:6px 10px;background:#0a0b0fe6;color:#fff;border:1px solid #c8a24a;font:13px Galmuri11,sans-serif;display:none'; document.body.appendChild(skipBtn); skipBtn.onclick = () => csRun?.cs.skip();
@@ -232,10 +233,11 @@ async function field() {
     if (r.id.startsWith('mine_clear') || true) game.flags['ev_' + r.id] = 1; save();
     for (const e of r.emits) {
       const d = e.data ?? {};
-      if (e.name === 'give_item') { game.inv[d.item] = (game.inv[d.item] ?? 0) + (d.count ?? 1); }
-      else if (e.name === 'recruit') { game.flags['recruited_' + d.character] = 1; }
-      else if (e.name === 'start_boss') encounter({ foes: ['lode_warden', 'skeleton'], winFlag: 'mine_boss_defeated' });
-      else if (e.name === 'start_battle') encounter({ foes: d.enemies ?? ['goblin'], winFlag: 'seam_edge_battle_won' });
+      if (e.name === 'give_item') { if (d.item === 'great_needle') { game.gear.owned.great_needle = (game.gear.owned.great_needle ?? 0) + 1; for (const k of ['seamstone', 'seal_thread']) game.inv[k] = Math.max(0, (game.inv[k] ?? 0) - 1); } else game.inv[d.item] = (game.inv[d.item] ?? 0) + (d.count ?? 1); qNote('fetch', d.item); }
+      else if (e.name === 'recruit') { game.flags['recruited_' + d.character] = 1; if (!game.active.includes(d.character) && game.active.length < 3) game.active.push(d.character); }
+      else if (e.name === 'start_boss') encounter({ foes: BOSS[d.map] ?? ['lode_warden', 'skeleton'], winFlag: d.winFlag ?? 'mine_boss_defeated', boss: true });
+      else if (e.name === 'start_battle') encounter({ foes: d.enemies ?? ['goblin'], winFlag: d.winFlag });
+      else if (e.name === 'ending') showEnding(d.chapter);
     }
     showHud(); const nx = csQueue.shift(); if (nx) runCutscene(...nx); else queueMicrotask(flagEvents);
   }
@@ -252,9 +254,9 @@ async function field() {
       if (!builtMaps?.includes(ex.toMap)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud('이 길은 아직 열리지 않았다'); setTimeout(() => showHud(), 2500); } return; }
       if (ex.requiresHint?.flag && !flagOn(ex.requiresHint.flag)) { if (performance.now() - exitMsgAt > 4000) { exitMsgAt = performance.now(); showHud(ex.lockedHint?.[LANG] ?? '아직 길이 이어지지 않았다.'); setTimeout(() => showHud(), 2500); } return; }
       save(); const u = new URL(location.href); u.searchParams.delete('fresh'); u.searchParams.set('map', ex.toMap); u.searchParams.set('spawn', ex.toSpawn); inBattle = true; location.href = u.toString(); return; } }
-  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz);
+  function eventTick() { if (csRun || inBattle || dialogue.open) return; const [cx, cz] = nodeCell(); exitTick(cx, cz); propTick(cx, cz); zoneTick(cx, cz);
     for (const ev of MAP.events ?? []) if (ev.trigger.type === 'enter' && !evDone(ev) && reqOk(ev) && Math.hypot(cx - ev.anchor[0], cz - ev.anchor[1]) <= 2.5) { runCutscene(ev.script); return; } }
-  function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || game.quest.state !== 'none') return false; runCutscene(ev.script); return true; }
+  function talkEvent(n) { const ev = (MAP.events ?? []).find((e) => e.trigger.type === 'talk' && e.trigger.target === n.mapId && !evDone(e) && reqOk(e)); if (!ev || (ev.trigger.target === 'huntress' && game.quest.state !== 'none')) return false; qNote('talk', n.mapId); runCutscene(ev.script); return true; }
   window.__flags = () => game.flags; window.__runCutscene = runCutscene; window.__setFlag = setFlag;
   let route = [], pendingNpc = null;
   const marker = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 24), new THREE.MeshBasicMaterial({ color: 0xfff2a0, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthTest: false }));
@@ -271,7 +273,50 @@ async function field() {
     const pt = gHit.point.clone().addScaledVector(gHit.face.normal.clone().transformDirection(gHit.object.matrixWorld), 0.02);
     plan(pt); marker.position.set(pt.x, pt.y + 0.03, pt.z); marker.visible = route.length > 0;
   };
-  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
+
+  // ---- generic quests, map props, zone encounters, party, ending ----
+  const BOSS = { mine: ['lode_warden', 'skeleton'], gap: ['unraveler'] };
+  const QDEFS = {};
+  if (MAP) for (const id of (await (await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)).json()).quests ?? []) { if (id.startsWith('ch1_')) continue; try { QDEFS[id] = await (await fetch(`${import.meta.env.BASE_URL}data/story/quests/${id}.json`)).json(); } catch {} }
+  const qOf = (id) => (game.qs[id] ??= { state: 'none', prog: [] });
+  const qTitle = (d) => d.title?.[LANG] ?? d.title?.ko ?? d.id;
+  const qDone = (d) => d.steps.filter((st, i) => st.type === 'fetch' ? (game.inv[st.target] ?? 0) >= (st.need ?? 1) : (qOf(d.id).prog[i] ?? 0) >= (st.need ?? 1)).length;
+  function qCheck(d) { const s = qOf(d.id); if (s.state !== 'active') return; if (qDone(d) === d.steps.length && (!d.ready_when_flag || flagOn(d.ready_when_flag))) { s.state = 'ready'; showHud(`퀘스트 완료: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); } }
+  function qAll() { for (const d of Object.values(QDEFS)) qCheck(d); }
+  function qNote(type, target, n = 1) { for (const d of Object.values(QDEFS)) { const s = qOf(d.id); if (s.state !== 'active') continue; d.steps.forEach((st, i) => { if (st.type === type && (st.target === target || (type === 'kill' && target.startsWith(st.target)))) s.prog[i] = (s.prog[i] ?? 0) + n; }); qCheck(d); } }
+  qHud = () => Object.values(QDEFS).filter((d) => ['active', 'ready'].includes(qOf(d.id).state)).map((d) => `\n퀘스트 ${qTitle(d)} ${qOf(d.id).state === 'ready' ? '(보고)' : qDone(d) + '/' + d.steps.length}`).join('');
+  let pendingQuest = null;
+  dialogue.onNode = (nid) => { const d = pendingQuest; if (nid === 'accept' && d && qOf(d.id).state === 'none') { qOf(d.id).state = 'active'; showHud(`퀘스트 수락: ${qTitle(d)}`); setTimeout(() => showHud(), 3000); qAll(); } };
+  function giverTalk(n) {
+    const QMAP = { ch2: 'mine', ch3: 'fort', ch4: 'seal', ch5: 'atelier' }; const d = Object.values(QDEFS).find((x) => x.giver === n.mapId && QMAP[x.chapter] === MAP.id); if (!d) return false; const st = qOf(d.id).state; pendingQuest = d;
+    if (st === 'ready') { qOf(d.id).state = 'claimed'; const r = d.reward ?? {}; game.gil += r.gil ?? 0; game.exp += r.exp ?? 0; for (const it of r.items ?? []) game.inv[it] = (game.inv[it] ?? 0) + 1; for (const stp of d.steps) if (stp.type === 'fetch') game.inv[stp.target] = Math.max(0, (game.inv[stp.target] ?? 0) - (stp.need ?? 1)); levelUp(); setFlag(`${d.id}_claimed`); if (d.id === 'ch5_great_needle') setFlag('ch5_quest_claimed'); showHud(`퀘스트 완료! 골드 ${r.gil ?? 0}, EXP ${r.exp ?? 0}`); setTimeout(() => showHud(), 3500); }
+    const did = d.dialogue?.[st === 'ready' ? 'ready' : st]; if (!did) return false; dialogue.start({ id: did }, null); healAll(); return true; }
+  // props: chests and threads are picked up by walking near them
+  const propMeshes = [];
+  if (MAP) for (const p of MAP.props ?? []) { if (!['chest', 'thread'].includes(p.type)) continue; if (p.flag && game.flags[p.flag]) continue; const [x, z] = cellToWorld(MAP, p.pos);
+    const m = new THREE.Mesh(p.type === 'chest' ? new THREE.BoxGeometry(0.3, 0.22, 0.22) : new THREE.OctahedronGeometry(0.14), new THREE.MeshLambertMaterial({ color: p.type === 'chest' ? 0xb98a3c : 0x7fe3ff, emissive: p.type === 'chest' ? 0x2a1c05 : 0x2a8aa8 }));
+    m.position.set(x, groundAt(x, z) + 0.2, z); scene.add(m); m.userData.p = p; propMeshes.push(m); }
+  function propTick(cx, cz) { for (const m of propMeshes) { const p = m.userData.p; if (!m.visible) continue; m.rotation.y += 0.03; if (Math.hypot(cx - p.pos[0], cz - p.pos[1]) > 1.3) continue; m.visible = false; scene.remove(m);
+    const item = p.loot?.item ?? (p.type === 'thread' ? p.id : null), cnt = p.loot?.count ?? 1; if (item) { game.inv[item] = (game.inv[item] ?? 0) + cnt; qNote('fetch', item); }
+    if (p.flag) setFlag(p.flag); showHud(`${fdata.items[item]?.name ?? item} 획득`); setTimeout(() => showHud(), 2500); } }
+  // zone encounters
+  let curZone = null, stepN = 0, stepNeed = 0, lastCellKey = '';
+  function zoneTick(cx, cz) { const z = zoneAt(MAP, cx, cz); if ((z?.id ?? null) !== curZone) { curZone = z?.id ?? null; stepN = 0; stepNeed = 0; if (curZone) qNote('reach', curZone); }
+    const g = z?.encounterGroup && MAP.encounters?.[z.encounterGroup]; if (!g || !g.groups?.length) return; const key = Math.floor(cx) + ',' + Math.floor(cz); if (key === lastCellKey) return; lastCellKey = key;
+    if (!stepNeed) stepNeed = g.steps[0] + Math.floor(Math.random() * (g.steps[1] - g.steps[0] + 1)); if (++stepN < stepNeed) return; stepN = 0; stepNeed = 0; if (Math.random() < g.rate) encounter({ foes: g.groups[Math.floor(Math.random() * g.groups.length)] }); }
+  window.__zoneTick = zoneTick; window.__talk = (id) => { pendingNpc = npcs.find((n) => n.mapId === id); arrive(); }; window.__qs = () => game.qs;
+  // party
+  const roster = () => ['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].filter((id) => ['apprentice', 'gunner', 'wanderer'].includes(id) || game.flags['recruited_' + id]);
+  function openParty() {
+    if (document.getElementById('partyui')) return; const el = document.createElement('div'); el.id = 'partyui'; el.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a0b0fee;border:1px solid #c8a24a;border-radius:2px;padding:14px;color:#fff;font:700 15px Galmuri11,sans-serif;min-width:260px;max-width:92vw;max-height:88vh;overflow:auto;z-index:21';
+    const draw = () => { el.textContent = ''; const t = document.createElement('div'); t.textContent = `파티 편성 (${game.active.length}/3)`; t.style.marginBottom = '8px'; el.appendChild(t);
+      for (const id of roster()) { const on = game.active.includes(id); const b = document.createElement('button'); b.textContent = `${on ? '● ' : '○ '}${fdata.characters[id].name}`; b.style.cssText = 'display:block;width:100%;margin:4px 0;padding:10px;background:' + (on ? '#3a2e12' : '#1c1810') + ';color:#fff;border:1px solid #c8a24a;font:inherit;text-align:left'; b.onclick = () => { if (on) { if (game.active.length > 1) game.active = game.active.filter((x) => x !== id); } else if (game.active.length < 3) game.active.push(id); else game.active = [...game.active.slice(1), id]; save(); draw(); }; el.appendChild(b); }
+      const c = document.createElement('button'); c.textContent = '닫기'; c.style.cssText = 'display:block;width:100%;margin-top:8px;padding:10px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; c.onclick = () => el.remove(); el.appendChild(c); };
+    draw(); document.body.appendChild(el); }
+  window.__openParty = openParty;
+  if (MAP) { const pb = document.createElement('button'); pb.id = 'partybtn'; pb.textContent = '파티'; pb.style.cssText = 'position:fixed;left:10px;bottom:56px;padding:6px 10px;background:#0a0b0fe6;color:#e8dcc0;border:1px solid #c8a24a;border-radius:2px;font:inherit;font-size:12px;opacity:.85;z-index:5'; pb.onclick = openParty; document.body.appendChild(pb); }
+  function showEnding(ch) { game.flags['ending_' + ch] = 1; save(); const el = document.createElement('div'); el.style.cssText = 'position:fixed;inset:0;background:#05060af0;color:#f3ead2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 20px/1.6 Galmuri11,sans-serif;text-align:center;padding:24px;z-index:30'; el.innerHTML = '<div>이음이 다시 이어졌다.</div><div style="font-size:15px;opacity:.8">샤드 아일즈 1차 이야기 끝<br>플레이해 주셔서 고맙습니다.</div>'; const b = document.createElement('button'); b.textContent = '닫기'; b.style.cssText = 'padding:8px 18px;background:#1c1810;color:#fff;border:1px solid #c8a24a;font:inherit'; b.onclick = () => el.remove(); el.appendChild(b); document.body.appendChild(el); }
+  function arrive() { if (pendingNpc) { const n = pendingNpc; pendingNpc = null; const p = hero.root.position; hero.setFacingWorld(n.root.position.x - p.x, n.root.position.z - p.z); n.setFacingWorld(p.x - n.root.position.x, p.z - n.root.position.z); if (n.shop) openShop(); else if (MAP && talkEvent(n)) { /* cutscene runs */ } else if (MAP && giverTalk(n)) { /* quest dialogue */ } else { const ql = n.npc.id === 'gunner' ? questTalk() : null; dialogue.start(n.npc, ql); healAll(); } } }
   hero.tick = (dt) => {
     if (inBattle) return;
     if (csRun) { csTick(dt); hero.setAnim('idle'); placeCam(); return; }

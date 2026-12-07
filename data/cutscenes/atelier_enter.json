@@ -1,0 +1,10 @@
+{
+  "id": "atelier_enter", "skippable": true,
+  "note": "제안: atelier 맵 이벤트 {\"id\":\"atelier_enter\",\"anchor\":[스폰점],\"trigger\":{\"type\":\"enter\",\"once\":true},\"script\":\"atelier_enter\"}. 맵 미작성, 카메라는 zoom만. keeper npc와 portrait 'keeper'는 신규 에셋 제안(없으면 임시 miner 초상화).",
+  "steps": [
+    { "type": "camera", "to": { "zoom": 1.1 }, "duration": 0.8, "ease": "inout" },
+    { "type": "dialogue", "ref": "ch5_atelier_enter" },
+    { "type": "camera", "to": { "zoom": 1.0 }, "duration": 0.5, "ease": "inout" },
+    { "type": "set", "flag": "atelier_enter_seen" }
+  ]
+}

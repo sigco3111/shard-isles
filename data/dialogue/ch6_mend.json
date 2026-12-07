@@ -1,0 +1,11 @@
+{
+  "id": "ch6_mend", "portrait": "apprentice",
+  "speaker": { "ko": "수선공 견습생", "en": "Apprentice Repairer" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "neutral", "text": { "ko": "바늘이... 무겁지 않아. 대지가 같이 들어 주고 있어.", "en": "The needle... is not heavy. The Land is lifting it with me." }, "next": "b" },
+    { "id": "b", "expr": "smile", "text": { "ko": "풀린 올을 따라, 천천히. 억지로 당기지 않고.", "en": "Follow the loosened thread, slowly. Without forcing it." }, "next": "c" },
+    { "id": "c", "expr": "smile", "text": { "ko": "...이어졌어. 공백의 틈이, 이음이 됐어.", "en": "...It joined. The Void Gap has become a seam." }, "next": "d" },
+    { "id": "d", "expr": "neutral", "text": { "ko": "멀리... 다른 섬들의 이음이 풀리고 있어. 우리의 수선은 여기서 끝나지 않아.", "en": "Far away... other isles' seams are loosening. Our mending does not end here." } }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ch3_incursion_pre", "portrait": "knight",
+  "speaker": { "ko": "요새 기사", "en": "Bastion Knight" },
+  "start": "a",
+  "nodes": [
+    { "id": "a", "expr": "surprised", "text": { "ko": "성벽 안쪽이다! 공백이 벽을 넘은 게 아니라... 안에서 새어 나오고 있어.", "en": "Inside the walls! The Void did not cross them... it is seeping from within." }, "next": "b" },
+    { "id": "b", "expr": "neutral", "text": { "ko": "지휘관께는 내가 보고할게. 일단 여기를 막아줘!", "en": "I will report to the commander. For now, hold this place!" } }
+  ]
+}

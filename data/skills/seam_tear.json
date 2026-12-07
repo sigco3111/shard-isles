@@ -1,0 +1,13 @@
+{
+ "id": "seam_tear",
+ "name": "이음 찢기",
+ "kind": "magic",
+ "power": 2.6,
+ "mp": 0,
+ "target": "one",
+ "status": {
+  "id": "slow",
+  "turns": 2,
+  "chance": 0.4
+ }
+}

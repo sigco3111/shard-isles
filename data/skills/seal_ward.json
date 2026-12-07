@@ -1,0 +1,8 @@
+{
+ "id": "seal_ward",
+ "name": "봉인 수호",
+ "kind": "phys",
+ "power": 1.9,
+ "mp": 0,
+ "target": "one"
+}

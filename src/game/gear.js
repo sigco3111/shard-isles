@@ -1,5 +1,6 @@
 import { optimize, SLOTS, slotType } from 'diorama-engine';
 export const GEAR = {
+  great_needle: { name: '대바늘', slot: 'weapon', bonus: { atk: 6, mag: 4, spd: 1 }, key: true },
   sewing_needle: { name: '수선 바늘', slot: 'weapon', bonus: { atk: 3 }, price: 80 },
   brass_staff: { name: '황동 지팡이', slot: 'weapon', bonus: { mag: 3 }, price: 80 },
   patch_vest: { name: '덧댄 조끼', slot: 'armor', bonus: { def: 2, hp: 6 }, price: 70 },

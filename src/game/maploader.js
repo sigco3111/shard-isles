@@ -7,6 +7,8 @@ const rng = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const mix = (a, b, t) => { const f = (s) => [(s >> 16) & 255, (s >> 8) & 255, s & 255]; const A = f(a), B = f(b); return A.map((v, i) => Math.round(v + (B[i] - v) * t)).reduce((p, v) => (p << 8) | v, 0); };
 const PAL = {
   grass: { top: [0x6fa14e, 0x5d8f42], path: [0xb89a6a, 0xa88a5c], mid: [0x7a5a3a, 0x6a4c30], deep: [0x6d6a72, 0x57545e], wall: [0x5a5560, 0x4a4650] },
+  stone: { top: [0x8a8680, 0x7a766f], path: [0xa89c88, 0x988c7a], mid: [0x6a5e50, 0x5a4e42], deep: [0x55535a, 0x46444c], wall: [0x6a666e, 0x5a565e] },
+  void: { top: [0x3b3350, 0x332c46], path: [0x5a4a78, 0x4e406a], mid: [0x2c2640, 0x241f36], deep: [0x1c1830, 0x15122a], wall: [0x2a2442, 0x221c38] },
   dungeon: { top: [0x6a6475, 0x5a5466], path: [0x8a7a66, 0x7a6a58], mid: [0x5a4a3c, 0x4a3c30], deep: [0x4a4852, 0x3a3842], wall: [0x4a4452, 0x3a3644] },
 };
 export const inRect = (r, x, z) => x >= r[0] && x <= r[2] && z >= r[1] && z <= r[3];

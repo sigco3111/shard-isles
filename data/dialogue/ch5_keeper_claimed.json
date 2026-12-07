@@ -1,0 +1,19 @@
+{
+ "id": "ch5_keeper_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "공방 지킴이",
+  "en": "Atelier Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "대바늘을 잘 간수하게. 공백의 틈에서... 잘 기워주게.",
+    "en": "Keep the Great Needle close. In the Void Gap... mend it well."
+   }
+  }
+ ]
+}

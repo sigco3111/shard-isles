@@ -1,0 +1,16 @@
+{
+  "id": "ch4_stolen_thread",
+  "chapter": "ch4",
+  "title": { "ko": "봉인 실을 찾아서", "en": "Find the Seal-Thread" },
+  "giver": "wanderer",
+  "steps": [ { "type": "reach", "target": "seal_archive", "need": 1 } ],
+  "ready_when_flag": "thief_joined",
+  "reward": { "gil": 100, "exp": 80 },
+  "dialogue": {
+    "none": "ch4_wanderer_offer",
+    "active": "ch4_wanderer_active",
+    "ready": "ch4_wanderer_ready",
+    "claimed": "ch4_wanderer_claimed"
+  },
+  "note": "seal_thread 아이템은 seal_thief_after 컷신의 give_item으로 획득(콘텐츠 담당 신규 아이템 제안). reach seal_archive는 seal 맵 zone id 제안."
+}
