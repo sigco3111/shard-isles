@@ -1,0 +1,27 @@
+{
+ "id": "ch19_side_cache",
+ "chapter": "ch19",
+ "title": {
+  "ko": "별 벼랑 수집",
+  "en": "The Starfell Cliff Cache"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "star_shard",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch19_cache_offer",
+  "active": "ch19_cache_active",
+  "ready": "ch19_cache_ready",
+  "claimed": "ch19_cache_claimed"
+ },
+ "note": "사이드: star_shard는 맵 전리품(맵 담당 배치)."
+}

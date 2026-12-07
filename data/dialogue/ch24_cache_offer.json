@@ -1,0 +1,19 @@
+{
+ "id": "ch24_cache_offer",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀린 실 3개를 모아 줘. 얽힘의 심장에 있어.",
+    "en": "Gather 3 loose thread. They're in the tangle heart."
+   }
+  }
+ ]
+}

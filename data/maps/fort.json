@@ -78,7 +78,8 @@
     16,
     25
    ],
-   "note": "optional corner: thread + chest"
+   "note": "optional corner: thread + chest",
+   "encounterGroup": "barracks_goblins"
   },
   {
    "id": "gate",
@@ -233,6 +234,28 @@
    "flag": "chest_fort_barracks"
   },
   {
+   "id": "supply_crate_1",
+   "type": "pickup",
+   "pos": [
+    13,
+    21
+   ],
+   "item": "supply_crate",
+   "count": 1,
+   "flag": "supply_crate_1"
+  },
+  {
+   "id": "supply_crate_2",
+   "type": "pickup",
+   "pos": [
+    15,
+    21
+   ],
+   "item": "supply_crate",
+   "count": 1,
+   "flag": "supply_crate_2"
+  },
+  {
    "id": "beacon_fort",
    "type": "save_point",
    "pos": [
@@ -305,6 +328,24 @@
     ]
    ],
    "note": "scripted via emit start_battle; placeholder group"
+  },
+  "barracks_goblins": {
+   "rate": 0.35,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "goblin",
+     "goblin"
+    ],
+    [
+     "goblin",
+     "goblin",
+     "goblin"
+    ]
+   ]
   }
  }
 }

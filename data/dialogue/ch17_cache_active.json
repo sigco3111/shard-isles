@@ -1,0 +1,19 @@
+{
+ "id": "ch17_cache_active",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "기둥 실는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Pillar thread are easy to spot. They glint."
+   }
+  }
+ ]
+}

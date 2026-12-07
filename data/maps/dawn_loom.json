@@ -210,6 +210,39 @@
    "flag": "chest_dawn_loom"
   },
   {
+   "id": "loose_thread_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_1"
+  },
+  {
+   "id": "loose_thread_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_2"
+  },
+  {
+   "id": "loose_thread_3",
+   "type": "pickup",
+   "pos": [
+    23,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_3"
+  },
+  {
    "id": "beacon_dawn_loom",
    "type": "save_point",
    "pos": [
@@ -280,6 +313,15 @@
     [
      "unravel_spawn",
      "unravel_spawn"
+    ],
+    [
+     "void_sprite",
+     "void_sprite"
+    ],
+    [
+     "void_sprite",
+     "void_sprite",
+     "void_sprite"
     ]
    ]
   },
@@ -294,6 +336,11 @@
      "unravel_spawn",
      "unravel_spawn",
      "unravel_spawn"
+    ],
+    [
+     "void_sprite",
+     "void_sprite",
+     "void_sprite"
     ]
    ]
   },

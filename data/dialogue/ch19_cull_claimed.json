@@ -1,0 +1,19 @@
+{
+ "id": "ch19_cull_claimed",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이걸로 충분해.",
+    "en": "Thank you. This is enough."
+   }
+  }
+ ]
+}

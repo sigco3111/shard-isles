@@ -1,0 +1,19 @@
+{
+ "id": "ch13_cache_offer",
+ "portrait": "thief",
+ "speaker": {
+  "ko": "항구 도적",
+  "en": "Harbor Thief"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 해도 조각 2개를 모아 줘. 암초에 있어.",
+    "en": "Gather 2 star chart scraps. They're in the reef."
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch24_side_cull",
+ "chapter": "ch24",
+ "title": {
+  "ko": "얽힘의 심장 정리",
+  "en": "The Tangle Heart Cull"
+ },
+ "giver": "knotwright_noa",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "warp_imp",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch24_cull_offer",
+  "active": "ch24_cull_active",
+  "ready": "ch24_cull_ready",
+  "claimed": "ch24_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 warp_imp 정확 id만."
+}

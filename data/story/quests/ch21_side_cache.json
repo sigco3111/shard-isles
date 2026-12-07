@@ -1,0 +1,27 @@
+{
+ "id": "ch21_side_cache",
+ "chapter": "ch21",
+ "title": {
+  "ko": "침묵 시장 수집",
+  "en": "The Hush Bazaar Cache"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "knot_charm",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch21_cache_offer",
+  "active": "ch21_cache_active",
+  "ready": "ch21_cache_ready",
+  "claimed": "ch21_cache_claimed"
+ },
+ "note": "사이드: knot_charm는 맵 전리품(맵 담당 배치)."
+}

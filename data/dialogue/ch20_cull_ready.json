@@ -1,0 +1,19 @@
+{
+ "id": "ch20_cull_ready",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 갈대밭가 한결 나아.",
+    "en": "All cleared. The reeds breathes easier."
+   }
+  }
+ ]
+}

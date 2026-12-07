@@ -198,6 +198,28 @@
    "flag": "chest_seal_stacks"
   },
   {
+   "id": "seal_thread_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    5
+   ],
+   "item": "seal_thread",
+   "count": 1,
+   "flag": "seal_thread_1"
+  },
+  {
+   "id": "seal_thread_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "seal_thread",
+   "count": 1,
+   "flag": "seal_thread_2"
+  },
+  {
    "id": "beacon_seal",
    "type": "save_point",
    "pos": [

@@ -1,0 +1,27 @@
+{
+ "id": "ch6_side_cull",
+ "chapter": "ch6",
+ "title": {
+  "ko": "틈새 정리",
+  "en": "The Gap Cull"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "void_sprite",
+   "need": 6
+  }
+ ],
+ "reward": {
+  "gil": 120,
+  "exp": 90
+ },
+ "dialogue": {
+  "none": "ch6_cull_offer",
+  "active": "ch6_cull_active",
+  "ready": "ch6_cull_ready",
+  "claimed": "ch6_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 void_sprite 정확 id만."
+}

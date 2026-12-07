@@ -1,0 +1,19 @@
+{
+ "id": "ch22_cache_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "날줄 가닥는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Warp strands are easy to spot. They glint."
+   }
+  }
+ ]
+}

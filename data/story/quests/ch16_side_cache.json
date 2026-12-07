@@ -1,0 +1,27 @@
+{
+ "id": "ch16_side_cache",
+ "chapter": "ch16",
+ "title": {
+  "ko": "유리 심연 수집",
+  "en": "The Glass Abyss Cache"
+ },
+ "giver": "keeper",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "abyss_shard",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch16_cache_offer",
+  "active": "ch16_cache_active",
+  "ready": "ch16_cache_ready",
+  "claimed": "ch16_cache_claimed"
+ },
+ "note": "사이드: abyss_shard는 맵 전리품(맵 담당 배치)."
+}

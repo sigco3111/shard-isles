@@ -1,0 +1,19 @@
+{
+ "id": "ch5_cull_offer",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "공방에 공허 스프라이트 5마리. 부탁해.",
+    "en": "Void sprites in the atelier, 5 of them. Please."
+   }
+  }
+ ]
+}

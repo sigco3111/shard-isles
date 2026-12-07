@@ -1,0 +1,27 @@
+{
+ "id": "ch19_side_cull",
+ "chapter": "ch19",
+ "title": {
+  "ko": "별 벼랑 정리",
+  "en": "The Starfell Cliff Cull"
+ },
+ "giver": "gunner",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "tangle_wisp",
+   "need": 5
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch19_cull_offer",
+  "active": "ch19_cull_active",
+  "ready": "ch19_cull_ready",
+  "claimed": "ch19_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 tangle_wisp 정확 id만."
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ch23_cull_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 옷감 협곡가 한결 나아.",
+    "en": "All cleared. The cloth canyon breathes easier."
+   }
+  }
+ ]
+}

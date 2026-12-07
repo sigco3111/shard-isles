@@ -78,7 +78,8 @@
         16,
         25
       ],
-      "note": "optional corner: chest"
+      "note": "optional corner: chest",
+      "encounterGroup": "garden_sprites"
     },
     {
       "id": "gap_trail",
@@ -183,6 +184,28 @@
       "flag": "chest_atelier_garden"
     },
     {
+      "id": "crystal_thread_1",
+      "type": "pickup",
+      "pos": [
+        9,
+        21
+      ],
+      "item": "crystal_thread",
+      "count": 1,
+      "flag": "crystal_thread_1"
+    },
+    {
+      "id": "crystal_thread_2",
+      "type": "pickup",
+      "pos": [
+        11,
+        21
+      ],
+      "item": "crystal_thread",
+      "count": 1,
+      "flag": "crystal_thread_2"
+    },
+    {
       "id": "beacon_atelier",
       "type": "save_point",
       "pos": [
@@ -247,5 +270,24 @@
       "script": "atelier_forge"
     }
   ],
-  "encounters": null
+  "encounters": {
+    "garden_sprites": {
+      "rate": 0.35,
+      "steps": [
+        8,
+        16
+      ],
+      "groups": [
+        [
+          "void_sprite",
+          "void_sprite"
+        ],
+        [
+          "void_sprite",
+          "void_sprite",
+          "void_sprite"
+        ]
+      ]
+    }
+  }
 }

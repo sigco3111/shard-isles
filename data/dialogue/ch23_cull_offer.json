@@ -1,0 +1,19 @@
+{
+ "id": "ch23_cull_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "옷감 협곡에 얽힘 위습 6마리. 부탁해.",
+    "en": "Tangle wisps in the cloth canyon, 6 of them. Please."
+   }
+  }
+ ]
+}

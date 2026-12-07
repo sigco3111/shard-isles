@@ -1,0 +1,19 @@
+{
+ "id": "ch3_cull_offer",
+ "portrait": "knight",
+ "speaker": {
+  "ko": "요새 기사",
+  "en": "Bastion Knight"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "요새에 고블린 5마리. 부탁해.",
+    "en": "Goblins in the fort, 5 of them. Please."
+   }
+  }
+ ]
+}

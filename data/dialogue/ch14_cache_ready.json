@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cache_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 모았네. 이거면 충분해.",
+    "en": "All gathered. This is plenty."
+   }
+  }
+ ]
+}

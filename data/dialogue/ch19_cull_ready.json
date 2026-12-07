@@ -1,0 +1,19 @@
+{
+ "id": "ch19_cull_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 별 벼랑가 한결 나아.",
+    "en": "All cleared. The starfell cliff breathes easier."
+   }
+  }
+ ]
+}

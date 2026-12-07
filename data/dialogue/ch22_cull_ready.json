@@ -1,0 +1,19 @@
+{
+ "id": "ch22_cull_ready",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "매듭장이 노아",
+  "en": "Noa the Knotwright"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 날줄 황야가 한결 나아.",
+    "en": "All cleared. The warp wastes breathes easier."
+   }
+  }
+ ]
+}

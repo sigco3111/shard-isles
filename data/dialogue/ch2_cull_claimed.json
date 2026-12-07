@@ -1,0 +1,19 @@
+{
+ "id": "ch2_cull_claimed",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "고마워. 이걸로 충분해.",
+    "en": "Thank you. This is enough."
+   }
+  }
+ ]
+}

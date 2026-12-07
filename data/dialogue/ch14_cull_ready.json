@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cull_ready",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 등대 곶가 한결 나아.",
+    "en": "All cleared. The cape breathes easier."
+   }
+  }
+ ]
+}

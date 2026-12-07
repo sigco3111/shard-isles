@@ -67,7 +67,8 @@
     18,
     26
    ],
-   "note": "shard debris to clear, no combat"
+   "note": "shard debris to clear, no combat",
+   "encounterGroup": "rubble_spawn"
   },
   {
    "id": "hut",
@@ -228,6 +229,28 @@
    "flag": "shard_debris_5"
   },
   {
+   "id": "loose_thread_1",
+   "type": "pickup",
+   "pos": [
+    12,
+    21
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_1"
+  },
+  {
+   "id": "loose_thread_2",
+   "type": "pickup",
+   "pos": [
+    9,
+    24
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_2"
+  },
+  {
    "id": "beacon_refuge",
    "type": "save_point",
    "pos": [
@@ -274,5 +297,24 @@
    "script": "refuge_mend"
   }
  ],
- "encounters": null
+ "encounters": {
+  "rubble_spawn": {
+   "rate": 0.35,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "unravel_spawn",
+     "unravel_spawn"
+    ],
+    [
+     "unravel_spawn",
+     "unravel_spawn",
+     "unravel_spawn"
+    ]
+   ]
+  }
+ }
 }

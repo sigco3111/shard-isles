@@ -1,0 +1,27 @@
+{
+ "id": "ch17_side_cache",
+ "chapter": "ch17",
+ "title": {
+  "ko": "실 기둥 수집",
+  "en": "The Thread Pillar Cache"
+ },
+ "giver": "miner",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "pillar_thread",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch17_cache_offer",
+  "active": "ch17_cache_active",
+  "ready": "ch17_cache_ready",
+  "claimed": "ch17_cache_claimed"
+ },
+ "note": "사이드: pillar_thread는 맵 전리품(맵 담당 배치)."
+}

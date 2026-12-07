@@ -249,6 +249,50 @@
    "flag": "memory_swath_4"
   },
   {
+   "id": "loose_thread_1",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_1"
+  },
+  {
+   "id": "loose_thread_2",
+   "type": "pickup",
+   "pos": [
+    23,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_2"
+  },
+  {
+   "id": "loose_thread_3",
+   "type": "pickup",
+   "pos": [
+    25,
+    5
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_3"
+  },
+  {
+   "id": "loose_thread_4",
+   "type": "pickup",
+   "pos": [
+    17,
+    7
+   ],
+   "item": "loose_thread",
+   "count": 1,
+   "flag": "loose_thread_4"
+  },
+  {
    "id": "beacon_cloth_canyon",
    "type": "save_point",
    "pos": [

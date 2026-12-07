@@ -1,0 +1,27 @@
+{
+ "id": "ch6_side_cache",
+ "chapter": "ch6",
+ "title": {
+  "ko": "틈새 수집",
+  "en": "The Gap Cache"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "loose_thread",
+   "need": 3
+  }
+ ],
+ "reward": {
+  "gil": 100,
+  "exp": 80
+ },
+ "dialogue": {
+  "none": "ch6_cache_offer",
+  "active": "ch6_cache_active",
+  "ready": "ch6_cache_ready",
+  "claimed": "ch6_cache_claimed"
+ },
+ "note": "사이드: loose_thread는 맵 전리품(맵 담당 배치)."
+}

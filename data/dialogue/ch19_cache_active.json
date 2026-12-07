@@ -1,0 +1,19 @@
+{
+ "id": "ch19_cache_active",
+ "portrait": "gunner",
+ "speaker": {
+  "ko": "총사",
+  "en": "The Gunner"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "별 파편는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Star shards are easy to spot. They glint."
+   }
+  }
+ ]
+}

@@ -271,6 +271,17 @@
    "flag": "knot_thread_taken"
   },
   {
+   "id": "star_chart_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "star_chart",
+   "count": 1,
+   "flag": "star_chart_2"
+  },
+  {
    "id": "beacon_star_reef",
    "type": "save_point",
    "pos": [

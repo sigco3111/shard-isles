@@ -238,6 +238,39 @@
    "flag": "star_fragment_taken"
   },
   {
+   "id": "star_shard_1",
+   "type": "pickup",
+   "pos": [
+    19,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_1"
+  },
+  {
+   "id": "star_shard_2",
+   "type": "pickup",
+   "pos": [
+    21,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_2"
+  },
+  {
+   "id": "star_shard_3",
+   "type": "pickup",
+   "pos": [
+    23,
+    5
+   ],
+   "item": "star_shard",
+   "count": 1,
+   "flag": "star_shard_3"
+  },
+  {
    "id": "beacon_starfell_cliff",
    "type": "save_point",
    "pos": [

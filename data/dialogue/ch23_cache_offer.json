@@ -1,0 +1,19 @@
+{
+ "id": "ch23_cache_offer",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "견습생",
+  "en": "The Apprentice"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "풀린 실 4개를 모아 줘. 옷감 협곡에 있어.",
+    "en": "Gather 4 loose thread. They're in the cloth canyon."
+   }
+  }
+ ]
+}

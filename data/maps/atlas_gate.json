@@ -67,7 +67,8 @@
     18,
     26
    ],
-   "note": "tide lantern spot, no combat"
+   "note": "tide lantern spot, no combat",
+   "encounterGroup": "gull_flats"
   },
   {
    "id": "cape_road",
@@ -192,6 +193,28 @@
    ]
   },
   {
+   "id": "knot_glass_1",
+   "type": "pickup",
+   "pos": [
+    9,
+    21
+   ],
+   "item": "knot_glass",
+   "count": 1,
+   "flag": "knot_glass_1"
+  },
+  {
+   "id": "knot_glass_2",
+   "type": "pickup",
+   "pos": [
+    11,
+    21
+   ],
+   "item": "knot_glass",
+   "count": 1,
+   "flag": "knot_glass_2"
+  },
+  {
    "id": "lighthouse_top",
    "type": "marker",
    "pos": [
@@ -257,6 +280,24 @@
    ],
    "winFlag": "reef_warden_down",
    "note": "scripted via emit; placeholder group, ids from content owner"
+  },
+  "gull_flats": {
+   "rate": 0.4,
+   "steps": [
+    8,
+    16
+   ],
+   "groups": [
+    [
+     "void_gull",
+     "void_gull"
+    ],
+    [
+     "void_gull",
+     "void_gull",
+     "void_gull"
+    ]
+   ]
   }
  }
 }

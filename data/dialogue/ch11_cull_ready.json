@@ -1,0 +1,19 @@
+{
+ "id": "ch11_cull_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "광부 방패수",
+  "en": "Miner Shieldbearer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 피난처가 한결 나아.",
+    "en": "All cleared. The refuge breathes easier."
+   }
+  }
+ ]
+}

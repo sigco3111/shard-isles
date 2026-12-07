@@ -1,0 +1,19 @@
+{
+ "id": "ch15_cull_offer",
+ "portrait": "wanderer",
+ "speaker": {
+  "ko": "방랑자",
+  "en": "The Wanderer"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "잠긴 탑에 물에 잠긴 자 5마리. 부탁해.",
+    "en": "Drowned ones in the drowned tower, 5 of them. Please."
+   }
+  }
+ ]
+}

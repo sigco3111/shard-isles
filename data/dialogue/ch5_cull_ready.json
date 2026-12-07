@@ -1,0 +1,19 @@
+{
+ "id": "ch5_cull_ready",
+ "portrait": "miner",
+ "speaker": {
+  "ko": "방직공",
+  "en": "The Weaver"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "smile",
+   "text": {
+    "ko": "다 정리했네. 공방가 한결 나아.",
+    "en": "All cleared. The atelier breathes easier."
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ch20_side_cache",
+ "chapter": "ch20",
+ "title": {
+  "ko": "갈대밭 수집",
+  "en": "The Reeds Cache"
+ },
+ "giver": "wanderer",
+ "steps": [
+  {
+   "type": "fetch",
+   "target": "reed_knot",
+   "need": 2
+  }
+ ],
+ "reward": {
+  "gil": 130,
+  "exp": 100
+ },
+ "dialogue": {
+  "none": "ch20_cache_offer",
+  "active": "ch20_cache_active",
+  "ready": "ch20_cache_ready",
+  "claimed": "ch20_cache_claimed"
+ },
+ "note": "사이드: reed_knot는 맵 전리품(맵 담당 배치)."
+}

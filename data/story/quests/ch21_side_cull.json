@@ -1,0 +1,27 @@
+{
+ "id": "ch21_side_cull",
+ "chapter": "ch21",
+ "title": {
+  "ko": "침묵 시장 정리",
+  "en": "The Hush Bazaar Cull"
+ },
+ "giver": "thief",
+ "steps": [
+  {
+   "type": "kill",
+   "target": "tangle_wisp",
+   "need": 4
+  }
+ ],
+ "reward": {
+  "gil": 150,
+  "exp": 110
+ },
+ "dialogue": {
+  "none": "ch21_cull_offer",
+  "active": "ch21_cull_active",
+  "ready": "ch21_cull_ready",
+  "claimed": "ch21_cull_claimed"
+ },
+ "note": "사이드: kill은 일반 적 tangle_wisp 정확 id만."
+}

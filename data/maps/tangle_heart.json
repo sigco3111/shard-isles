@@ -204,6 +204,39 @@
       "flag": "chest_tangle_heart"
     },
     {
+      "id": "loose_thread_1",
+      "type": "pickup",
+      "pos": [
+        17,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_1"
+    },
+    {
+      "id": "loose_thread_2",
+      "type": "pickup",
+      "pos": [
+        23,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_2"
+    },
+    {
+      "id": "loose_thread_3",
+      "type": "pickup",
+      "pos": [
+        25,
+        5
+      ],
+      "item": "loose_thread",
+      "count": 1,
+      "flag": "loose_thread_3"
+    },
+    {
       "id": "beacon_tangle_heart",
       "type": "save_point",
       "pos": [
@@ -290,6 +323,15 @@
         [
           "tangle_wisp",
           "tangle_wisp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp",
+          "warp_imp"
         ]
       ]
     },
@@ -304,6 +346,11 @@
           "tangle_wisp",
           "tangle_wisp",
           "tangle_wisp"
+        ],
+        [
+          "warp_imp",
+          "warp_imp",
+          "warp_imp"
         ]
       ]
     },

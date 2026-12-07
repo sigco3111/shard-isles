@@ -1,0 +1,19 @@
+{
+ "id": "ch14_cache_active",
+ "portrait": "apprentice",
+ "speaker": {
+  "ko": "등대지기",
+  "en": "The Lighthouse Keeper"
+ },
+ "start": "a",
+ "nodes": [
+  {
+   "id": "a",
+   "expr": "neutral",
+   "text": {
+    "ko": "매듭 유리는 눈에 잘 띄어. 반짝이거든.",
+    "en": "Knot glass are easy to spot. They glint."
+   }
+  }
+ ]
+}

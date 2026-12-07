@@ -281,6 +281,28 @@
    ]
   },
   {
+   "id": "seamstone_1",
+   "type": "pickup",
+   "pos": [
+    17,
+    23
+   ],
+   "item": "seamstone",
+   "count": 1,
+   "flag": "seamstone_1"
+  },
+  {
+   "id": "seamstone_2",
+   "type": "pickup",
+   "pos": [
+    19,
+    23
+   ],
+   "item": "seamstone",
+   "count": 1,
+   "flag": "seamstone_2"
+  },
+  {
    "id": "thread_mine",
    "type": "thread",
    "pos": [
