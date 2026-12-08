@@ -4,8 +4,8 @@
  "name": "공백새",
  "sprite": "e_goblin_c7",
  "stats": {
-  "hp": 76,
-  "atk": 24,
+  "hp": 61,
+  "atk": 19,
   "def": 10,
   "spd": 10
  },
