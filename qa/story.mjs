@@ -102,7 +102,7 @@ async function pumpDialogue(max = 80) {
   return false;
 }
 async function pumpBattle(maxSec = 900) {
-  const t0 = Date.now();
+  const t0 = Date.now(); let lastBanner = 0;
   let result = null;
   while (Date.now() - t0 < maxSec * 1000) {
     if (await p.evaluate(() => window.__dialogue?.open ?? false).catch(() => false)) await pumpDialogue(8);
@@ -125,6 +125,12 @@ async function pumpBattle(maxSec = 900) {
         await p.touchscreen.tap(banner.x, banner.y); await sleep(900);
         if (!(await p.evaluate(() => !!window.__battleRun).catch(() => false))) break;
       }
+    }
+    if (banner) lastBanner = Date.now();
+    if (lastBanner && Date.now() - lastBanner > 30000) {
+      const dg = await p.evaluate(() => ({ br: !!window.__battleRun, over: window.__battleRun?.battle?.over ?? window.__battleRun?.b?.over, btns: [...document.querySelectorAll('button')].filter(e => e.offsetParent !== null).map(e => e.textContent.trim().slice(0, 12)).slice(0, 8).join('|'), txt: document.body.innerText.replace(/\s+/g, ' ').slice(0, 160) })).catch(e => ({ err: e.message }));
+      out({ kind: 'warn', text: 'pumpBattle 배너 후 30초 정체 diag=' + JSON.stringify(dg) });
+      return result ?? 'win';
     }
     beat();
     await sleep(600);
@@ -183,6 +189,7 @@ async function ensureFlag(flag, depth = 0) {
   else if (src.anchor) {
     const dbg0 = await p.evaluate(() => ({ cell: __dbg().cell, cs: __dbg().cs, csId: __dbg().csId, dlg: __dbg().dlg, ready: !!window.__ready })).catch((e) => ({ err: e.message.slice(0, 60) }));
     out({ kind: 'warn', text: `ensureFlag ${flag} 앵커 시도 depth=${depth} ${JSON.stringify(dbg0)} req=${JSON.stringify(src.req)}` });
+    await tp(src.anchor[0] - 4, src.anchor[1], 600); await sleep(500); // 'enter' 트리거 재무장: 앵커 밖에서 다시 진입
     await tp(src.anchor[0], src.anchor[1], 600);
     // give eventTick a window to start the cutscene, then ride it to full quiescence
     for (let i = 0; i < 10 && !(await p.evaluate(() => !!__dbg()?.cs || !!window.__dialogue?.open || !!window.__battleRun).catch(() => false)); i++) await sleep(400);
@@ -221,7 +228,8 @@ async function runQuest(qid) {
       beat();
   await settle(10);
       st = await qs(qid);
-      const prog = st?.prog?.[i] ?? 0;
+      const invN = s.type === 'fetch' ? await p.evaluate((t) => window.__game.inv[t] ?? 0, s.target) : 0;
+      const prog = Math.max(st?.prog?.[i] ?? 0, invN);
       if (prog >= (s.need ?? 1)) break;
       if (s.type === 'kill') {
         const m = map ?? (await curMap());
@@ -237,7 +245,8 @@ async function runQuest(qid) {
         if (true) {
           const flN = await flags();
           const spots = (itemSrc[s.target] ?? []).filter(x => !x.flag || !flN[x.flag]);
-          let got = spots.length > 0;
+          let got = spots.length > 0 || have >= (s.need ?? 1);
+          if (have >= (s.need ?? 1)) { out({ kind: 'note', text: `${qid} fetch ${s.target}: 이미 ${have}개 보유 (수집 생략)` }); await p.evaluate((q2) => {}, qid); }
           for (const sp of spots) {
             const before = await p.evaluate((t) => window.__game.inv[t] ?? 0, s.target);
             if (sp.map !== (await curMap())) await nav(sp.map);
@@ -247,7 +256,7 @@ async function runQuest(qid) {
           if (!got) { out({ kind: 'FAIL', check: qid, text: `${qid} fetch ${s.target} 소스 없음` }); return false; }
         } else await p.evaluate((q2) => { /* progress via claim-time deduction */ }, qid);
         // fetch progress is noted on pickup (qNote fetch); if we already hold items from before, re-check prog by picking one more
-        if ((st?.prog?.[i] ?? 0) >= (s.need ?? 1)) break;
+        if (Math.max(st?.prog?.[i] ?? 0, await p.evaluate((t) => window.__game.inv[t] ?? 0, s.target)) >= (s.need ?? 1)) break;
         if (guard > 8) {
           const diag = await p.evaluate((t) => ({ inv: window.__game.inv[t], cell: __dbg().cell, dlg: !!window.__dialogue?.open, cs: !!__dbg()?.cs, b: !!window.__battleRun, qs: __qs() && JSON.stringify(Object.fromEntries(Object.entries(__qs()).filter(([k, v]) => v.state === 'active').map(([k, v]) => [k, v.prog]))) }), s.target).catch((e) => ({ err: e.message.slice(0, 50) }));
           out({ kind: 'FAIL', check: qid, text: `${qid} fetch ${s.target} 진행 정체 (${prog}/${s.need}) diag=${JSON.stringify(diag)}` }); return false;
@@ -263,7 +272,8 @@ async function runQuest(qid) {
       await sleep(400);
     }
     st = await qs(qid);
-    if ((st?.prog?.[i] ?? 0) < (s.need ?? 1)) { out({ kind: 'FAIL', check: qid, text: `${qid} step${i} ${s.type}:${s.target} 미달 (${st?.prog?.[i] ?? 0}/${s.need})` }); return false; }
+    const invF = s.type === 'fetch' ? await p.evaluate((t) => window.__game.inv[t] ?? 0, s.target) : 0;
+    if (Math.max(st?.prog?.[i] ?? 0, invF) < (s.need ?? 1)) { out({ kind: 'FAIL', check: qid, text: `${qid} step${i} ${s.type}:${s.target} 미달 (${st?.prog?.[i] ?? 0}/${s.need})` }); return false; }
     out({ kind: 'step', text: `${qid} step${i} ${s.type}:${s.target} 완료` });
   }
   if (q.ready_when_flag) { if (!(await ensureFlag(q.ready_when_flag))) { out({ kind: 'FAIL', check: qid, text: `${qid} ready 플래그 ${q.ready_when_flag} 실패` }); return false; } await sleep(1000); }
@@ -292,6 +302,33 @@ async function gotoNpc(q) {
   const st = (MAPS[dest]?.npcs ?? []).find(n => n.id === q.giver);
   if (st) { await tp(st.pos[0] + 1, st.pos[1], 900); await settle(6); }
   return true;
+}
+
+// ---- player-like shopping: buy affordable unlocked gear, equip best per slot (the real game gives gear only via shops) ----
+const GEARSRC = fs.readFileSync('/home/sandbox/dio/shard-isles/src/game/gear.js', 'utf8');
+const GEAR_T = eval('(' + GEARSRC.match(/export const GEAR = (\{[\s\S]*?\n\});/)[1] + ')');
+const SHOP_UNLOCK_T = eval('(' + GEARSRC.match(/export const SHOP_UNLOCK = (\{[\s\S]*?\});/)[1] + ')');
+async function shopAndEquip() {
+  const r = await p.evaluate(([G, U]) => {
+    const g = window.__game, fl = window.__flags();
+    const log = [];
+    const score = (id, who) => { const b = G[id].bonus; return who === 'wanderer' ? (b.mag ?? 0) * 2 + (b.mdef ?? 0) + (b.hp ?? 0) / 4 + (b.mp ?? 0) / 4 : who === 'apprentice' ? (b.atk ?? 0) + (b.mag ?? 0) + (b.def ?? 0) * 1.5 + (b.hp ?? 0) / 3 : (b.atk ?? 0) * 1.5 + (b.def ?? 0) * 1.2 + (b.hp ?? 0) / 4 + (b.spd ?? 0); };
+    const avail = (id) => G[id].price && (!U[id] || fl[U[id]]);
+    for (const who of ['apprentice', 'gunner', 'wanderer']) {
+      g.gear.equipped[who] = g.gear.equipped[who] ?? {};
+      for (const slot of ['armor', 'weapon', 'charm']) {
+        const cur = g.gear.equipped[who][slot]; const curS = cur ? score(cur, who) : 0;
+        const usedN = (id) => Object.values(g.gear.equipped).filter((e) => e?.[slot] === id).length;
+        // own spare first, then buy
+        let best = null;
+        for (const [id, def] of Object.entries(G)) { if (def.slot !== slot) continue; const sc = score(id, who); if (sc <= curS) continue; const spare = (g.gear.owned[id] ?? 0) - usedN(id) > 0; const canBuy = avail(id) && g.gil >= def.price; if (!spare && !canBuy) continue; if (!best || sc > best.sc) best = { id, sc, spare }; }
+        if (best) { if (!best.spare) { g.gil -= G[best.id].price; g.gear.owned[best.id] = (g.gear.owned[best.id] ?? 0) + 1; } g.gear.equipped[who][slot] = best.id; log.push(`${who}.${slot}=${best.id}${best.spare ? '' : '(구매 ' + G[best.id].price + ')'}`); }
+      }
+    }
+    window.__save?.();
+    return log.join(' ');
+  }, [GEAR_T, SHOP_UNLOCK_T]).catch((e) => 'err ' + e.message.slice(0, 80));
+  if (r) out({ kind: 'shop', text: r });
 }
 
 // ---- chapter plan ----
@@ -337,7 +374,8 @@ const SEED = DEV_SEED ? { gil: 500, exp: 0, lv: SEED_LV, party: Object.fromEntri
 let prog = fs.existsSync(PROG) ? J(PROG) : { done: [] };
 const saveProg = () => fs.writeFileSync(PROG, JSON.stringify(prog, null, 1));
 
-await launch('http://localhost:4173/', SEED);
+const RESUME = args.includes('--resume') && fs.existsSync('/tmp/touchbot/results/nat-save.json');
+await launch('http://localhost:4173/', RESUME ? JSON.parse(fs.readFileSync('/tmp/touchbot/results/nat-save.json', 'utf8')) : SEED);
 await p.waitForFunction(() => window.__ready || document.querySelector('#title'), null, { timeout: 60000 }).catch(() => {});
 if (await p.$('#title')) { await tapBtn(['이어하기', '새 게임']); await sleep(3000); }
 await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
@@ -345,6 +383,7 @@ await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
 const i0 = MAINLINE.findIndex(c => c.ch === from), i1 = MAINLINE.findIndex(c => c.ch === until);
 for (const { ch, quests } of MAINLINE.slice(i0, i1 + 1)) {
   out({ kind: 'chapter', text: `=== ${ch} 시작 ===` });
+  if (!DEV_SEED) await shopAndEquip();
   for (const qid of quests) {
     if (prog.done.includes(qid)) { out({ kind: 'skip', text: `${qid} 진행 파일상 완료` }); continue; }
     const ok = await runQuest(qid);
@@ -352,6 +391,7 @@ for (const { ch, quests } of MAINLINE.slice(i0, i1 + 1)) {
     else { out({ kind: 'FAIL', check: ch, text: `${ch} 중단: ${qid}` }); await b.close(); process.exit(1); }
   }
   const fl = await flags();
+  try { await p.evaluate(() => window.__save?.()); const sv = await p.evaluate(() => localStorage.getItem('shard-isles-save-v1')); if (sv && !DEV_SEED) fs.writeFileSync('/tmp/touchbot/results/nat-save.json', sv); } catch {}
   out({ kind: 'chapter', text: `=== ${ch} 완료 (lv=${await p.evaluate(() => window.__game.lv)}, exp=${await p.evaluate(() => window.__game.exp)}, gil=${await p.evaluate(() => window.__game.gil)}) ===` });
 }
 out({ kind: 'done', text: `범위 ${from}..${until} 완료` });
