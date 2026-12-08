@@ -66,7 +66,9 @@ async function nav(map, spawn) {
   await p.goto(u, { waitUntil: 'load' });
   await p.waitForFunction(() => window.__ready, null, { timeout: 60000 });
   await sleep(800);
-  await settle();
+  // wait for any map-entry cutscene to actually start, then ride it out (settle alone can win the race and return early)
+  for (let i = 0; i < 12 && !(await p.evaluate(() => !!__dbg()?.cs || !!window.__dialogue?.open || !!window.__battleRun).catch(() => false)); i++) await sleep(400);
+  await settle(40);
   out({ kind: 'nav', text: `map=${map}` });
 }
 async function tp(cx, cz, ms = 900) {
@@ -83,6 +85,8 @@ async function tpZone(map, zoneId, ms = 1200) { const z = MAPS[map].zones.find(z
 async function pumpDialogue(max = 80) {
   let closed = 0;
   for (let i = 0; i < max; i++) {
+    const endOv = await p.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent.trim() === '닫기' && (x.parentElement?.style?.zIndex === '30' || getComputedStyle(x.parentElement).zIndex === '30')); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }).catch(() => null);
+    if (endOv) { out({ kind: 'note', text: '엔딩 오버레이 닫기' }); await p.touchscreen.tap(endOv[0], endOv[1]); await sleep(600); }
     const open = await p.evaluate(() => window.__dialogue?.open ?? false).catch(() => false);
     if (!open) { if (++closed >= 2) return true; await sleep(400); continue; }
     closed = 0;
@@ -106,11 +110,21 @@ async function pumpBattle(maxSec = 900) {
     if (!inB) return result ?? 'win';
     const auto = await p.evaluate(() => window.__auto?.on);
     if (auto === false) { const t = await tapBtn(['위임 끔']); }
-    const banner = await p.evaluate(() => { const el = [...document.querySelectorAll('div')].find(e => /승리!|전멸/.test(e.textContent) && e.textContent.length < 40); return el ? el.textContent : null; });
+    const banner = await p.evaluate(() => {
+      const els = [...document.querySelectorAll('div')].filter(e => /승리!|전멸/.test(e.textContent) && e.textContent.length < 60);
+      const el = els.find(e => ![...e.querySelectorAll('div')].some(c => /승리!|전멸/.test(c.textContent)));
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { text: el.textContent, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
     if (banner) {
-      result = banner.includes('전멸') ? 'wipe' : 'win';
-      out({ kind: 'battle', text: banner.trim().slice(0, 40) });
-      await p.touchscreen.tap(VW / 2, VH / 2); await sleep(800); await p.touchscreen.tap(VW / 2, VH / 2); await sleep(500);
+      result = banner.text.includes('전멸') ? 'wipe' : 'win';
+      out({ kind: 'battle', text: banner.text.trim().slice(0, 40) });
+      if (banner.text.includes('전멸')) { const d = await p.evaluate(() => ({ party: JSON.stringify(window.__game?.party), gear: JSON.stringify(window.__game?.gear?.equipped), lv: window.__game?.lv, foes: (window.__battleRun?.units ?? window.__battleRun?.b?.units ?? []).map?.(u => u.id + ':' + u.hp + '/' + u.maxHp + ' a' + u.stats?.atk + ' d' + u.stats?.def).join(' ') })).catch(e => ({ err: e.message })); out({ kind: 'wipe-diag', text: JSON.stringify(d).slice(0, 900) }); }
+      for (let i = 0; i < 12; i++) {
+        await p.touchscreen.tap(banner.x, banner.y); await sleep(900);
+        if (!(await p.evaluate(() => !!window.__battleRun).catch(() => false))) break;
+      }
     }
     beat();
     await sleep(600);
@@ -137,13 +151,13 @@ async function tapBtn(texts) {
 }
 const qs = (qid) => p.evaluate((q) => window.__qs()[q] ?? null, qid);
 const flags = () => p.evaluate(() => window.__flags());
-const curMap = () => p.evaluate(() => new URLSearchParams(location.search).get('map') ?? 'refuge');
+const curMap = () => p.evaluate(() => new URLSearchParams(location.search).get('map')); // null on the bare launch URL -> forces a real nav
 let lastBeat = Date.now();
 const beat = () => { lastBeat = Date.now(); };
 setInterval(async () => {
   if (Date.now() - lastBeat < 15000) return;
   try {
-    const st = await p.evaluate(() => ({ b: !!window.__battleRun, auto: window.__auto?.on, dlg: window.__dialogue?.open, cs: !!__dbg()?.cs, pos: [__hero.root.position.x.toFixed(1), __hero.root.position.z.toFixed(1)], exp: window.__game?.exp, lv: window.__game?.lv }));
+    const st = await p.evaluate(() => ({ b: !!window.__battleRun, auto: window.__auto?.on, dlg: window.__dialogue?.open, cs: !!__dbg()?.cs, ov: [...document.querySelectorAll('body>div')].some(e => e.style.zIndex === '30'), dt: window.__dialogue?.open ? (window.__dialogue.box?.textContent ?? '').slice(0, 50) : null, pos: [__hero.root.position.x.toFixed(1), __hero.root.position.z.toFixed(1)], exp: window.__game?.exp, lv: window.__game?.lv }));
     out({ kind: 'beat', text: JSON.stringify(st) });
   } catch (e) { out({ kind: 'beat', text: 'eval-fail ' + e.message.slice(0, 60) }); }
   lastBeat = Date.now();
@@ -255,7 +269,9 @@ async function runQuest(qid) {
   if (q.ready_when_flag) { if (!(await ensureFlag(q.ready_when_flag))) { out({ kind: 'FAIL', check: qid, text: `${qid} ready 플래그 ${q.ready_when_flag} 실패` }); return false; } await sleep(1000); }
   // claim
   st = await qs(qid);
+  if (st?.state === 'claimed') { out({ kind: 'PASS', check: qid, text: `${qid} claim 완료 (${q.title.ko}) — step 대화 중 자동 claim` }); return true; }
   if (st?.state !== 'ready') { await p.evaluate(() => window.__qs && Object.values(window.__qs())); await sleep(1500); st = await qs(qid); }
+  if (st?.state === 'claimed') { out({ kind: 'PASS', check: qid, text: `${qid} claim 완료 (${q.title.ko}) — step 대화 중 자동 claim` }); return true; }
   if (st?.state !== 'ready') { out({ kind: 'FAIL', check: qid, text: `${qid} ready 아님 (${st?.state}) — claim 불가` }); return false; }
   await settle(10);
   await gotoNpc(q);
@@ -315,7 +331,8 @@ const args = process.argv.slice(2);
 const from = args[0] ?? 'ch2', until = args[1] ?? from;
 const DEV_SEED = args.includes('--seed');
 
-const SEED = DEV_SEED ? { gil: 500, exp: 0, lv: 8, party: Object.fromEntries(['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].map(id => [id, { lv: 8, hp: 999, mp: 99 }])), inv: { potion: 5 }, quest: { id: 'goblin', state: 'claimed', have: 4, need: 4 }, flags: { mine_cleared: 1, mine_boss_defeated: 1, seal_route_open: 1, atelier_route_open: 1, ch5_quest_claimed: 1, great_needle_forged: 1, gap_boss_defeated: 1, world_mended: 1 }, qs: {}, gear: { owned: { skyway_sword: 3, skyway_staff: 3, severed_plate: 6, needle_charm: 6, great_needle: 1 }, equipped: { apprentice: { weapon: 'skyway_staff', armor: 'severed_plate', charm: 'needle_charm', shard: null }, gunner: { weapon: 'skyway_sword', armor: 'severed_plate', charm: 'needle_charm', shard: null }, knight: { weapon: 'skyway_sword', armor: 'severed_plate', charm: 'needle_charm', shard: null } } }, active: ['apprentice', 'gunner', 'knight'] } : null;
+const SEED_LV = Math.round(8 + Math.max(0, parseInt(from.replace('ch', ''), 10) - 11) * 0.67); // natural curve measured this session: lv8@ch11 -> lv14@ch20
+const SEED = DEV_SEED ? { gil: 500, exp: 0, lv: SEED_LV, party: Object.fromEntries(['apprentice', 'gunner', 'wanderer', 'miner', 'knight', 'thief'].map(id => [id, { lv: SEED_LV, hp: 999, mp: 99 }])), inv: { potion: 20, tonic_c10: 12, ether: 10, phoenix: 6 }, quest: { id: 'goblin', state: 'claimed', have: 4, need: 4 }, flags: { mine_cleared: 1, mine_boss_defeated: 1, seal_route_open: 1, atelier_route_open: 1, ch5_quest_claimed: 1, great_needle_forged: 1, gap_boss_defeated: 1, world_mended: 1 }, qs: {}, gear: { owned: { skyway_sword: 3, skyway_staff: 3, severed_plate: 6, needle_charm: 6, great_needle: 1, inferno_shard: 3, chorus_mend_shard: 3, needle_rain_shard: 3 }, equipped: { apprentice: { weapon: 'skyway_staff', armor: 'severed_plate', charm: 'needle_charm', shard1: 'chorus_mend_shard', shard2: 'inferno_shard' }, gunner: { weapon: 'skyway_sword', armor: 'severed_plate', charm: 'needle_charm', shard1: 'needle_rain_shard', shard2: 'inferno_shard' }, wanderer: { weapon: 'skyway_sword', armor: 'severed_plate', charm: 'needle_charm', shard1: 'needle_rain_shard', shard2: 'chorus_mend_shard' } } }, active: ['apprentice', 'gunner', 'wanderer'] } : null;
 
 let prog = fs.existsSync(PROG) ? J(PROG) : { done: [] };
 const saveProg = () => fs.writeFileSync(PROG, JSON.stringify(prog, null, 1));
