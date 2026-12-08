@@ -4,8 +4,8 @@
  "name": "방직 수호자",
  "sprite": "e_skeleton_c10",
  "stats": {
-  "hp": 424,
-  "atk": 36,
+  "hp": 360,
+  "atk": 31,
   "def": 23,
   "spd": 4
  },

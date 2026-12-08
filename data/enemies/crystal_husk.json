@@ -4,8 +4,8 @@
  "name": "결정 허물",
  "sprite": "e_goblin_c8",
  "stats": {
-  "hp": 229,
-  "atk": 25,
+  "hp": 183,
+  "atk": 20,
   "def": 21,
   "spd": 4
  },
