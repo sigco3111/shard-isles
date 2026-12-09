@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 2000,
-  "atk": 44,
+  "hp": 2700,
+  "atk": 59,
   "def": 25,
   "mag": 29,
   "mdef": 23,
@@ -21,7 +21,7 @@
   "knot_pull",
   "bell_toll"
  ],
- "exp": 682,
+ "exp": 1023,
  "gil": 434,
  "boss": true
 }

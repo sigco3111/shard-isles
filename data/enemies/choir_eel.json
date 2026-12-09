@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 391,
-  "atk": 56,
+  "hp": 450,
+  "atk": 64,
   "def": 24,
   "spd": 8,
   "mag": 56,
@@ -20,7 +20,7 @@
   "bell_toll",
   "tide_crash"
  ],
- "exp": 160,
+ "exp": 240,
  "gil": 104,
  "boss": true
 }

@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 1583,
-  "atk": 41,
+  "hp": 2058,
+  "atk": 53,
   "def": 24,
   "mag": 27,
   "mdef": 22,
@@ -21,7 +21,7 @@
   "star_flare",
   "shard_rain"
  ],
- "exp": 638,
+ "exp": 957,
  "gil": 406,
  "boss": true
 }

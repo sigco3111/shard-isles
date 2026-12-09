@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 3597,
-  "atk": 54,
+  "hp": 8813,
+  "atk": 132,
   "def": 37,
   "mag": 35,
   "mdef": 33,
@@ -21,7 +21,7 @@
   "swath_smother",
   "tangle_squeeze"
  ],
- "exp": 1056,
+ "exp": 1584,
  "gil": 672,
  "boss": true
 }

@@ -4,8 +4,8 @@
  "name": "마모의 화신",
  "sprite": "s_fray_avatar",
  "stats": {
-  "hp": 3396,
-  "atk": 58,
+  "hp": 8150,
+  "atk": 139,
   "def": 45,
   "mag": 38,
   "mdef": 41,
@@ -18,7 +18,7 @@
   "fray_howl",
   "dawn_end"
  ],
- "exp": 1342,
+ "exp": 2013,
  "gil": 854,
  "boss": true
 }

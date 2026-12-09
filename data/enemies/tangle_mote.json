@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 482,
-  "atk": 44,
+  "hp": 1060,
+  "atk": 97,
   "def": 27,
   "spd": 9,
   "mag": 44,
@@ -20,7 +20,7 @@
   "tangle_squeeze",
   "warp_gust"
  ],
- "exp": 200,
+ "exp": 300,
  "gil": 128,
  "boss": true
 }

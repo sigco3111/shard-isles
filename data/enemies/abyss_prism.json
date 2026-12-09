@@ -12,8 +12,8 @@
   ]
  },
  "stats": {
-  "hp": 1900,
-  "atk": 48,
+  "hp": 2660,
+  "atk": 67,
   "def": 28,
   "mag": 32,
   "mdef": 25,
@@ -24,7 +24,7 @@
   "shard_rain",
   "bell_toll"
  ],
- "exp": 770,
+ "exp": 1155,
  "gil": 490,
  "boss": true
 }
