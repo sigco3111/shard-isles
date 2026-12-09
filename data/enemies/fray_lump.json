@@ -12,8 +12,8 @@
   ]
  },
  "stats": {
-  "hp": 3545,
-  "atk": 59,
+  "hp": 7090,
+  "atk": 118,
   "def": 40,
   "mag": 39,
   "mdef": 37,
@@ -24,7 +24,7 @@
   "unspool",
   "fray_howl"
  ],
- "exp": 1188,
+ "exp": 1782,
  "gil": 756,
  "boss": true
 }

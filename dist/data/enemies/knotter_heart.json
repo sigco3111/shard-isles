@@ -4,8 +4,8 @@
  "name": "매듭꾼의 심장",
  "sprite": "s_knotter_heart",
  "stats": {
-  "hp": 3640,
-  "atk": 43,
+  "hp": 8372,
+  "atk": 99,
   "def": 38,
   "mag": 28,
   "mdef": 35,
@@ -18,7 +18,7 @@
   "knot_bind",
   "dawn_end"
  ],
- "exp": 1122,
+ "exp": 1683,
  "gil": 714,
  "boss": true
 }

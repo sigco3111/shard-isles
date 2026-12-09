@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 4692,
-  "atk": 61,
+  "hp": 9619,
+  "atk": 125,
   "def": 42,
   "mag": 40,
   "mdef": 38,
@@ -21,7 +21,7 @@
   "unspool",
   "knot_bind"
  ],
- "exp": 1232,
+ "exp": 1848,
  "gil": 784,
  "boss": true
 }

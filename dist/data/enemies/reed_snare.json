@@ -12,8 +12,8 @@
   ]
  },
  "stats": {
-  "hp": 2724,
-  "atk": 53,
+  "hp": 6538,
+  "atk": 127,
   "def": 34,
   "mag": 35,
   "mdef": 31,
@@ -24,7 +24,7 @@
   "tangle_squeeze",
   "knot_bind"
  ],
- "exp": 968,
+ "exp": 1452,
  "gil": 616,
  "boss": true
 }

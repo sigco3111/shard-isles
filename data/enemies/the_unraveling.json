@@ -4,8 +4,8 @@
  "name": "풀림",
  "sprite": "e_unraveler",
  "stats": {
-  "hp": 1387,
-  "atk": 38,
+  "hp": 2011,
+  "atk": 55,
   "def": 22,
   "mag": 25,
   "mdef": 20,
@@ -18,7 +18,7 @@
   "severing_arc",
   "frayed_wail"
  ],
- "exp": 506,
+ "exp": 759,
  "gil": 322,
  "boss": true
 }

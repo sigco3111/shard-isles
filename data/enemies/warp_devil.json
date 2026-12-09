@@ -9,8 +9,8 @@
   ]
  },
  "stats": {
-  "hp": 3160,
-  "atk": 55,
+  "hp": 7584,
+  "atk": 132,
   "def": 35,
   "mag": 36,
   "mdef": 32,
@@ -21,7 +21,7 @@
   "warp_gust",
   "knot_bind"
  ],
- "exp": 1012,
+ "exp": 1518,
  "gil": 644,
  "boss": true
 }

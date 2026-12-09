@@ -12,8 +12,8 @@
   ]
  },
  "stats": {
-  "hp": 1750,
-  "atk": 51,
+  "hp": 2450,
+  "atk": 71,
   "def": 29,
   "mag": 33,
   "mdef": 27,
@@ -24,7 +24,7 @@
   "severing_arc",
   "shard_rain"
  ],
- "exp": 814,
+ "exp": 1221,
  "gil": 518,
  "boss": true
 }
