@@ -17,7 +17,10 @@ const mode = q.get('scene') || 'field';
 const canvas = document.getElementById('cv');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+const FLAT = q.get('flat') === '1'; // test-only (?flat=1): no shadows, unlit flat materials (textures/vertex colors kept) to speed up software-rendered test runs
+renderer.shadowMap.enabled = !FLAT; renderer.shadowMap.type = THREE.PCFShadowMap;
+const flatMats = new WeakMap();
+const flatten = () => scene.traverse((o) => { const m = o.material; if (!m || Array.isArray(m) || !m.isMeshStandardMaterial) return; let f = flatMats.get(m); if (!f) { f = new THREE.MeshBasicMaterial({ color: m.color, map: m.map, vertexColors: m.vertexColors, alphaTest: m.alphaTest, side: m.side, transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite }); flatMats.set(m, f); } o.material = f; o.castShadow = false; o.receiveShadow = false; });
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9c9d8); scene.fog = new THREE.FogExp2(0xa9c9d8, 0.012);
 scene.add(new THREE.HemisphereLight(0xfff4dc, 0x445066, 1.5));
@@ -476,6 +479,7 @@ addEventListener('resize', resize); resize();
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frames++; acc += dt;
     battleRun?.update(dt); for (const a of actors) { a.tick?.(dt); a.update(dt, cam); }
     occ.update(cam, actors.map((a) => a.root.position.clone().setY(a.root.position.y + 0.6)));
+    if (FLAT) flatten();
     renderer.render(scene, cam);
     if (acc > 1) { hud.textContent = `샤드 아일즈 · stage 1 sample (${mode}) · ${Math.round(frames / acc)}fps · draw ${renderer.info.render.calls} · tri ${renderer.info.render.triangles}`; frames = 0; acc = 0; }
   });
